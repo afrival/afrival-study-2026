@@ -27,13 +27,15 @@ import pub_figs  # noqa: E402
 E = html.escape
 
 TITLE = "Stress-Testing Frontier AI for Africa"
+PAPER_SUBTITLE = "A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation"
+PAPER_FULL_TITLE = f"{TITLE}: {PAPER_SUBTITLE}"
 SLUG = "stress-testing-frontier-ai-for-africa"
 CANONICAL = f"https://njenga.ai/writing/{SLUG}/"
 PAPER_URL = f"{CANONICAL}working-paper/"
 PDF_URL = f"{CANONICAL}afrival-working-paper-2026.pdf"
 REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
-DOI_ID = "10.5281/zenodo.24658655"
+DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
 OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png"
 OG_ALT = (
@@ -202,15 +204,6 @@ def build_json_ld(words: int, minutes: int) -> str:
                     "height": 630,
                     "caption": OG_ALT,
                 },
-                "sameAs": DOI_URL,
-                "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
-                "encoding": {
-                    "@type": "MediaObject",
-                    "encodingFormat": "application/pdf",
-                    "contentUrl": PDF_URL,
-                    "url": DOI_URL,
-                    "name": "Where Automated Evaluations Mislead and Cheap Adaptation Stops (Working Paper PDF)",
-                },
                 "inLanguage": "en-US",
                 "speakable": {
                     "@type": "SpeakableSpecification",
@@ -285,10 +278,18 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "citation": [
                     {
                         "@type": "ScholarlyArticle",
-                        "name": "Where Automated Evaluations Mislead and Cheap Adaptation Stops: A multi-channel study of 28 AI models on African frontline service work",
+                        "name": PAPER_FULL_TITLE,
                         "author": {"@id": "https://njenga.ai/#person"},
                         "datePublished": DATE_ISO,
                         "url": PAPER_URL,
+                        "sameAs": DOI_URL,
+                        "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
+                        "encoding": {
+                            "@type": "MediaObject",
+                            "encodingFormat": "application/pdf",
+                            "contentUrl": PDF_URL,
+                            "url": DOI_URL,
+                        },
                     },
                     {
                         "@type": "Article",
@@ -318,7 +319,7 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
                 "description": "Open evaluation harness, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 reader-panel fluency audit ratings, 10-language speech recognition results on 956 native recordings, and RLVR/GEPA adaptation scripts across 28 AI models and 6 African economic sectors.",
                 "url": REPO_URL,
-                "sameAs": [f"{REPO_URL}/releases/tag/v1.0.0", HF_URL, DOI_URL],
+                "sameAs": [f"{REPO_URL}/releases/tag/v1.0.1", HF_URL, DOI_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
@@ -443,16 +444,6 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
 <meta name="twitter:image:alt" content="{E(OG_ALT)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Njenga Kariuki">
-<meta name="citation_title" content="{E(TITLE)}">
-<meta name="citation_author" content="Kariuki, Njenga">
-<meta name="citation_publication_date" content="{DATE_ISO.replace('-', '/')}">
-<meta name="citation_online_date" content="{DATE_ISO.replace('-', '/')}">
-<meta name="citation_doi" content="{DOI_ID}">
-<meta name="citation_public_url" content="{CANONICAL}">
-<meta name="citation_pdf_url" content="{PDF_URL}">
-<meta name="citation_language" content="en">
-<meta name="citation_keywords" content="{E('; '.join(ARTICLE_TAGS))}">
-<meta name="citation_abstract" content="{E(STANDFIRST)}">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -481,7 +472,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
         companions_html = f'''<nav class="es-companions" aria-label="Related pieces">
 <a class="es-comp-link" href="../africa-ai-bottleneck/"><div><p class="es-comp-k">Part 1 · Essay · 7 min read</p><p class="es-comp-t">Africa’s Hidden AI Bottleneck</p><p class="es-comp-d">The strategic thesis behind this study: why a shared, testable definition of good AI turns interest into demand across the five-layer stack.</p></div><span class="es-comp-go">Read Part 1 →</span></a>
 <a class="es-comp-link" href="../the-test-is-the-teacher/"><div><p class="es-comp-k">Companion · Technical note · 11 min read</p><p class="es-comp-t">The Test Is the Teacher</p><p class="es-comp-d">How modern post-training turned evaluations into teachers, and why owning the test shapes sustainable African AI unit economics.</p></div><span class="es-comp-go">Read note →</span></a>
-<a class="es-comp-link" href="working-paper/"><div><p class="es-comp-k">Full technical working paper · 19 pages</p><p class="es-comp-t">Where Automated Evaluations Mislead and Cheap Adaptation Stops</p><p class="es-comp-d">All 28-model tables with confidence intervals, reader-panel adjustment, speech recognition tables, training study, cost ledger, and 26 references.</p></div><span class="es-comp-go">Read paper →</span></a>
+<a class="es-comp-link" href="working-paper/"><div><p class="es-comp-k">Full technical working paper · 19 pages</p><p class="es-comp-t">{E(PAPER_FULL_TITLE)}</p><p class="es-comp-d">All 28-model tables with confidence intervals, reader-panel adjustment, speech recognition tables, training study, cost ledger, and 26 references.</p></div><span class="es-comp-go">Read paper →</span></a>
 </nav>'''
         footer_html = '''<footer class="ft"><div class="wrap ft-in"><span>Njenga Kariuki · <a href="mailto:hello@afrival.ai">hello@afrival.ai</a></span><nav class="ft-nav" aria-label="Footer"><a href="../../about/">About</a><a href="../../about/#how-i-work">Approach</a><a href="../" aria-current="page">Writing</a><a href="../../credits/">Sources</a><a href="https://github.com/afrival/afrival-study-2026" rel="noopener">GitHub</a></nav></div></footer>
 <script>(function(){var p=document.getElementById("prog");if(!p)return;var u=function(){var h=document.documentElement.scrollHeight-window.innerHeight;p.style.width=(h>0?Math.min(100,Math.max(0,window.scrollY/h*100)):0)+"%";};window.addEventListener("scroll",u,{passive:true});u();})();</script>'''

@@ -27,15 +27,15 @@ import pub_figs  # noqa: E402
 
 E = html.escape
 
-TITLE = "Where Automated Evaluations Mislead and Cheap Adaptation Stops"
-SUBTITLE = "A multi-channel study of 28 AI models on African frontline service work"
+TITLE = "Stress-Testing Frontier AI for Africa"
+SUBTITLE = "A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation"
 ESSAY_TITLE = "Stress-Testing Frontier AI for Africa"
 ESSAY_URL = "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
 PAPER_URL = f"{ESSAY_URL}working-paper/"
 PDF_URL = f"{ESSAY_URL}afrival-working-paper-2026.pdf"
 REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
-DOI_ID = "10.5281/zenodo.24658655"
+DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
 OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png"
 DATE_ISO = "2026-11-29"
