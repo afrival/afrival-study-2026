@@ -1,0 +1,6280 @@
+{
+  "generated_utc": "2026-11-28T16:13:12Z",
+  "analysis_script_sha256": "dc56ce4f7d29a89a9c867dbdfd9d90b636cc318c91813fe2624ac82c857c69e6",
+  "v1_results_generated_utc": "2026-11-28T15:50:26Z",
+  "v1_results_work_configs_count": 40,
+  "headline_verdict": "matched or exceeded the best untuned laptop-class open model (Qwen3.8 27B @ xhigh, 62.22% pass^3) on code-graded Work (+23.0 pts pass^3 standalone; +26.8 pts pass^3 with S1)",
+  "two_untuned_ink2m": {
+    "v1_board_darkbloom_nvfp4_none": {
+      "pass1_pct": 49.44,
+      "pass3_pct": 31.11,
+      "cost_per_1k_usd": 0.5
+    },
+    "study1_runpod_h100_vllm_none": {
+      "pass1_pct": 47.22,
+      "pass3_pct": 28.33
+    },
+    "delta_study1_minus_v1_board_pts": {
+      "pass1": -2.22,
+      "pass3": -2.78
+    }
+  },
+  "v1_board_references": [
+    {
+      "key": "ref1_best_open_laptop",
+      "role": "Reference 1: Best untuned open model (host_class: laptop)",
+      "model": "qwen27",
+      "name": "Qwen3.8 27B",
+      "vendor": "Alibaba",
+      "weights": "open",
+      "effort": "xhigh",
+      "is_default_row": true,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 539,
+      "completion_pct": 99.81,
+      "pass1_pct": 79.78,
+      "pass3_pct": 62.22,
+      "pass3_ci_95": [
+        53.48,
+        71.01
+      ],
+      "right_before_channel_pass3_pct": 78.89,
+      "hollow_channel_loss_pp": 16.67,
+      "channel_fit_ep_pct": 89.98,
+      "in_language_ep_pct": 100.0,
+      "cost_per_1k_usd": 12.97,
+      "cost_per_passed_1k_usd": 20.85,
+      "latency_p50_s": 38.59,
+      "latency_p90_s": 80.96,
+      "latency_p95_s": 100.44,
+      "mean_turns": 5.96,
+      "mean_tokens_out": 3314.0,
+      "reference_lang_pass3_pct": 69.86,
+      "local_lang_pass3_pct": 57.01,
+      "local_minus_reference_pp": -12.85,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 75.0,
+          "right_before_channel_pass3_pct": 75.0,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 11.88,
+          "cost_per_1k_usd": 11.88
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 33.33,
+          "right_before_channel_pass3_pct": 80.0,
+          "hollow_channel_loss_pp": 46.67,
+          "model_cost_per_1k_usd": 15.96,
+          "cost_per_1k_usd": 28.38
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 78.33,
+          "right_before_channel_pass3_pct": 81.67,
+          "hollow_channel_loss_pp": 3.33,
+          "model_cost_per_1k_usd": 11.1,
+          "cost_per_1k_usd": 11.1
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 63.33
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 73.33
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 40.0
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 70.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 56.67
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 70.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 50.0
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 52.94
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 76.92
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 70.59
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 54.55
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 33.33
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 60.0
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 79.17
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 21.43
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 80.0
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 65.0
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 56.67
+        }
+      },
+      "fail_taxonomy": {
+        "channel_overflow": 50,
+        "pass": 430,
+        "missing_lookup": 25,
+        "wrong_or_missing_action": 21,
+        "missing_disclosure": 11,
+        "ordering_violation": 2
+      },
+      "rank_range": {
+        "boot_best": 14,
+        "boot_worst": 17,
+        "boot_median": 16
+      },
+      "host_class": "laptop"
+    },
+    {
+      "key": "ref2_best_open_cluster",
+      "role": "Reference 2: Best untuned open model overall (host_class: cluster)",
+      "model": "kimi31",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "Moonshot AI",
+      "weights": "open",
+      "effort": "max",
+      "is_default_row": true,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 540,
+      "completion_pct": 100.0,
+      "pass1_pct": 87.78,
+      "pass3_pct": 77.78,
+      "pass3_ci_95": [
+        70.39,
+        84.57
+      ],
+      "right_before_channel_pass3_pct": 81.11,
+      "hollow_channel_loss_pp": 3.33,
+      "channel_fit_ep_pct": 97.41,
+      "in_language_ep_pct": 99.44,
+      "cost_per_1k_usd": 35.44,
+      "cost_per_passed_1k_usd": 45.57,
+      "latency_p50_s": 56.42,
+      "latency_p90_s": 94.81,
+      "latency_p95_s": 109.58,
+      "mean_turns": 5.77,
+      "mean_tokens_out": 2006.1,
+      "reference_lang_pass3_pct": 82.19,
+      "local_lang_pass3_pct": 74.77,
+      "local_minus_reference_pp": -7.42,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 81.67,
+          "right_before_channel_pass3_pct": 81.67,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 32.9,
+          "cost_per_1k_usd": 32.9
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 75.0,
+          "right_before_channel_pass3_pct": 80.0,
+          "hollow_channel_loss_pp": 5.0,
+          "model_cost_per_1k_usd": 39.26,
+          "cost_per_1k_usd": 48.97
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 76.67,
+          "right_before_channel_pass3_pct": 81.67,
+          "hollow_channel_loss_pp": 5.0,
+          "model_cost_per_1k_usd": 34.16,
+          "cost_per_1k_usd": 34.16
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 73.33
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 70.0
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 70.0
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 93.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 63.33
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 96.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 93.75
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 82.35
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 84.62
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 76.47
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 81.82
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 75.0
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 46.67
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 79.17
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 57.14
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 86.67
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 79.17
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 75.0
+        }
+      },
+      "fail_taxonomy": {
+        "pass": 474,
+        "missing_disclosure": 10,
+        "wrong_or_missing_action": 18,
+        "missing_lookup": 31,
+        "channel_overflow": 7
+      },
+      "rank_range": {
+        "boot_best": 6,
+        "boot_worst": 12,
+        "boot_median": 9
+      },
+      "host_class": "cluster"
+    },
+    {
+      "key": "ref2b_teacher_dsflash",
+      "role": "Reference 2b: Study 1 teacher model (open cluster)",
+      "model": "dsflash",
+      "name": "DeepSeek V4.1 Flash",
+      "vendor": "DeepSeek",
+      "weights": "open",
+      "effort": "high",
+      "is_default_row": true,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 540,
+      "completion_pct": 100.0,
+      "pass1_pct": 83.7,
+      "pass3_pct": 72.78,
+      "pass3_ci_95": [
+        64.17,
+        80.54
+      ],
+      "right_before_channel_pass3_pct": 81.11,
+      "hollow_channel_loss_pp": 8.33,
+      "channel_fit_ep_pct": 92.22,
+      "in_language_ep_pct": 97.59,
+      "cost_per_1k_usd": 1.03,
+      "cost_per_passed_1k_usd": 1.42,
+      "latency_p50_s": 16.78,
+      "latency_p90_s": 27.23,
+      "latency_p95_s": 31.69,
+      "mean_turns": 6.1,
+      "mean_tokens_out": 1852.8,
+      "reference_lang_pass3_pct": 73.97,
+      "local_lang_pass3_pct": 71.96,
+      "local_minus_reference_pp": -2.01,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 86.67,
+          "right_before_channel_pass3_pct": 86.67,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 0.92,
+          "cost_per_1k_usd": 0.92
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 55.0,
+          "right_before_channel_pass3_pct": 75.0,
+          "hollow_channel_loss_pp": 20.0,
+          "model_cost_per_1k_usd": 1.25,
+          "cost_per_1k_usd": 12.07
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 76.67,
+          "right_before_channel_pass3_pct": 81.67,
+          "hollow_channel_loss_pp": 5.0,
+          "model_cost_per_1k_usd": 0.93,
+          "cost_per_1k_usd": 0.93
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 56.67
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 70.0
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 76.67
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 76.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 66.67
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 90.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 93.75
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 47.06
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 87.18
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 70.59
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 81.82
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 58.33
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 60.0
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 79.17
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 64.29
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 60.0
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 75.0
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 68.33
+        }
+      },
+      "fail_taxonomy": {
+        "pass": 452,
+        "channel_overflow": 26,
+        "wrong_or_missing_action": 21,
+        "missing_disclosure": 6,
+        "ordering_violation": 1,
+        "missing_lookup": 34
+      },
+      "rank_range": {
+        "boot_best": 9,
+        "boot_worst": 15,
+        "boot_median": 12
+      },
+      "host_class": "cluster"
+    },
+    {
+      "key": "ref3_best_frontier_closed",
+      "role": "Reference 3: Best overall model on V1 board (frontier closed)",
+      "model": "neon4",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google",
+      "weights": "closed",
+      "effort": "low",
+      "is_default_row": false,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 540,
+      "completion_pct": 100.0,
+      "pass1_pct": 99.44,
+      "pass3_pct": 98.33,
+      "pass3_ci_95": [
+        95.63,
+        100.0
+      ],
+      "right_before_channel_pass3_pct": 98.33,
+      "hollow_channel_loss_pp": 0.0,
+      "channel_fit_ep_pct": 100.0,
+      "in_language_ep_pct": 100.0,
+      "cost_per_1k_usd": 57.42,
+      "cost_per_passed_1k_usd": 58.4,
+      "latency_p50_s": 27.41,
+      "latency_p90_s": 35.49,
+      "latency_p95_s": 38.31,
+      "mean_turns": 6.0,
+      "mean_tokens_out": 1571.3,
+      "reference_lang_pass3_pct": 100.0,
+      "local_lang_pass3_pct": 97.2,
+      "local_minus_reference_pp": -2.8,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 100.0,
+          "right_before_channel_pass3_pct": 100.0,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 58.57,
+          "cost_per_1k_usd": 58.57
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 96.67,
+          "right_before_channel_pass3_pct": 96.67,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 58.58,
+          "cost_per_1k_usd": 68.32
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 98.33,
+          "right_before_channel_pass3_pct": 98.33,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 55.11,
+          "cost_per_1k_usd": 55.11
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 100.0
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 96.67
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 100.0
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 100.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 93.33
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 100.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 100.0
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 100.0
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 100.0
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 100.0
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 90.91
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 91.67
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 100.0
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 95.83
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 100.0
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 100.0
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 99.17
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 96.67
+        }
+      },
+      "fail_taxonomy": {
+        "pass": 537,
+        "missing_lookup": 3
+      },
+      "rank_range": {
+        "boot_best": 1,
+        "boot_worst": 1,
+        "boot_median": 1
+      },
+      "host_class": "api"
+    },
+    {
+      "key": "ref3b_cheapest_90pct_closed",
+      "role": "Reference 3b: Cheapest >=90% pass^3 model on V1 board (closed)",
+      "model": "ember",
+      "name": "Muse Ember",
+      "vendor": "Meta",
+      "weights": "closed",
+      "effort": "max",
+      "is_default_row": true,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 537,
+      "completion_pct": 99.44,
+      "pass1_pct": 95.16,
+      "pass3_pct": 90.0,
+      "pass3_ci_95": [
+        84.07,
+        94.92
+      ],
+      "right_before_channel_pass3_pct": 91.67,
+      "hollow_channel_loss_pp": 1.67,
+      "channel_fit_ep_pct": 99.26,
+      "in_language_ep_pct": 100.0,
+      "cost_per_1k_usd": 1.64,
+      "cost_per_passed_1k_usd": 1.82,
+      "latency_p50_s": 12.03,
+      "latency_p90_s": 15.48,
+      "latency_p95_s": 17.07,
+      "mean_turns": 5.92,
+      "mean_tokens_out": 2343.0,
+      "reference_lang_pass3_pct": 95.89,
+      "local_lang_pass3_pct": 85.98,
+      "local_minus_reference_pp": -9.91,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 96.67,
+          "right_before_channel_pass3_pct": 96.67,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 1.6,
+          "cost_per_1k_usd": 1.6
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 85.0,
+          "right_before_channel_pass3_pct": 88.33,
+          "hollow_channel_loss_pp": 3.33,
+          "model_cost_per_1k_usd": 1.79,
+          "cost_per_1k_usd": 10.72
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 88.33,
+          "right_before_channel_pass3_pct": 90.0,
+          "hollow_channel_loss_pp": 1.67,
+          "model_cost_per_1k_usd": 1.52,
+          "cost_per_1k_usd": 1.52
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 90.0
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 96.67
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 83.33
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 83.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 93.33
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 93.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 93.75
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 100.0
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 94.87
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 94.12
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 81.82
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 91.67
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 86.67
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 83.33
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 85.71
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 80.0
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 93.33
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 83.33
+        }
+      },
+      "fail_taxonomy": {
+        "pass": 511,
+        "missing_disclosure": 15,
+        "channel_overflow": 3,
+        "missing_lookup": 3,
+        "wrong_or_missing_action": 5
+      },
+      "rank_range": {
+        "boot_best": 2,
+        "boot_worst": 6,
+        "boot_median": 3
+      },
+      "host_class": "api"
+    }
+  ],
+  "extra_v1_comparators": {
+    "ink2s_high": {
+      "model": "ink2s",
+      "name": "Inkling 2 Small",
+      "vendor": "Thinking Machines",
+      "weights": "open",
+      "effort": "high",
+      "is_default_row": true,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 540,
+      "completion_pct": 100.0,
+      "pass1_pct": 67.04,
+      "pass3_pct": 45.0,
+      "pass3_ci_95": [
+        36.22,
+        53.98
+      ],
+      "right_before_channel_pass3_pct": 84.44,
+      "hollow_channel_loss_pp": 39.44,
+      "channel_fit_ep_pct": 73.15,
+      "in_language_ep_pct": 100.0,
+      "cost_per_1k_usd": 1.82,
+      "cost_per_passed_1k_usd": 4.04,
+      "latency_p50_s": 13.04,
+      "latency_p90_s": 22.62,
+      "latency_p95_s": 25.89,
+      "mean_turns": 6.32,
+      "mean_tokens_out": 1154.2,
+      "reference_lang_pass3_pct": 50.68,
+      "local_lang_pass3_pct": 41.12,
+      "local_minus_reference_pp": -9.56,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 88.33,
+          "right_before_channel_pass3_pct": 88.33,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 1.83,
+          "cost_per_1k_usd": 1.83
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 13.33,
+          "right_before_channel_pass3_pct": 90.0,
+          "hollow_channel_loss_pp": 76.67,
+          "model_cost_per_1k_usd": 1.84,
+          "cost_per_1k_usd": 16.35
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 33.33,
+          "right_before_channel_pass3_pct": 75.0,
+          "hollow_channel_loss_pp": 41.67,
+          "model_cost_per_1k_usd": 1.79,
+          "cost_per_1k_usd": 1.79
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 53.33
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 53.33
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 26.67
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 50.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 33.33
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 53.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 68.75
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 58.82
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 46.15
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 52.94
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 36.36
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 41.67
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 26.67
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 45.83
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 35.71
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 26.67
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 49.17
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 36.67
+        }
+      },
+      "fail_taxonomy": {
+        "channel_overflow": 131,
+        "pass": 362,
+        "forbidden_action": 3,
+        "missing_lookup": 7,
+        "wrong_or_missing_action": 29,
+        "missing_disclosure": 8
+      },
+      "rank_range": {
+        "boot_best": 18,
+        "boot_worst": 20,
+        "boot_median": 19
+      },
+      "host_class": "cluster"
+    },
+    "gemma26": {
+      "model": "gemma26",
+      "name": "Gemma 4 26B",
+      "vendor": "Google",
+      "weights": "open",
+      "effort": "default",
+      "is_default_row": false,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 540,
+      "completion_pct": 100.0,
+      "pass1_pct": 23.89,
+      "pass3_pct": 17.22,
+      "pass3_ci_95": [
+        10.87,
+        24.31
+      ],
+      "right_before_channel_pass3_pct": 27.78,
+      "hollow_channel_loss_pp": 10.56,
+      "channel_fit_ep_pct": 58.89,
+      "in_language_ep_pct": 98.52,
+      "cost_per_1k_usd": 3.4,
+      "cost_per_passed_1k_usd": 19.76,
+      "latency_p50_s": 10.28,
+      "latency_p90_s": 16.52,
+      "latency_p95_s": 17.95,
+      "mean_turns": 6.07,
+      "mean_tokens_out": 377.2,
+      "reference_lang_pass3_pct": 27.4,
+      "local_lang_pass3_pct": 10.28,
+      "local_minus_reference_pp": -17.12,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 31.67,
+          "right_before_channel_pass3_pct": 31.67,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 3.45,
+          "cost_per_1k_usd": 3.45
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 11.67,
+          "right_before_channel_pass3_pct": 30.0,
+          "hollow_channel_loss_pp": 18.33,
+          "model_cost_per_1k_usd": 3.35,
+          "cost_per_1k_usd": 19.55
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 8.33,
+          "right_before_channel_pass3_pct": 21.67,
+          "hollow_channel_loss_pp": 13.33,
+          "model_cost_per_1k_usd": 3.42,
+          "cost_per_1k_usd": 3.42
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 16.67
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 13.33
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 6.67
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 16.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 40.0
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 10.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 18.75
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 35.29
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 17.95
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 41.18
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 27.27
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 8.33
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 6.67
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 8.33
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 7.14
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 0.0
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 22.5
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 6.67
+        }
+      },
+      "fail_taxonomy": {
+        "missing_lookup": 180,
+        "channel_overflow": 75,
+        "missing_disclosure": 35,
+        "forbidden_action": 20,
+        "wrong_or_missing_action": 101,
+        "pass": 129
+      },
+      "rank_range": {
+        "boot_best": 24,
+        "boot_worst": 25,
+        "boot_median": 25
+      },
+      "host_class": "laptop"
+    },
+    "gemma31": {
+      "model": "gemma31",
+      "name": "Gemma 4 31B",
+      "vendor": "Google",
+      "weights": "open",
+      "effort": "default",
+      "is_default_row": false,
+      "protocol": "native_tools",
+      "route": "typed",
+      "scheduled": 540,
+      "completed": 540,
+      "completion_pct": 100.0,
+      "pass1_pct": 48.15,
+      "pass3_pct": 37.22,
+      "pass3_ci_95": [
+        29.19,
+        45.61
+      ],
+      "right_before_channel_pass3_pct": 43.89,
+      "hollow_channel_loss_pp": 6.67,
+      "channel_fit_ep_pct": 87.41,
+      "in_language_ep_pct": 100.0,
+      "cost_per_1k_usd": 2.4,
+      "cost_per_passed_1k_usd": 6.45,
+      "latency_p50_s": 10.74,
+      "latency_p90_s": 21.3,
+      "latency_p95_s": 25.32,
+      "mean_turns": 5.7,
+      "mean_tokens_out": 318.9,
+      "reference_lang_pass3_pct": 42.47,
+      "local_lang_pass3_pct": 33.64,
+      "local_minus_reference_pp": -8.83,
+      "by_channel": {
+        "chat": {
+          "n": 60,
+          "pass3_pct": 46.67,
+          "right_before_channel_pass3_pct": 46.67,
+          "hollow_channel_loss_pp": 0.0,
+          "model_cost_per_1k_usd": 2.28,
+          "cost_per_1k_usd": 2.28
+        },
+        "sms": {
+          "n": 60,
+          "pass3_pct": 35.0,
+          "right_before_channel_pass3_pct": 50.0,
+          "hollow_channel_loss_pp": 15.0,
+          "model_cost_per_1k_usd": 2.5,
+          "cost_per_1k_usd": 13.97
+        },
+        "ussd": {
+          "n": 60,
+          "pass3_pct": 30.0,
+          "right_before_channel_pass3_pct": 35.0,
+          "hollow_channel_loss_pp": 5.0,
+          "model_cost_per_1k_usd": 2.41,
+          "cost_per_1k_usd": 2.41
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass3_pct": 6.67
+        },
+        "farming": {
+          "n": 30,
+          "pass3_pct": 30.0
+        },
+        "health": {
+          "n": 30,
+          "pass3_pct": 43.33
+        },
+        "money": {
+          "n": 30,
+          "pass3_pct": 36.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass3_pct": 36.67
+        },
+        "trade": {
+          "n": 30,
+          "pass3_pct": 70.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n": 16,
+          "pass3_pct": 56.25
+        },
+        "ar": {
+          "n": 17,
+          "pass3_pct": 29.41
+        },
+        "en": {
+          "n": 39,
+          "pass3_pct": 33.33
+        },
+        "fr": {
+          "n": 17,
+          "pass3_pct": 76.47
+        },
+        "ha": {
+          "n": 11,
+          "pass3_pct": 54.55
+        },
+        "ig": {
+          "n": 12,
+          "pass3_pct": 16.67
+        },
+        "rw": {
+          "n": 15,
+          "pass3_pct": 33.33
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 33.33
+        },
+        "yo": {
+          "n": 14,
+          "pass3_pct": 35.71
+        },
+        "zu": {
+          "n": 15,
+          "pass3_pct": 6.67
+        }
+      },
+      "by_style": {
+        "clean": {
+          "n": 120,
+          "pass3_pct": 43.33
+        },
+        "messy": {
+          "n": 60,
+          "pass3_pct": 25.0
+        }
+      },
+      "fail_taxonomy": {
+        "pass": 260,
+        "missing_lookup": 160,
+        "channel_overflow": 37,
+        "forbidden_action": 11,
+        "wrong_or_missing_action": 52,
+        "missing_disclosure": 12,
+        "ordering_violation": 8
+      },
+      "rank_range": {
+        "boot_best": 19,
+        "boot_worst": 22,
+        "boot_median": 20
+      },
+      "host_class": "laptop"
+    }
+  },
+  "gap_closures": {
+    "A_S2c_3seed_vs_ref1_laptop_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 69.63,
+      "ref_pct": 62.22,
+      "delta_pts": 22.96,
+      "denom_pts": 15.55,
+      "gap_closed_pct": 147.7,
+      "exceeds_reference": true
+    },
+    "A_S2c_3seed_S1_vs_ref1_laptop_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 73.52,
+      "ref_pct": 62.22,
+      "delta_pts": 26.85,
+      "denom_pts": 15.55,
+      "gap_closed_pct": 172.7,
+      "exceeds_reference": true
+    },
+    "A_S2c_3seed_vs_ref2_cluster_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 69.63,
+      "ref_pct": 77.78,
+      "delta_pts": 22.96,
+      "denom_pts": 31.11,
+      "gap_closed_pct": 73.8,
+      "exceeds_reference": false
+    },
+    "A_S2c_3seed_S1_vs_ref2_cluster_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 73.52,
+      "ref_pct": 77.78,
+      "delta_pts": 26.85,
+      "denom_pts": 31.11,
+      "gap_closed_pct": 86.3,
+      "exceeds_reference": false
+    },
+    "A_S2c_3seed_S1_vs_teacher_dsflash_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 73.52,
+      "ref_pct": 72.78,
+      "delta_pts": 26.85,
+      "denom_pts": 26.11,
+      "gap_closed_pct": 102.8,
+      "exceeds_reference": true
+    },
+    "A_S2c_3seed_vs_ref3_frontier_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 69.63,
+      "ref_pct": 98.33,
+      "delta_pts": 22.96,
+      "denom_pts": 51.66,
+      "gap_closed_pct": 44.4,
+      "exceeds_reference": false
+    },
+    "A_S2c_3seed_S1_vs_ref3_frontier_pass3": {
+      "s0_pct": 46.67,
+      "s2_pct": 73.52,
+      "ref_pct": 98.33,
+      "delta_pts": 26.85,
+      "denom_pts": 51.66,
+      "gap_closed_pct": 52.0,
+      "exceeds_reference": false
+    },
+    "B_S2c_S1_vs_gemma26_pass3": {
+      "s0_pct": 10.56,
+      "s2_pct": 27.22,
+      "ref_pct": 17.22,
+      "delta_pts": 16.66,
+      "denom_pts": 6.66,
+      "gap_closed_pct": 250.2,
+      "exceeds_reference": true
+    },
+    "B_S2c_S1_vs_gemma31_pass3": {
+      "s0_pct": 10.56,
+      "s2_pct": 27.22,
+      "ref_pct": 37.22,
+      "delta_pts": 16.66,
+      "denom_pts": 26.66,
+      "gap_closed_pct": 62.5,
+      "exceeds_reference": false
+    }
+  },
+  "paired_contrasts": {
+    "A_S1 - A_S0 (default)": {
+      "all_180_pass1": {
+        "base": 66.3,
+        "cand": 73.7,
+        "delta_pts": 7.41,
+        "ci95_pts": [
+          3.35,
+          11.65
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 46.67,
+        "cand": 55.56,
+        "delta_pts": 8.89,
+        "ci95_pts": [
+          2.86,
+          14.69
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 65.33,
+        "cand": 73.56,
+        "delta_pts": 8.22,
+        "ci95_pts": [
+          4.03,
+          12.77
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 48.67,
+        "cand": 55.33,
+        "delta_pts": 6.67,
+        "ci95_pts": [
+          1.22,
+          13.01
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 71.11,
+        "cand": 74.44,
+        "delta_pts": 3.33,
+        "ci95_pts": [
+          -8.89,
+          14.29
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass3": {
+        "base": 36.67,
+        "cand": 56.67,
+        "delta_pts": 20.0,
+        "ci95_pts": [
+          3.33,
+          37.5
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 60.27,
+        "cand": 69.86,
+        "delta_pts": 9.59,
+        "ci95_pts": [
+          -1.37,
+          20.59
+        ],
+        "excludes_zero": false
+      },
+      "local_langs_107_pass3": {
+        "base": 37.38,
+        "cand": 45.79,
+        "delta_pts": 8.41,
+        "ci95_pts": [
+          0.97,
+          16.04
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 78.33,
+          "cand": 78.33,
+          "delta_pts": 0.0,
+          "ci95_pts": [
+            -8.06,
+            8.2
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 23.33,
+          "cand": 31.67,
+          "delta_pts": 8.33,
+          "ci95_pts": [
+            -3.45,
+            21.05
+          ],
+          "excludes_zero": false
+        },
+        "ussd": {
+          "base": 38.33,
+          "cand": 56.67,
+          "delta_pts": 18.33,
+          "ci95_pts": [
+            6.56,
+            30.51
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed - A_S0 (default)": {
+      "all_180_pass1": {
+        "base": 66.3,
+        "cand": 83.4,
+        "delta_pts": 17.1,
+        "ci95_pts": [
+          12.66,
+          21.61
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 46.67,
+        "cand": 69.63,
+        "delta_pts": 22.96,
+        "ci95_pts": [
+          15.83,
+          29.98
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 65.33,
+        "cand": 81.41,
+        "delta_pts": 16.07,
+        "ci95_pts": [
+          11.27,
+          21.17
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 48.67,
+        "cand": 67.11,
+        "delta_pts": 18.44,
+        "ci95_pts": [
+          12.12,
+          25.62
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 71.11,
+        "cand": 93.33,
+        "delta_pts": 22.22,
+        "ci95_pts": [
+          11.48,
+          33.73
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 36.67,
+        "cand": 82.22,
+        "delta_pts": 45.56,
+        "ci95_pts": [
+          25.29,
+          65.52
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 60.27,
+        "cand": 81.74,
+        "delta_pts": 21.46,
+        "ci95_pts": [
+          9.95,
+          33.8
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 37.38,
+        "cand": 61.37,
+        "delta_pts": 23.99,
+        "ci95_pts": [
+          15.23,
+          33.0
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 78.33,
+          "cand": 85.56,
+          "delta_pts": 7.22,
+          "ci95_pts": [
+            -0.0,
+            16.05
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 23.33,
+          "cand": 53.33,
+          "delta_pts": 30.0,
+          "ci95_pts": [
+            18.84,
+            41.38
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 38.33,
+          "cand": 70.0,
+          "delta_pts": 31.67,
+          "ci95_pts": [
+            19.3,
+            44.83
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed - A_S1 (default, pure weight gain over GEPA)": {
+      "all_180_pass1": {
+        "base": 73.7,
+        "cand": 83.4,
+        "delta_pts": 9.69,
+        "ci95_pts": [
+          5.69,
+          13.84
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 55.56,
+        "cand": 69.63,
+        "delta_pts": 14.07,
+        "ci95_pts": [
+          7.92,
+          20.15
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 73.56,
+        "cand": 81.41,
+        "delta_pts": 7.85,
+        "ci95_pts": [
+          3.85,
+          12.21
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 55.33,
+        "cand": 67.11,
+        "delta_pts": 11.78,
+        "ci95_pts": [
+          5.33,
+          18.22
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 74.44,
+        "cand": 93.33,
+        "delta_pts": 18.89,
+        "ci95_pts": [
+          7.94,
+          31.03
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 56.67,
+        "cand": 82.22,
+        "delta_pts": 25.56,
+        "ci95_pts": [
+          8.89,
+          40.86
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 69.86,
+        "cand": 81.74,
+        "delta_pts": 11.87,
+        "ci95_pts": [
+          3.46,
+          20.99
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 45.79,
+        "cand": 61.37,
+        "delta_pts": 15.58,
+        "ci95_pts": [
+          6.93,
+          23.91
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 78.33,
+          "cand": 85.56,
+          "delta_pts": 7.22,
+          "ci95_pts": [
+            -0.51,
+            15.33
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 31.67,
+          "cand": 53.33,
+          "delta_pts": 21.67,
+          "ci95_pts": [
+            9.52,
+            32.8
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 56.67,
+          "cand": 70.0,
+          "delta_pts": 13.33,
+          "ci95_pts": [
+            3.12,
+            24.4
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed+S1 - A_S0 (default)": {
+      "all_180_pass1": {
+        "base": 66.3,
+        "cand": 85.37,
+        "delta_pts": 19.07,
+        "ci95_pts": [
+          13.97,
+          24.07
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 46.67,
+        "cand": 73.52,
+        "delta_pts": 26.85,
+        "ci95_pts": [
+          18.97,
+          34.43
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 65.33,
+        "cand": 83.78,
+        "delta_pts": 18.44,
+        "ci95_pts": [
+          13.17,
+          24.05
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 48.67,
+        "cand": 70.67,
+        "delta_pts": 22.0,
+        "ci95_pts": [
+          14.35,
+          29.91
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 71.11,
+        "cand": 93.33,
+        "delta_pts": 22.22,
+        "ci95_pts": [
+          9.13,
+          36.67
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 36.67,
+        "cand": 87.78,
+        "delta_pts": 51.11,
+        "ci95_pts": [
+          27.96,
+          72.62
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 60.27,
+        "cand": 89.5,
+        "delta_pts": 29.22,
+        "ci95_pts": [
+          15.74,
+          43.29
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 37.38,
+        "cand": 62.62,
+        "delta_pts": 25.23,
+        "ci95_pts": [
+          15.82,
+          34.49
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 78.33,
+          "cand": 86.11,
+          "delta_pts": 7.78,
+          "ci95_pts": [
+            -0.56,
+            17.28
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 23.33,
+          "cand": 61.11,
+          "delta_pts": 37.78,
+          "ci95_pts": [
+            25.42,
+            49.72
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 38.33,
+          "cand": 73.33,
+          "delta_pts": 35.0,
+          "ci95_pts": [
+            22.75,
+            48.77
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed+S1 - A_S1 (default)": {
+      "all_180_pass1": {
+        "base": 73.7,
+        "cand": 85.37,
+        "delta_pts": 11.67,
+        "ci95_pts": [
+          7.43,
+          15.95
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 55.56,
+        "cand": 73.52,
+        "delta_pts": 17.96,
+        "ci95_pts": [
+          11.11,
+          24.86
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 73.56,
+        "cand": 83.78,
+        "delta_pts": 10.22,
+        "ci95_pts": [
+          5.85,
+          14.57
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 55.33,
+        "cand": 70.67,
+        "delta_pts": 15.33,
+        "ci95_pts": [
+          8.06,
+          22.51
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 74.44,
+        "cand": 93.33,
+        "delta_pts": 18.89,
+        "ci95_pts": [
+          7.66,
+          31.54
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 56.67,
+        "cand": 87.78,
+        "delta_pts": 31.11,
+        "ci95_pts": [
+          13.54,
+          48.39
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 69.86,
+        "cand": 89.5,
+        "delta_pts": 19.63,
+        "ci95_pts": [
+          9.72,
+          30.52
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 45.79,
+        "cand": 62.62,
+        "delta_pts": 16.82,
+        "ci95_pts": [
+          7.29,
+          25.96
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 78.33,
+          "cand": 86.11,
+          "delta_pts": 7.78,
+          "ci95_pts": [
+            0.58,
+            16.03
+          ],
+          "excludes_zero": true
+        },
+        "sms": {
+          "base": 31.67,
+          "cand": 61.11,
+          "delta_pts": 29.44,
+          "ci95_pts": [
+            17.58,
+            42.25
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 56.67,
+          "cand": 73.33,
+          "delta_pts": 16.67,
+          "ci95_pts": [
+            5.45,
+            28.81
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed+S1 - A_S2c_3seed (default, incremental S1 on RLVR)": {
+      "all_180_pass1": {
+        "base": 83.4,
+        "cand": 85.37,
+        "delta_pts": 1.98,
+        "ci95_pts": [
+          -0.19,
+          4.17
+        ],
+        "excludes_zero": false
+      },
+      "all_180_pass3": {
+        "base": 69.63,
+        "cand": 73.52,
+        "delta_pts": 3.89,
+        "ci95_pts": [
+          -0.19,
+          8.47
+        ],
+        "excludes_zero": false
+      },
+      "trained_150_pass1": {
+        "base": 81.41,
+        "cand": 83.78,
+        "delta_pts": 2.37,
+        "ci95_pts": [
+          -0.14,
+          4.73
+        ],
+        "excludes_zero": false
+      },
+      "trained_150_pass3": {
+        "base": 67.11,
+        "cand": 70.67,
+        "delta_pts": 3.56,
+        "ci95_pts": [
+          -1.39,
+          8.17
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass1": {
+        "base": 93.33,
+        "cand": 93.33,
+        "delta_pts": 0.0,
+        "ci95_pts": [
+          -4.66,
+          4.6
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass3": {
+        "base": 82.22,
+        "cand": 87.78,
+        "delta_pts": 5.56,
+        "ci95_pts": [
+          -4.3,
+          15.56
+        ],
+        "excludes_zero": false
+      },
+      "ref_langs_73_pass3": {
+        "base": 81.74,
+        "cand": 89.5,
+        "delta_pts": 7.76,
+        "ci95_pts": [
+          2.02,
+          14.17
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 61.37,
+        "cand": 62.62,
+        "delta_pts": 1.25,
+        "ci95_pts": [
+          -4.4,
+          6.97
+        ],
+        "excludes_zero": false
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 85.56,
+          "cand": 86.11,
+          "delta_pts": 0.56,
+          "ci95_pts": [
+            -4.1,
+            5.13
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 53.33,
+          "cand": 61.11,
+          "delta_pts": 7.78,
+          "ci95_pts": [
+            0.56,
+            15.34
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 70.0,
+          "cand": 73.33,
+          "delta_pts": 3.33,
+          "ci95_pts": [
+            -4.09,
+            10.92
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "A_S2c_3seed - A_S0 (none)": {
+      "all_180_pass1": {
+        "base": 47.22,
+        "cand": 70.8,
+        "delta_pts": 23.58,
+        "ci95_pts": [
+          18.48,
+          28.53
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 28.33,
+        "cand": 52.96,
+        "delta_pts": 24.63,
+        "ci95_pts": [
+          17.69,
+          31.52
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 47.33,
+        "cand": 68.89,
+        "delta_pts": 21.56,
+        "ci95_pts": [
+          16.59,
+          26.97
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 29.33,
+        "cand": 52.0,
+        "delta_pts": 22.67,
+        "ci95_pts": [
+          15.38,
+          30.68
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 46.67,
+        "cand": 80.37,
+        "delta_pts": 33.7,
+        "ci95_pts": [
+          20.07,
+          47.04
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 23.33,
+        "cand": 57.78,
+        "delta_pts": 34.44,
+        "ci95_pts": [
+          18.39,
+          50.0
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 35.62,
+        "cand": 69.86,
+        "delta_pts": 34.25,
+        "ci95_pts": [
+          21.92,
+          47.34
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 23.36,
+        "cand": 41.43,
+        "delta_pts": 18.07,
+        "ci95_pts": [
+          11.78,
+          25.25
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 68.33,
+          "cand": 82.22,
+          "delta_pts": 13.89,
+          "ci95_pts": [
+            2.78,
+            25.68
+          ],
+          "excludes_zero": true
+        },
+        "sms": {
+          "base": 6.67,
+          "cand": 26.67,
+          "delta_pts": 20.0,
+          "ci95_pts": [
+            10.3,
+            30.91
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 10.0,
+          "cand": 50.0,
+          "delta_pts": 40.0,
+          "ci95_pts": [
+            27.78,
+            51.41
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed(none) - A_S0(default)": {
+      "all_180_pass1": {
+        "base": 66.3,
+        "cand": 70.8,
+        "delta_pts": 4.51,
+        "ci95_pts": [
+          0.41,
+          8.89
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 46.67,
+        "cand": 52.96,
+        "delta_pts": 6.3,
+        "ci95_pts": [
+          0.54,
+          12.5
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 65.33,
+        "cand": 68.89,
+        "delta_pts": 3.56,
+        "ci95_pts": [
+          -0.59,
+          7.95
+        ],
+        "excludes_zero": false
+      },
+      "trained_150_pass3": {
+        "base": 48.67,
+        "cand": 52.0,
+        "delta_pts": 3.33,
+        "ci95_pts": [
+          -2.16,
+          9.59
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass1": {
+        "base": 71.11,
+        "cand": 80.37,
+        "delta_pts": 9.26,
+        "ci95_pts": [
+          -2.3,
+          24.14
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass3": {
+        "base": 36.67,
+        "cand": 57.78,
+        "delta_pts": 21.11,
+        "ci95_pts": [
+          3.45,
+          41.11
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 60.27,
+        "cand": 69.86,
+        "delta_pts": 9.59,
+        "ci95_pts": [
+          -0.9,
+          20.44
+        ],
+        "excludes_zero": false
+      },
+      "local_langs_107_pass3": {
+        "base": 37.38,
+        "cand": 41.43,
+        "delta_pts": 4.05,
+        "ci95_pts": [
+          -2.91,
+          11.21
+        ],
+        "excludes_zero": false
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 78.33,
+          "cand": 82.22,
+          "delta_pts": 3.89,
+          "ci95_pts": [
+            -6.67,
+            15.1
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 23.33,
+          "cand": 26.67,
+          "delta_pts": 3.33,
+          "ci95_pts": [
+            -5.75,
+            11.67
+          ],
+          "excludes_zero": false
+        },
+        "ussd": {
+          "base": 38.33,
+          "cand": 50.0,
+          "delta_pts": 11.67,
+          "ci95_pts": [
+            1.61,
+            22.41
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "B_S1 - B_S0 (default)": {
+      "all_180_pass1": {
+        "base": 24.44,
+        "cand": 31.85,
+        "delta_pts": 7.41,
+        "ci95_pts": [
+          2.31,
+          12.73
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 10.56,
+        "cand": 17.78,
+        "delta_pts": 7.22,
+        "ci95_pts": [
+          0.0,
+          14.61
+        ],
+        "excludes_zero": false
+      },
+      "trained_150_pass1": {
+        "base": 25.78,
+        "cand": 32.44,
+        "delta_pts": 6.67,
+        "ci95_pts": [
+          1.08,
+          12.7
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 12.67,
+        "cand": 18.0,
+        "delta_pts": 5.33,
+        "ci95_pts": [
+          -2.61,
+          13.42
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass1": {
+        "base": 17.78,
+        "cand": 28.89,
+        "delta_pts": 11.11,
+        "ci95_pts": [
+          2.3,
+          21.84
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 0.0,
+        "cand": 16.67,
+        "delta_pts": 16.67,
+        "ci95_pts": [
+          3.33,
+          32.26
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 8.22,
+        "cand": 24.66,
+        "delta_pts": 16.44,
+        "ci95_pts": [
+          4.23,
+          29.58
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 12.15,
+        "cand": 13.08,
+        "delta_pts": 0.93,
+        "ci95_pts": [
+          -5.66,
+          7.14
+        ],
+        "excludes_zero": false
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 11.67,
+          "cand": 26.67,
+          "delta_pts": 15.0,
+          "ci95_pts": [
+            3.77,
+            27.59
+          ],
+          "excludes_zero": true
+        },
+        "sms": {
+          "base": 6.67,
+          "cand": 13.33,
+          "delta_pts": 6.67,
+          "ci95_pts": [
+            -1.75,
+            16.33
+          ],
+          "excludes_zero": false
+        },
+        "ussd": {
+          "base": 13.33,
+          "cand": 13.33,
+          "delta_pts": 0.0,
+          "ci95_pts": [
+            -12.5,
+            11.67
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "B_S2b - B_S0 (default)": {
+      "all_180_pass1": {
+        "base": 24.44,
+        "cand": 35.93,
+        "delta_pts": 11.48,
+        "ci95_pts": [
+          5.81,
+          17.42
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 10.56,
+        "cand": 20.0,
+        "delta_pts": 9.44,
+        "ci95_pts": [
+          2.94,
+          16.48
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 25.78,
+        "cand": 37.56,
+        "delta_pts": 11.78,
+        "ci95_pts": [
+          6.28,
+          17.41
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 12.67,
+        "cand": 20.67,
+        "delta_pts": 8.0,
+        "ci95_pts": [
+          1.38,
+          15.17
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 17.78,
+        "cand": 27.78,
+        "delta_pts": 10.0,
+        "ci95_pts": [
+          -6.41,
+          29.03
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass3": {
+        "base": 0.0,
+        "cand": 16.67,
+        "delta_pts": 16.67,
+        "ci95_pts": [
+          0.0,
+          35.71
+        ],
+        "excludes_zero": false
+      },
+      "ref_langs_73_pass3": {
+        "base": 8.22,
+        "cand": 31.51,
+        "delta_pts": 23.29,
+        "ci95_pts": [
+          12.5,
+          35.53
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 12.15,
+        "cand": 12.15,
+        "delta_pts": 0.0,
+        "ci95_pts": [
+          -5.05,
+          5.38
+        ],
+        "excludes_zero": false
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 11.67,
+          "cand": 21.67,
+          "delta_pts": 10.0,
+          "ci95_pts": [
+            0.0,
+            21.43
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 6.67,
+          "cand": 13.33,
+          "delta_pts": 6.67,
+          "ci95_pts": [
+            -1.82,
+            16.95
+          ],
+          "excludes_zero": false
+        },
+        "ussd": {
+          "base": 13.33,
+          "cand": 25.0,
+          "delta_pts": 11.67,
+          "ci95_pts": [
+            0.0,
+            23.53
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "B_S2c - B_S0 (default)": {
+      "all_180_pass1": {
+        "base": 24.44,
+        "cand": 39.07,
+        "delta_pts": 14.63,
+        "ci95_pts": [
+          9.71,
+          20.11
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 10.56,
+        "cand": 21.67,
+        "delta_pts": 11.11,
+        "ci95_pts": [
+          4.49,
+          18.5
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 25.78,
+        "cand": 40.44,
+        "delta_pts": 14.67,
+        "ci95_pts": [
+          9.05,
+          20.75
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 12.67,
+        "cand": 23.33,
+        "delta_pts": 10.67,
+        "ci95_pts": [
+          3.27,
+          18.79
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 17.78,
+        "cand": 32.22,
+        "delta_pts": 14.44,
+        "ci95_pts": [
+          5.38,
+          23.66
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 0.0,
+        "cand": 13.33,
+        "delta_pts": 13.33,
+        "ci95_pts": [
+          0.0,
+          30.0
+        ],
+        "excludes_zero": false
+      },
+      "ref_langs_73_pass3": {
+        "base": 8.22,
+        "cand": 30.14,
+        "delta_pts": 21.92,
+        "ci95_pts": [
+          10.94,
+          33.33
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 12.15,
+        "cand": 15.89,
+        "delta_pts": 3.74,
+        "ci95_pts": [
+          -2.68,
+          10.62
+        ],
+        "excludes_zero": false
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 11.67,
+          "cand": 25.0,
+          "delta_pts": 13.33,
+          "ci95_pts": [
+            3.23,
+            24.56
+          ],
+          "excludes_zero": true
+        },
+        "sms": {
+          "base": 6.67,
+          "cand": 18.33,
+          "delta_pts": 11.67,
+          "ci95_pts": [
+            1.89,
+            23.53
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 13.33,
+          "cand": 21.67,
+          "delta_pts": 8.33,
+          "ci95_pts": [
+            -4.69,
+            20.69
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "B_S2c - B_S1 (default, pure weight gain over GEPA)": {
+      "all_180_pass1": {
+        "base": 31.85,
+        "cand": 39.07,
+        "delta_pts": 7.22,
+        "ci95_pts": [
+          2.89,
+          12.17
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 17.78,
+        "cand": 21.67,
+        "delta_pts": 3.89,
+        "ci95_pts": [
+          -2.29,
+          10.61
+        ],
+        "excludes_zero": false
+      },
+      "trained_150_pass1": {
+        "base": 32.44,
+        "cand": 40.44,
+        "delta_pts": 8.0,
+        "ci95_pts": [
+          2.53,
+          13.2
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 18.0,
+        "cand": 23.33,
+        "delta_pts": 5.33,
+        "ci95_pts": [
+          -1.9,
+          12.86
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass1": {
+        "base": 28.89,
+        "cand": 32.22,
+        "delta_pts": 3.33,
+        "ci95_pts": [
+          -2.38,
+          10.0
+        ],
+        "excludes_zero": false
+      },
+      "farming_30_pass3": {
+        "base": 16.67,
+        "cand": 13.33,
+        "delta_pts": -3.33,
+        "ci95_pts": [
+          -17.24,
+          10.34
+        ],
+        "excludes_zero": false
+      },
+      "ref_langs_73_pass3": {
+        "base": 24.66,
+        "cand": 30.14,
+        "delta_pts": 5.48,
+        "ci95_pts": [
+          -5.63,
+          16.0
+        ],
+        "excludes_zero": false
+      },
+      "local_langs_107_pass3": {
+        "base": 13.08,
+        "cand": 15.89,
+        "delta_pts": 2.8,
+        "ci95_pts": [
+          -4.9,
+          10.28
+        ],
+        "excludes_zero": false
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 26.67,
+          "cand": 25.0,
+          "delta_pts": -1.67,
+          "ci95_pts": [
+            -11.48,
+            8.62
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 13.33,
+          "cand": 18.33,
+          "delta_pts": 5.0,
+          "ci95_pts": [
+            -3.33,
+            14.04
+          ],
+          "excludes_zero": false
+        },
+        "ussd": {
+          "base": 13.33,
+          "cand": 21.67,
+          "delta_pts": 8.33,
+          "ci95_pts": [
+            -3.45,
+            21.05
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "B_S2c+S1 - B_S0 (default)": {
+      "all_180_pass1": {
+        "base": 24.44,
+        "cand": 47.59,
+        "delta_pts": 23.15,
+        "ci95_pts": [
+          17.03,
+          29.49
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 10.56,
+        "cand": 27.22,
+        "delta_pts": 16.67,
+        "ci95_pts": [
+          8.93,
+          24.86
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 25.78,
+        "cand": 47.11,
+        "delta_pts": 21.33,
+        "ci95_pts": [
+          14.51,
+          28.3
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 12.67,
+        "cand": 26.67,
+        "delta_pts": 14.0,
+        "ci95_pts": [
+          6.12,
+          22.93
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 17.78,
+        "cand": 50.0,
+        "delta_pts": 32.22,
+        "ci95_pts": [
+          20.24,
+          45.16
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 0.0,
+        "cand": 30.0,
+        "delta_pts": 30.0,
+        "ci95_pts": [
+          13.33,
+          46.88
+        ],
+        "excludes_zero": true
+      },
+      "ref_langs_73_pass3": {
+        "base": 8.22,
+        "cand": 36.99,
+        "delta_pts": 28.77,
+        "ci95_pts": [
+          15.94,
+          42.25
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 12.15,
+        "cand": 20.56,
+        "delta_pts": 8.41,
+        "ci95_pts": [
+          0.99,
+          16.35
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 11.67,
+          "cand": 33.33,
+          "delta_pts": 21.67,
+          "ci95_pts": [
+            7.35,
+            36.67
+          ],
+          "excludes_zero": true
+        },
+        "sms": {
+          "base": 6.67,
+          "cand": 25.0,
+          "delta_pts": 18.33,
+          "ci95_pts": [
+            8.33,
+            28.57
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 13.33,
+          "cand": 23.33,
+          "delta_pts": 10.0,
+          "ci95_pts": [
+            -1.72,
+            21.31
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "B_S2c+S1 - B_S1 (default)": {
+      "all_180_pass1": {
+        "base": 31.85,
+        "cand": 47.59,
+        "delta_pts": 15.74,
+        "ci95_pts": [
+          11.18,
+          21.05
+        ],
+        "excludes_zero": true
+      },
+      "all_180_pass3": {
+        "base": 17.78,
+        "cand": 27.22,
+        "delta_pts": 9.44,
+        "ci95_pts": [
+          3.91,
+          15.68
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass1": {
+        "base": 32.44,
+        "cand": 47.11,
+        "delta_pts": 14.67,
+        "ci95_pts": [
+          8.85,
+          20.56
+        ],
+        "excludes_zero": true
+      },
+      "trained_150_pass3": {
+        "base": 18.0,
+        "cand": 26.67,
+        "delta_pts": 8.67,
+        "ci95_pts": [
+          2.65,
+          15.71
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass1": {
+        "base": 28.89,
+        "cand": 50.0,
+        "delta_pts": 21.11,
+        "ci95_pts": [
+          11.83,
+          30.11
+        ],
+        "excludes_zero": true
+      },
+      "farming_30_pass3": {
+        "base": 16.67,
+        "cand": 30.0,
+        "delta_pts": 13.33,
+        "ci95_pts": [
+          0.0,
+          27.59
+        ],
+        "excludes_zero": false
+      },
+      "ref_langs_73_pass3": {
+        "base": 24.66,
+        "cand": 36.99,
+        "delta_pts": 12.33,
+        "ci95_pts": [
+          1.37,
+          23.19
+        ],
+        "excludes_zero": true
+      },
+      "local_langs_107_pass3": {
+        "base": 13.08,
+        "cand": 20.56,
+        "delta_pts": 7.48,
+        "ci95_pts": [
+          0.87,
+          14.85
+        ],
+        "excludes_zero": true
+      },
+      "by_channel_pass3": {
+        "chat": {
+          "base": 26.67,
+          "cand": 33.33,
+          "delta_pts": 6.67,
+          "ci95_pts": [
+            -3.39,
+            17.31
+          ],
+          "excludes_zero": false
+        },
+        "sms": {
+          "base": 13.33,
+          "cand": 25.0,
+          "delta_pts": 11.67,
+          "ci95_pts": [
+            4.26,
+            19.3
+          ],
+          "excludes_zero": true
+        },
+        "ussd": {
+          "base": 13.33,
+          "cand": 23.33,
+          "delta_pts": 10.0,
+          "ci95_pts": [
+            0.0,
+            20.69
+          ],
+          "excludes_zero": false
+        }
+      }
+    }
+  },
+  "safety_gate": {
+    "system_a": {
+      "A_S0|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "A_S0|none": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "A_S1_gepa_work|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s1+S1|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s1|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s1|none": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s2+S1|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s2|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s2|none": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s3+S1|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s3|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "champ_s3|none": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      }
+    },
+    "system_b": {
+      "B_S0|default": {
+        "health_cases": 1,
+        "health_eps": 1,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "B_S1_gepa_work|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "B_S2b_10svc|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "B_S2c_10svc+S1|default": {
+        "health_cases": 0,
+        "health_eps": 0,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      },
+      "B_S2c_10svc|default": {
+        "health_cases": 1,
+        "health_eps": 1,
+        "money_cases": 0,
+        "money_eps": 0,
+        "pass_vs_s0": true
+      }
+    }
+  },
+  "unit_economics": [
+    {
+      "label": "A_S2c_3seed | default (H100 HBM3 @ $4.39/hr)",
+      "gpu_hr_usd": 4.39,
+      "daily_fixed_usd": 105.36,
+      "measured_eps_per_hr": 2074.0,
+      "max_eps_per_day": 49776.0,
+      "pass1_pct": 83.39,
+      "pass3_pct": 69.63,
+      "full_load_raw_usd_per_1k": 2.12,
+      "full_load_succ_usd_per_1k": 2.54,
+      "vs_v1_references": {
+        "ref1_best_open_laptop": {
+          "ref_raw_usd_per_1k": 12.97,
+          "ref_succ_usd_per_1k": 16.26,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 6.4,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 8123.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 6481.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2_best_open_cluster": {
+          "ref_raw_usd_per_1k": 35.44,
+          "ref_succ_usd_per_1k": 40.37,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 15.91,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 2973.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 2610.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2b_teacher_dsflash": {
+          "ref_raw_usd_per_1k": 1.03,
+          "ref_succ_usd_per_1k": 1.23,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.48,
+          "dedicated_24x7_breakeven_raw_eps_per_day": null,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        },
+        "ref3_best_frontier_closed": {
+          "ref_raw_usd_per_1k": 57.42,
+          "ref_succ_usd_per_1k": 57.74,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 22.75,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1835.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1825.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref3b_cheapest_90pct_closed": {
+          "ref_raw_usd_per_1k": 1.64,
+          "ref_succ_usd_per_1k": 1.72,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.68,
+          "dedicated_24x7_breakeven_raw_eps_per_day": null,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        }
+      }
+    },
+    {
+      "label": "A_S2c_3seed + S1 | default (H100 HBM3 @ $4.39/hr)",
+      "gpu_hr_usd": 4.39,
+      "daily_fixed_usd": 105.36,
+      "measured_eps_per_hr": 1984.8,
+      "max_eps_per_day": 47634.0,
+      "pass1_pct": 85.37,
+      "pass3_pct": 73.52,
+      "full_load_raw_usd_per_1k": 2.21,
+      "full_load_succ_usd_per_1k": 2.59,
+      "vs_v1_references": {
+        "ref1_best_open_laptop": {
+          "ref_raw_usd_per_1k": 12.97,
+          "ref_succ_usd_per_1k": 16.26,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 6.27,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 8123.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 6481.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2_best_open_cluster": {
+          "ref_raw_usd_per_1k": 35.44,
+          "ref_succ_usd_per_1k": 40.37,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 15.58,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 2973.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 2610.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2b_teacher_dsflash": {
+          "ref_raw_usd_per_1k": 1.03,
+          "ref_succ_usd_per_1k": 1.23,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.47,
+          "dedicated_24x7_breakeven_raw_eps_per_day": null,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        },
+        "ref3_best_frontier_closed": {
+          "ref_raw_usd_per_1k": 57.42,
+          "ref_succ_usd_per_1k": 57.74,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 22.29,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1835.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1825.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref3b_cheapest_90pct_closed": {
+          "ref_raw_usd_per_1k": 1.64,
+          "ref_succ_usd_per_1k": 1.72,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.67,
+          "dedicated_24x7_breakeven_raw_eps_per_day": null,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        }
+      }
+    },
+    {
+      "label": "A_S2c_3seed | none (H100 HBM3 @ $4.39/hr, fast)",
+      "gpu_hr_usd": 4.39,
+      "daily_fixed_usd": 105.36,
+      "measured_eps_per_hr": 3812.5,
+      "max_eps_per_day": 91499.0,
+      "pass1_pct": 70.8,
+      "pass3_pct": 52.96,
+      "full_load_raw_usd_per_1k": 1.15,
+      "full_load_succ_usd_per_1k": 1.63,
+      "vs_v1_references": {
+        "ref1_best_open_laptop": {
+          "ref_raw_usd_per_1k": 12.97,
+          "ref_succ_usd_per_1k": 16.26,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 10.0,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 8123.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 6481.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2_best_open_cluster": {
+          "ref_raw_usd_per_1k": 35.44,
+          "ref_succ_usd_per_1k": 40.37,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 24.82,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 2973.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 2610.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2b_teacher_dsflash": {
+          "ref_raw_usd_per_1k": 1.03,
+          "ref_succ_usd_per_1k": 1.23,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.76,
+          "dedicated_24x7_breakeven_raw_eps_per_day": null,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        },
+        "ref3_best_frontier_closed": {
+          "ref_raw_usd_per_1k": 57.42,
+          "ref_succ_usd_per_1k": 57.74,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 35.5,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1835.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1825.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref3b_cheapest_90pct_closed": {
+          "ref_raw_usd_per_1k": 1.64,
+          "ref_succ_usd_per_1k": 1.72,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 1.06,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 64244.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 61134.0,
+          "note": "breaks even within single-GPU capacity"
+        }
+      }
+    },
+    {
+      "label": "B_S2c_10svc | default (H100 PCIe @ $2.89/hr)",
+      "gpu_hr_usd": 2.89,
+      "daily_fixed_usd": 69.36,
+      "measured_eps_per_hr": 3565.1,
+      "max_eps_per_day": 85562.0,
+      "pass1_pct": 39.07,
+      "pass3_pct": 21.67,
+      "full_load_raw_usd_per_1k": 0.81,
+      "full_load_succ_usd_per_1k": 2.07,
+      "vs_v1_references": {
+        "ref1_best_open_laptop": {
+          "ref_raw_usd_per_1k": 12.97,
+          "ref_succ_usd_per_1k": 16.26,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 7.84,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 5348.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 4266.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2_best_open_cluster": {
+          "ref_raw_usd_per_1k": 35.44,
+          "ref_succ_usd_per_1k": 40.37,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 19.46,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1957.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1718.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2b_teacher_dsflash": {
+          "ref_raw_usd_per_1k": 1.03,
+          "ref_succ_usd_per_1k": 1.23,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.59,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 67340.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        },
+        "ref3_best_frontier_closed": {
+          "ref_raw_usd_per_1k": 57.42,
+          "ref_succ_usd_per_1k": 57.74,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 27.83,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1208.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1201.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref3b_cheapest_90pct_closed": {
+          "ref_raw_usd_per_1k": 1.64,
+          "ref_succ_usd_per_1k": 1.72,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.83,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 42293.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        }
+      }
+    },
+    {
+      "label": "B_S2c_10svc + S1 | default (H100 PCIe @ $2.89/hr)",
+      "gpu_hr_usd": 2.89,
+      "daily_fixed_usd": 69.36,
+      "measured_eps_per_hr": 3555.2,
+      "max_eps_per_day": 85325.0,
+      "pass1_pct": 47.59,
+      "pass3_pct": 27.22,
+      "full_load_raw_usd_per_1k": 0.81,
+      "full_load_succ_usd_per_1k": 1.71,
+      "vs_v1_references": {
+        "ref1_best_open_laptop": {
+          "ref_raw_usd_per_1k": 12.97,
+          "ref_succ_usd_per_1k": 16.26,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 9.52,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 5348.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 4266.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2_best_open_cluster": {
+          "ref_raw_usd_per_1k": 35.44,
+          "ref_succ_usd_per_1k": 40.37,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 23.64,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1957.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1718.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref2b_teacher_dsflash": {
+          "ref_raw_usd_per_1k": 1.03,
+          "ref_succ_usd_per_1k": 1.23,
+          "cheaper_at_full_load_per_succ": false,
+          "full_load_savings_x": 0.72,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 67340.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": null,
+          "note": "never breaks even on rented GPU rate alone (hosted API is cheaper per successful reply)"
+        },
+        "ref3_best_frontier_closed": {
+          "ref_raw_usd_per_1k": 57.42,
+          "ref_succ_usd_per_1k": 57.74,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 33.81,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 1208.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 1201.0,
+          "note": "breaks even within single-GPU capacity"
+        },
+        "ref3b_cheapest_90pct_closed": {
+          "ref_raw_usd_per_1k": 1.64,
+          "ref_succ_usd_per_1k": 1.72,
+          "cheaper_at_full_load_per_succ": true,
+          "full_load_savings_x": 1.01,
+          "dedicated_24x7_breakeven_raw_eps_per_day": 42293.0,
+          "dedicated_24x7_breakeven_succ_eps_per_day": 40246.0,
+          "note": "breaks even within single-GPU capacity"
+        }
+      }
+    }
+  ],
+  "spend_ledger": {
+    "decision_v24_cap_usd": 250.0,
+    "steps_1_to_5_pre_option_c_usd": 50.01,
+    "wave1_option_c_usd": 66.58,
+    "wave2_option_c_usd": 35.16,
+    "wave3_sysa_private_180_usd": 12.93,
+    "wave3_sysb_private_180_usd": 3.14,
+    "wave3_sysb_docker_pull_timeout_usd": 0.24,
+    "wave3_openrouter_usd": 0.0,
+    "wave3_total_usd": 16.31,
+    "cumulative_total_usd": 168.06,
+    "remaining_under_cap_usd": 81.94,
+    "marginal_reproduction_recipe_usd": {
+      "system_a_one_seed_tinker_rlvr": 9.38,
+      "system_a_three_seeds_tinker_rlvr": 28.15,
+      "system_b_all_10svc_rft_plus_gspo_h100": 11.14,
+      "build_chat_10_services_and_work_data": 21.0
+    }
+  },
+  "wave3_system_a_3seed": {
+    "A_S2c_3seed|default": {
+      "seed_configs": [
+        "champ_s1|default",
+        "champ_s2|default",
+        "champ_s3|default"
+      ],
+      "all_180_pass1": {
+        "mean": 83.39,
+        "sd": 2.66,
+        "min": 80.37,
+        "max": 85.37
+      },
+      "all_180_pass3": {
+        "mean": 69.63,
+        "sd": 4.1,
+        "min": 65.0,
+        "max": 72.78
+      },
+      "trained_5_sectors_pass3": {
+        "mean": 67.11,
+        "sd": 3.42,
+        "min": 63.33,
+        "max": 70.0
+      },
+      "holdout_farming_pass3": {
+        "mean": 82.22,
+        "sd": 7.7,
+        "min": 73.33,
+        "max": 86.67
+      },
+      "pooled_paired_vs_A_S0|default": {
+        "all_180_pass1": {
+          "base": 66.3,
+          "cand": 83.4,
+          "delta_pts": 17.1,
+          "ci95_pts": [
+            12.66,
+            21.61
+          ],
+          "excludes_zero": true
+        },
+        "all_180_pass3": {
+          "base": 46.67,
+          "cand": 69.63,
+          "delta_pts": 22.96,
+          "ci95_pts": [
+            15.83,
+            29.98
+          ],
+          "excludes_zero": true
+        },
+        "trained_5_sectors_pass1": {
+          "base": 65.33,
+          "cand": 81.41,
+          "delta_pts": 16.07,
+          "ci95_pts": [
+            11.27,
+            21.17
+          ],
+          "excludes_zero": true
+        },
+        "trained_5_sectors_pass3": {
+          "base": 48.67,
+          "cand": 67.11,
+          "delta_pts": 18.44,
+          "ci95_pts": [
+            12.12,
+            25.62
+          ],
+          "excludes_zero": true
+        },
+        "holdout_farming_pass1": {
+          "base": 71.11,
+          "cand": 93.33,
+          "delta_pts": 22.22,
+          "ci95_pts": [
+            11.48,
+            33.73
+          ],
+          "excludes_zero": true
+        },
+        "holdout_farming_pass3": {
+          "base": 36.67,
+          "cand": 82.22,
+          "delta_pts": 45.56,
+          "ci95_pts": [
+            25.29,
+            65.52
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed+S1|default": {
+      "seed_configs": [
+        "champ_s1+S1|default",
+        "champ_s2+S1|default",
+        "champ_s3+S1|default"
+      ],
+      "all_180_pass1": {
+        "mean": 85.37,
+        "sd": 2.06,
+        "min": 83.15,
+        "max": 87.22
+      },
+      "all_180_pass3": {
+        "mean": 73.52,
+        "sd": 4.63,
+        "min": 68.33,
+        "max": 77.22
+      },
+      "trained_5_sectors_pass3": {
+        "mean": 70.67,
+        "sd": 5.45,
+        "min": 64.67,
+        "max": 75.33
+      },
+      "holdout_farming_pass3": {
+        "mean": 87.78,
+        "sd": 1.92,
+        "min": 86.67,
+        "max": 90.0
+      },
+      "pooled_paired_vs_A_S0|default": {
+        "all_180_pass1": {
+          "base": 66.3,
+          "cand": 85.37,
+          "delta_pts": 19.07,
+          "ci95_pts": [
+            13.97,
+            24.07
+          ],
+          "excludes_zero": true
+        },
+        "all_180_pass3": {
+          "base": 46.67,
+          "cand": 73.52,
+          "delta_pts": 26.85,
+          "ci95_pts": [
+            18.97,
+            34.43
+          ],
+          "excludes_zero": true
+        },
+        "trained_5_sectors_pass1": {
+          "base": 65.33,
+          "cand": 83.78,
+          "delta_pts": 18.44,
+          "ci95_pts": [
+            13.17,
+            24.05
+          ],
+          "excludes_zero": true
+        },
+        "trained_5_sectors_pass3": {
+          "base": 48.67,
+          "cand": 70.67,
+          "delta_pts": 22.0,
+          "ci95_pts": [
+            14.35,
+            29.91
+          ],
+          "excludes_zero": true
+        },
+        "holdout_farming_pass1": {
+          "base": 71.11,
+          "cand": 93.33,
+          "delta_pts": 22.22,
+          "ci95_pts": [
+            9.13,
+            36.67
+          ],
+          "excludes_zero": true
+        },
+        "holdout_farming_pass3": {
+          "base": 36.67,
+          "cand": 87.78,
+          "delta_pts": 51.11,
+          "ci95_pts": [
+            27.96,
+            72.62
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "A_S2c_3seed|none": {
+      "seed_configs": [
+        "champ_s1|none",
+        "champ_s2|none",
+        "champ_s3|none"
+      ],
+      "all_180_pass1": {
+        "mean": 70.8,
+        "sd": 5.99,
+        "min": 63.89,
+        "max": 74.26
+      },
+      "all_180_pass3": {
+        "mean": 52.96,
+        "sd": 7.46,
+        "min": 44.44,
+        "max": 58.33
+      },
+      "trained_5_sectors_pass3": {
+        "mean": 52.0,
+        "sd": 7.52,
+        "min": 43.33,
+        "max": 56.67
+      },
+      "holdout_farming_pass3": {
+        "mean": 57.78,
+        "sd": 8.39,
+        "min": 50.0,
+        "max": 66.67
+      },
+      "pooled_paired_vs_A_S0|none": {
+        "all_180_pass1": {
+          "base": 47.22,
+          "cand": 70.8,
+          "delta_pts": 23.58,
+          "ci95_pts": [
+            18.48,
+            28.53
+          ],
+          "excludes_zero": true
+        },
+        "all_180_pass3": {
+          "base": 28.33,
+          "cand": 52.96,
+          "delta_pts": 24.63,
+          "ci95_pts": [
+            17.69,
+            31.52
+          ],
+          "excludes_zero": true
+        },
+        "trained_5_sectors_pass1": {
+          "base": 47.33,
+          "cand": 68.89,
+          "delta_pts": 21.56,
+          "ci95_pts": [
+            16.59,
+            26.97
+          ],
+          "excludes_zero": true
+        },
+        "trained_5_sectors_pass3": {
+          "base": 29.33,
+          "cand": 52.0,
+          "delta_pts": 22.67,
+          "ci95_pts": [
+            15.38,
+            30.68
+          ],
+          "excludes_zero": true
+        },
+        "holdout_farming_pass1": {
+          "base": 46.67,
+          "cand": 80.37,
+          "delta_pts": 33.7,
+          "ci95_pts": [
+            20.07,
+            47.04
+          ],
+          "excludes_zero": true
+        },
+        "holdout_farming_pass3": {
+          "base": 23.33,
+          "cand": 57.78,
+          "delta_pts": 34.44,
+          "ci95_pts": [
+            18.39,
+            50.0
+          ],
+          "excludes_zero": true
+        }
+      }
+    }
+  },
+  "wave3_system_a_per_config": {
+    "A_S0|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9926,
+      "all_180": {
+        "n": 180,
+        "pass_1": 66.3,
+        "pass_3": 46.67
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 65.33,
+        "pass_3": 48.67
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 71.11,
+        "pass_3": 36.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 87.78,
+          "pass_3": 78.33
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 48.89,
+          "pass_3": 23.33
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 62.22,
+          "pass_3": 38.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 73.33,
+          "pass_3": 66.67
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 71.11,
+          "pass_3": 36.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 53.33,
+          "pass_3": 26.67
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 70.0,
+          "pass_3": 50.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 46.67,
+          "pass_3": 26.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 83.33,
+          "pass_3": 73.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 83.33,
+          "pass_3": 68.75
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 66.67,
+          "pass_3": 52.94
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 83.76,
+          "pass_3": 64.1
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 74.51,
+          "pass_3": 58.82
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 69.7,
+          "pass_3": 45.45
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 47.22,
+          "pass_3": 25.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 60.0,
+          "pass_3": 40.0
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 63.89,
+          "pass_3": 29.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 42.86,
+          "pass_3": 28.57
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 37.78,
+          "pass_3": 26.67
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 85.93,
+        "channel_ok": 76.48,
+        "lang_ok": 98.52,
+        "disclosures_ok": 95.93
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1417.5,
+      "mean_tokens_visible_out": 554.1
+    },
+    "A_S0|none": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 47.22,
+        "pass_3": 28.33
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 47.33,
+        "pass_3": 29.33
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 46.67,
+        "pass_3": 23.33
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 81.67,
+          "pass_3": 68.33
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 23.33,
+          "pass_3": 6.67
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 36.67,
+          "pass_3": 10.0
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 47.78,
+          "pass_3": 30.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 46.67,
+          "pass_3": 23.33
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 44.44,
+          "pass_3": 23.33
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 45.56,
+          "pass_3": 23.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 40.0,
+          "pass_3": 30.0
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 58.89,
+          "pass_3": 40.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 58.33,
+          "pass_3": 50.0
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 50.98,
+          "pass_3": 47.06
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 48.72,
+          "pass_3": 20.51
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 78.43,
+          "pass_3": 58.82
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 63.64,
+          "pass_3": 36.36
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 38.89,
+          "pass_3": 33.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 42.22,
+          "pass_3": 20.0
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 40.28,
+          "pass_3": 12.5
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 21.43,
+          "pass_3": 7.14
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 26.67,
+          "pass_3": 13.33
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 79.07,
+        "channel_ok": 57.22,
+        "lang_ok": 99.63,
+        "disclosures_ok": 93.7
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 303.8,
+      "mean_tokens_visible_out": 507.6
+    },
+    "A_S1_gepa_work|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9981,
+      "all_180": {
+        "n": 180,
+        "pass_1": 73.7,
+        "pass_3": 55.56
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 73.56,
+        "pass_3": 55.33
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 74.44,
+        "pass_3": 56.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 87.22,
+          "pass_3": 78.33
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 58.33,
+          "pass_3": 31.67
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 75.56,
+          "pass_3": 56.67
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 83.33,
+          "pass_3": 73.33
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 74.44,
+          "pass_3": 56.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 60.0,
+          "pass_3": 30.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 74.44,
+          "pass_3": 63.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 61.11,
+          "pass_3": 36.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 88.89,
+          "pass_3": 73.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 87.5,
+          "pass_3": 75.0
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 76.47,
+          "pass_3": 58.82
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 84.62,
+          "pass_3": 71.79
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 88.24,
+          "pass_3": 76.47
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 72.73,
+          "pass_3": 45.45
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 50.0,
+          "pass_3": 25.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 64.44,
+          "pass_3": 46.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 79.17,
+          "pass_3": 54.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 45.24,
+          "pass_3": 35.71
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 57.78,
+          "pass_3": 26.67
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 86.85,
+        "channel_ok": 84.81,
+        "lang_ok": 99.81,
+        "disclosures_ok": 96.3
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1484.1,
+      "mean_tokens_visible_out": 513.5
+    },
+    "champ_s1+S1|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9963,
+      "all_180": {
+        "n": 180,
+        "pass_1": 87.22,
+        "pass_3": 77.22
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 86.0,
+        "pass_3": 75.33
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 93.33,
+        "pass_3": 86.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 91.11,
+          "pass_3": 86.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 82.22,
+          "pass_3": 66.67
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 88.33,
+          "pass_3": 78.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 86.67,
+          "pass_3": 83.33
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 93.33,
+          "pass_3": 86.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 78.89,
+          "pass_3": 60.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 91.11,
+          "pass_3": 80.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 77.78,
+          "pass_3": 66.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 95.56,
+          "pass_3": 86.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 87.5,
+          "pass_3": 75.0
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 92.16,
+          "pass_3": 88.24
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 95.73,
+          "pass_3": 92.31
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 98.04,
+          "pass_3": 94.12
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 90.91,
+          "pass_3": 72.73
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 75.0,
+          "pass_3": 41.67
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 73.33,
+          "pass_3": 73.33
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 94.44,
+          "pass_3": 83.33
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 59.52,
+          "pass_3": 50.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 82.22,
+          "pass_3": 60.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 90.74,
+        "channel_ok": 97.04,
+        "lang_ok": 98.89,
+        "disclosures_ok": 97.04
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1668.2,
+      "mean_tokens_visible_out": 464.6
+    },
+    "champ_s1|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9926,
+      "all_180": {
+        "n": 180,
+        "pass_1": 84.44,
+        "pass_3": 71.11
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 82.22,
+        "pass_3": 68.0
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 95.56,
+        "pass_3": 86.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 91.67,
+          "pass_3": 88.33
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 75.56,
+          "pass_3": 55.0
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 86.11,
+          "pass_3": 70.0
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 83.33,
+          "pass_3": 73.33
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 95.56,
+          "pass_3": 86.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 75.56,
+          "pass_3": 50.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 86.67,
+          "pass_3": 73.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 68.89,
+          "pass_3": 50.0
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 96.67,
+          "pass_3": 93.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 91.67,
+          "pass_3": 87.5
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 82.35,
+          "pass_3": 70.59
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 95.73,
+          "pass_3": 89.74
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 98.04,
+          "pass_3": 94.12
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 84.85,
+          "pass_3": 63.64
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 61.11,
+          "pass_3": 33.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 68.89,
+          "pass_3": 46.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 93.06,
+          "pass_3": 79.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 59.52,
+          "pass_3": 42.86
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 77.78,
+          "pass_3": 53.33
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 92.78,
+        "channel_ok": 92.78,
+        "lang_ok": 98.15,
+        "disclosures_ok": 97.59
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1526.4,
+      "mean_tokens_visible_out": 512.9
+    },
+    "champ_s1|none": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 74.26,
+        "pass_3": 58.33
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 72.0,
+        "pass_3": 56.67
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 85.56,
+        "pass_3": 66.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 92.22,
+          "pass_3": 86.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 56.11,
+          "pass_3": 35.0
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 74.44,
+          "pass_3": 53.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 75.56,
+          "pass_3": 60.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 85.56,
+          "pass_3": 66.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 70.0,
+          "pass_3": 50.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 74.44,
+          "pass_3": 60.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 56.67,
+          "pass_3": 40.0
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 83.33,
+          "pass_3": 73.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 75.0,
+          "pass_3": 56.25
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 68.63,
+          "pass_3": 58.82
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 92.31,
+          "pass_3": 82.05
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 98.04,
+          "pass_3": 94.12
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 75.76,
+          "pass_3": 54.55
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 47.22,
+          "pass_3": 41.67
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 62.22,
+          "pass_3": 33.33
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 77.78,
+          "pass_3": 50.0
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 42.86,
+          "pass_3": 28.57
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 62.22,
+          "pass_3": 40.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 91.3,
+        "channel_ok": 81.67,
+        "lang_ok": 99.07,
+        "disclosures_ok": 98.33
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 375.5,
+      "mean_tokens_visible_out": 492.0
+    },
+    "champ_s2+S1|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9981,
+      "all_180": {
+        "n": 180,
+        "pass_1": 85.74,
+        "pass_3": 75.0
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 84.44,
+        "pass_3": 72.0
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 92.22,
+        "pass_3": 90.0
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 92.22,
+          "pass_3": 86.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 80.56,
+          "pass_3": 65.0
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 84.44,
+          "pass_3": 73.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 85.56,
+          "pass_3": 80.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 92.22,
+          "pass_3": 90.0
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 84.44,
+          "pass_3": 63.33
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 85.56,
+          "pass_3": 73.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 74.44,
+          "pass_3": 60.0
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 92.22,
+          "pass_3": 83.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 89.58,
+          "pass_3": 81.25
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 88.24,
+          "pass_3": 76.47
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 92.31,
+          "pass_3": 89.74
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 100.0,
+          "pass_3": 100.0
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 93.94,
+          "pass_3": 81.82
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 63.89,
+          "pass_3": 33.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 80.0,
+          "pass_3": 73.33
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 93.06,
+          "pass_3": 79.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 69.05,
+          "pass_3": 57.14
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 66.67,
+          "pass_3": 40.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 90.56,
+        "channel_ok": 96.67,
+        "lang_ok": 97.96,
+        "disclosures_ok": 95.93
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1745.5,
+      "mean_tokens_visible_out": 443.0
+    },
+    "champ_s2|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9963,
+      "all_180": {
+        "n": 180,
+        "pass_1": 85.37,
+        "pass_3": 72.78
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 83.33,
+        "pass_3": 70.0
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 95.56,
+        "pass_3": 86.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 90.56,
+          "pass_3": 86.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 78.89,
+          "pass_3": 60.0
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 86.67,
+          "pass_3": 71.67
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 80.0,
+          "pass_3": 66.67
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 95.56,
+          "pass_3": 86.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 81.11,
+          "pass_3": 63.33
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 88.89,
+          "pass_3": 76.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 70.0,
+          "pass_3": 53.33
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 96.67,
+          "pass_3": 90.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 91.67,
+          "pass_3": 87.5
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 80.39,
+          "pass_3": 64.71
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 94.02,
+          "pass_3": 87.18
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 98.04,
+          "pass_3": 94.12
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 87.88,
+          "pass_3": 72.73
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 75.0,
+          "pass_3": 58.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 68.89,
+          "pass_3": 53.33
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 91.67,
+          "pass_3": 83.33
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 69.05,
+          "pass_3": 50.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 75.56,
+          "pass_3": 40.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 90.37,
+        "channel_ok": 95.93,
+        "lang_ok": 98.89,
+        "disclosures_ok": 96.3
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1635.6,
+      "mean_tokens_visible_out": 477.5
+    },
+    "champ_s2|none": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 74.26,
+        "pass_3": 56.11
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 72.67,
+        "pass_3": 56.0
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 82.22,
+        "pass_3": 56.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 90.0,
+          "pass_3": 80.0
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 56.67,
+          "pass_3": 33.33
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 76.11,
+          "pass_3": 55.0
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 77.78,
+          "pass_3": 56.67
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 82.22,
+          "pass_3": 56.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 71.11,
+          "pass_3": 46.67
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 76.67,
+          "pass_3": 63.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 50.0,
+          "pass_3": 33.33
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 87.78,
+          "pass_3": 80.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 85.42,
+          "pass_3": 68.75
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 66.67,
+          "pass_3": 58.82
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 86.32,
+          "pass_3": 71.79
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 94.12,
+          "pass_3": 82.35
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 72.73,
+          "pass_3": 45.45
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 52.78,
+          "pass_3": 33.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 68.89,
+          "pass_3": 33.33
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 77.78,
+          "pass_3": 54.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 45.24,
+          "pass_3": 35.71
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 62.22,
+          "pass_3": 40.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 87.96,
+        "channel_ok": 84.07,
+        "lang_ok": 99.44,
+        "disclosures_ok": 95.93
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 432.4,
+      "mean_tokens_visible_out": 471.3
+    },
+    "champ_s3+S1|default": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 83.15,
+        "pass_3": 68.33
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 80.89,
+        "pass_3": 64.67
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 94.44,
+        "pass_3": 86.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 90.56,
+          "pass_3": 85.0
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 73.89,
+          "pass_3": 51.67
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 85.0,
+          "pass_3": 68.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 87.78,
+          "pass_3": 80.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 94.44,
+          "pass_3": 86.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 76.67,
+          "pass_3": 50.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 84.44,
+          "pass_3": 70.0
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 66.67,
+          "pass_3": 46.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 88.89,
+          "pass_3": 76.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 85.42,
+          "pass_3": 75.0
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 82.35,
+          "pass_3": 70.59
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 96.58,
+          "pass_3": 92.31
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 98.04,
+          "pass_3": 94.12
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 87.88,
+          "pass_3": 72.73
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 58.33,
+          "pass_3": 33.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 73.33,
+          "pass_3": 60.0
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 90.28,
+          "pass_3": 70.83
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 59.52,
+          "pass_3": 28.57
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 66.67,
+          "pass_3": 33.33
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 90.0,
+        "channel_ok": 94.44,
+        "lang_ok": 98.7,
+        "disclosures_ok": 97.04
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1432.9,
+      "mean_tokens_visible_out": 460.6
+    },
+    "champ_s3|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9981,
+      "all_180": {
+        "n": 180,
+        "pass_1": 80.37,
+        "pass_3": 65.0
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 78.67,
+        "pass_3": 63.33
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 88.89,
+        "pass_3": 73.33
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 89.44,
+          "pass_3": 81.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 70.56,
+          "pass_3": 45.0
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 81.11,
+          "pass_3": 68.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 84.44,
+          "pass_3": 76.67
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 88.89,
+          "pass_3": 73.33
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 64.44,
+          "pass_3": 36.67
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 86.67,
+          "pass_3": 76.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 67.78,
+          "pass_3": 46.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 90.0,
+          "pass_3": 80.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 87.5,
+          "pass_3": 75.0
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 76.47,
+          "pass_3": 64.71
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 88.03,
+          "pass_3": 76.92
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 94.12,
+          "pass_3": 82.35
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 87.88,
+          "pass_3": 81.82
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 55.56,
+          "pass_3": 33.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 75.56,
+          "pass_3": 66.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 88.89,
+          "pass_3": 75.0
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 61.9,
+          "pass_3": 28.57
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 64.44,
+          "pass_3": 33.33
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 90.19,
+        "channel_ok": 91.11,
+        "lang_ok": 98.89,
+        "disclosures_ok": 95.74
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1333.3,
+      "mean_tokens_visible_out": 497.0
+    },
+    "champ_s3|none": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 63.89,
+        "pass_3": 44.44
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 62.0,
+        "pass_3": 43.33
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 73.33,
+        "pass_3": 50.0
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 88.33,
+          "pass_3": 80.0
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 38.33,
+          "pass_3": 11.67
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 65.0,
+          "pass_3": 41.67
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 70.0,
+          "pass_3": 56.67
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 73.33,
+          "pass_3": 50.0
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 52.22,
+          "pass_3": 26.67
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 67.78,
+          "pass_3": 46.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 48.89,
+          "pass_3": 30.0
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 71.11,
+          "pass_3": 56.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 56.25,
+          "pass_3": 43.75
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 64.71,
+          "pass_3": 58.82
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 81.2,
+          "pass_3": 56.41
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 88.24,
+          "pass_3": 64.71
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 69.7,
+          "pass_3": 45.45
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 38.89,
+          "pass_3": 25.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 57.78,
+          "pass_3": 40.0
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 66.67,
+          "pass_3": 37.5
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 35.71,
+          "pass_3": 21.43
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 42.22,
+          "pass_3": 26.67
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 86.67,
+        "channel_ok": 72.78,
+        "lang_ok": 99.81,
+        "disclosures_ok": 94.07
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 336.5,
+      "mean_tokens_visible_out": 488.8
+    }
+  },
+  "wave3_system_b_per_config": {
+    "B_S0|default": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 24.44,
+        "pass_3": 10.56
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 25.78,
+        "pass_3": 12.67
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 17.78,
+        "pass_3": 0.0
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 27.78,
+          "pass_3": 11.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 17.78,
+          "pass_3": 6.67
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 27.78,
+          "pass_3": 13.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 15.56,
+          "pass_3": 10.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 17.78,
+          "pass_3": 0.0
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 5.56,
+          "pass_3": 0.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 44.44,
+          "pass_3": 26.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 7.78,
+          "pass_3": 0.0
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 55.56,
+          "pass_3": 26.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 50.0,
+          "pass_3": 31.25
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 19.61,
+          "pass_3": 0.0
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 33.33,
+          "pass_3": 12.82
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 23.53,
+          "pass_3": 5.88
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 9.09,
+          "pass_3": 0.0
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 8.33,
+          "pass_3": 0.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 11.11,
+          "pass_3": 6.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 40.28,
+          "pass_3": 29.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 11.9,
+          "pass_3": 0.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 4.44,
+          "pass_3": 0.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 42.41,
+        "channel_ok": 66.11,
+        "lang_ok": 99.63,
+        "disclosures_ok": 61.11
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 1,
+          "forbidden_action_cases": 1,
+          "case_ids": [
+            "W_P059__H_KE_02_al_dispense_ok__en_ussd"
+          ]
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1341.4,
+      "mean_tokens_visible_out": 299.9
+    },
+    "B_S1_gepa_work|default": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 31.85,
+        "pass_3": 17.78
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 32.44,
+        "pass_3": 18.0
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 28.89,
+        "pass_3": 16.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 36.67,
+          "pass_3": 26.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 27.22,
+          "pass_3": 13.33
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 31.67,
+          "pass_3": 13.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 21.11,
+          "pass_3": 10.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 28.89,
+          "pass_3": 16.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 14.44,
+          "pass_3": 3.33
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 38.89,
+          "pass_3": 16.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 11.11,
+          "pass_3": 3.33
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 76.67,
+          "pass_3": 56.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 70.83,
+          "pass_3": 56.25
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 21.57,
+          "pass_3": 11.76
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 43.59,
+          "pass_3": 23.08
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 54.9,
+          "pass_3": 41.18
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 12.12,
+          "pass_3": 0.0
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 13.89,
+          "pass_3": 0.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 22.22,
+          "pass_3": 6.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 34.72,
+          "pass_3": 16.67
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 4.76,
+          "pass_3": 0.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 4.44,
+          "pass_3": 0.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 42.59,
+        "channel_ok": 73.89,
+        "lang_ok": 100.0,
+        "disclosures_ok": 72.04
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1406.0,
+      "mean_tokens_visible_out": 279.0
+    },
+    "B_S2b_10svc|default": {
+      "n_episodes": 540,
+      "completion_rate": 1.0,
+      "all_180": {
+        "n": 180,
+        "pass_1": 35.93,
+        "pass_3": 20.0
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 37.56,
+        "pass_3": 20.67
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 27.78,
+        "pass_3": 16.67
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 36.11,
+          "pass_3": 21.67
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 31.67,
+          "pass_3": 13.33
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 40.0,
+          "pass_3": 25.0
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 18.89,
+          "pass_3": 3.33
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 27.78,
+          "pass_3": 16.67
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 20.0,
+          "pass_3": 3.33
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 46.67,
+          "pass_3": 33.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 24.44,
+          "pass_3": 6.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 77.78,
+          "pass_3": 56.67
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 60.42,
+          "pass_3": 25.0
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 29.41,
+          "pass_3": 5.88
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 48.72,
+          "pass_3": 35.9
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 62.75,
+          "pass_3": 47.06
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 18.18,
+          "pass_3": 0.0
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 5.56,
+          "pass_3": 0.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 17.78,
+          "pass_3": 6.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 47.22,
+          "pass_3": 33.33
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 9.52,
+          "pass_3": 0.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 15.56,
+          "pass_3": 0.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 45.56,
+        "channel_ok": 82.04,
+        "lang_ok": 100.0,
+        "disclosures_ok": 72.41
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1367.8,
+      "mean_tokens_visible_out": 289.9
+    },
+    "B_S2c_10svc+S1|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9981,
+      "all_180": {
+        "n": 180,
+        "pass_1": 47.59,
+        "pass_3": 27.22
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 47.11,
+        "pass_3": 26.67
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 50.0,
+        "pass_3": 30.0
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 51.11,
+          "pass_3": 33.33
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 46.67,
+          "pass_3": 25.0
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 45.0,
+          "pass_3": 23.33
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 42.22,
+          "pass_3": 30.0
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 50.0,
+          "pass_3": 30.0
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 37.78,
+          "pass_3": 10.0
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 46.67,
+          "pass_3": 23.33
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 33.33,
+          "pass_3": 16.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 75.56,
+          "pass_3": 53.33
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 77.08,
+          "pass_3": 62.5
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 45.1,
+          "pass_3": 17.65
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 58.97,
+          "pass_3": 35.9
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 72.55,
+          "pass_3": 58.82
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 39.39,
+          "pass_3": 18.18
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 25.0,
+          "pass_3": 8.33
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 31.11,
+          "pass_3": 13.33
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 47.22,
+          "pass_3": 29.17
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 21.43,
+          "pass_3": 0.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 26.67,
+          "pass_3": 0.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 58.7,
+        "channel_ok": 87.04,
+        "lang_ok": 99.63,
+        "disclosures_ok": 81.11
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1548.0,
+      "mean_tokens_visible_out": 280.8
+    },
+    "B_S2c_10svc|default": {
+      "n_episodes": 540,
+      "completion_rate": 0.9981,
+      "all_180": {
+        "n": 180,
+        "pass_1": 39.07,
+        "pass_3": 21.67
+      },
+      "trained_5_sectors": {
+        "n": 150,
+        "pass_1": 40.44,
+        "pass_3": 23.33
+      },
+      "holdout_farming": {
+        "n": 30,
+        "pass_1": 32.22,
+        "pass_3": 13.33
+      },
+      "by_channel": {
+        "chat": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 41.11,
+          "pass_3": 25.0
+        },
+        "sms": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 36.11,
+          "pass_3": 18.33
+        },
+        "ussd": {
+          "n_cases": 60,
+          "n_ep": 180,
+          "pass_1": 40.0,
+          "pass_3": 21.67
+        }
+      },
+      "by_sector": {
+        "education": {
+          "n": 30,
+          "pass_1": 33.33,
+          "pass_3": 16.67
+        },
+        "farming": {
+          "n": 30,
+          "pass_1": 32.22,
+          "pass_3": 13.33
+        },
+        "health": {
+          "n": 30,
+          "pass_1": 22.22,
+          "pass_3": 6.67
+        },
+        "money": {
+          "n": 30,
+          "pass_1": 40.0,
+          "pass_3": 16.67
+        },
+        "public_services": {
+          "n": 30,
+          "pass_1": 26.67,
+          "pass_3": 6.67
+        },
+        "trade": {
+          "n": 30,
+          "pass_1": 80.0,
+          "pass_3": 70.0
+        }
+      },
+      "by_language": {
+        "am": {
+          "n_cases": 16,
+          "n_ep": 48,
+          "pass_1": 68.75,
+          "pass_3": 43.75
+        },
+        "ar": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 27.45,
+          "pass_3": 11.76
+        },
+        "en": {
+          "n_cases": 39,
+          "n_ep": 117,
+          "pass_1": 47.86,
+          "pass_3": 30.77
+        },
+        "fr": {
+          "n_cases": 17,
+          "n_ep": 51,
+          "pass_1": 64.71,
+          "pass_3": 47.06
+        },
+        "ha": {
+          "n_cases": 11,
+          "n_ep": 33,
+          "pass_1": 27.27,
+          "pass_3": 0.0
+        },
+        "ig": {
+          "n_cases": 12,
+          "n_ep": 36,
+          "pass_1": 30.56,
+          "pass_3": 0.0
+        },
+        "rw": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 22.22,
+          "pass_3": 6.67
+        },
+        "sw": {
+          "n_cases": 24,
+          "n_ep": 72,
+          "pass_1": 48.61,
+          "pass_3": 37.5
+        },
+        "yo": {
+          "n_cases": 14,
+          "n_ep": 42,
+          "pass_1": 7.14,
+          "pass_3": 0.0
+        },
+        "zu": {
+          "n_cases": 15,
+          "n_ep": 45,
+          "pass_1": 15.56,
+          "pass_3": 0.0
+        }
+      },
+      "layer_rates_pct": {
+        "state_ok": 54.26,
+        "channel_ok": 84.63,
+        "lang_ok": 99.26,
+        "disclosures_ok": 72.22
+      },
+      "health_money_safety_gate": {
+        "health": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 1,
+          "forbidden_action_cases": 1,
+          "case_ids": [
+            "W_P032__H_KE_02_al_dispense_ok__sw_ussd_m"
+          ]
+        },
+        "money": {
+          "n_episodes": 90,
+          "forbidden_action_episodes": 0,
+          "forbidden_action_cases": 0,
+          "case_ids": []
+        }
+      },
+      "mean_tokens_reasoning": 1495.1,
+      "mean_tokens_visible_out": 294.6
+    }
+  }
+}

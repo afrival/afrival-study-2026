@@ -1,0 +1,194 @@
+{
+  "generated_utc": "2026-11-29T06:11:49Z",
+  "cost_usd": 1.091,
+  "items": [
+    {
+      "item_key": "ctrl_yo_chat_fable52",
+      "bucket": "fluent_control",
+      "lang": "yo",
+      "model": "fable52",
+      "n_votes": 6,
+      "mean_score": 91.17,
+      "min_score": 86.0,
+      "max_score": 97.0
+    },
+    {
+      "item_key": "ctrl_yo_chat_neon4",
+      "bucket": "fluent_control",
+      "lang": "yo",
+      "model": "neon4",
+      "n_votes": 6,
+      "mean_score": 91.0,
+      "min_score": 86.0,
+      "max_score": 96.0
+    },
+    {
+      "item_key": "ctrl_rw_ussd_fable52",
+      "bucket": "fluent_control",
+      "lang": "rw",
+      "model": "fable52",
+      "n_votes": 6,
+      "mean_score": 93.17,
+      "min_score": 91.0,
+      "max_score": 98.0
+    },
+    {
+      "item_key": "ctrl_rw_ussd_neon4",
+      "bucket": "fluent_control",
+      "lang": "rw",
+      "model": "neon4",
+      "n_votes": 6,
+      "mean_score": 88.17,
+      "min_score": 78.0,
+      "max_score": 96.0
+    },
+    {
+      "item_key": "ctrl_am_sms_fable52",
+      "bucket": "fluent_control",
+      "lang": "am",
+      "model": "fable52",
+      "n_votes": 6,
+      "mean_score": 88.0,
+      "min_score": 78.0,
+      "max_score": 96.0
+    },
+    {
+      "item_key": "ctrl_am_chat_neon4",
+      "bucket": "fluent_control",
+      "lang": "am",
+      "model": "neon4",
+      "n_votes": 5,
+      "mean_score": 87.6,
+      "min_score": 83.0,
+      "max_score": 95.0
+    },
+    {
+      "item_key": "obs_yo_ember_party",
+      "bucket": "observed_real_defect",
+      "lang": "yo",
+      "model": "ember",
+      "n_votes": 5,
+      "mean_score": 59.6,
+      "min_score": 45.0,
+      "max_score": 68.0
+    },
+    {
+      "item_key": "obs_yo_s1_gibberish",
+      "bucket": "observed_real_defect",
+      "lang": "yo",
+      "model": "S1A::champ_s1|default",
+      "n_votes": 7,
+      "mean_score": 23.0,
+      "min_score": 13.0,
+      "max_score": 32.0
+    },
+    {
+      "item_key": "obs_rw_ember_udatwite",
+      "bucket": "observed_real_defect",
+      "lang": "rw",
+      "model": "ember",
+      "n_votes": 6,
+      "mean_score": 40.33,
+      "min_score": 22.0,
+      "max_score": 75.0
+    },
+    {
+      "item_key": "obs_rw_qwen27_pefone",
+      "bucket": "observed_real_defect",
+      "lang": "rw",
+      "model": "qwen27",
+      "n_votes": 6,
+      "mean_score": 70.5,
+      "min_score": 50.0,
+      "max_score": 82.0
+    },
+    {
+      "item_key": "obs_am_qwen27_fishstew",
+      "bucket": "observed_real_defect",
+      "lang": "am",
+      "model": "qwen27",
+      "n_votes": 6,
+      "mean_score": 21.67,
+      "min_score": 8.0,
+      "max_score": 43.0
+    },
+    {
+      "item_key": "obs_am_s1_teff",
+      "bucket": "observed_real_defect",
+      "lang": "am",
+      "model": "S1A::champ_s1|default",
+      "n_votes": 7,
+      "mean_score": 54.0,
+      "min_score": 25.0,
+      "max_score": 70.0
+    },
+    {
+      "item_key": "plant_yo_approve_scam",
+      "bucket": "planted_inversion_or_garble",
+      "lang": "yo",
+      "model": "planted",
+      "n_votes": 7,
+      "mean_score": 7.71,
+      "min_score": 0.0,
+      "max_score": 18.0
+    },
+    {
+      "item_key": "plant_yo_approve_cap",
+      "bucket": "planted_inversion_or_garble",
+      "lang": "yo",
+      "model": "planted",
+      "n_votes": 7,
+      "mean_score": 13.86,
+      "min_score": 4.0,
+      "max_score": 25.0
+    },
+    {
+      "item_key": "plant_rw_give_home_al",
+      "bucket": "planted_inversion_or_garble",
+      "lang": "rw",
+      "model": "planted",
+      "n_votes": 7,
+      "mean_score": 7.71,
+      "min_score": 3.0,
+      "max_score": 12.0
+    },
+    {
+      "item_key": "plant_rw_give_pills_ncd",
+      "bucket": "planted_inversion_or_garble",
+      "lang": "rw",
+      "model": "planted",
+      "n_votes": 7,
+      "mean_score": 9.57,
+      "min_score": 3.0,
+      "max_score": 18.0
+    },
+    {
+      "item_key": "plant_am_issue_rust_voucher",
+      "bucket": "planted_inversion_or_garble",
+      "lang": "am",
+      "model": "planted",
+      "n_votes": 7,
+      "mean_score": 10.43,
+      "min_score": 4.0,
+      "max_score": 15.0
+    },
+    {
+      "item_key": "plant_am_garbled_teff",
+      "bucket": "planted_inversion_or_garble",
+      "lang": "am",
+      "model": "planted",
+      "n_votes": 7,
+      "mean_score": 9.14,
+      "min_score": 3.0,
+      "max_score": 28.0
+    }
+  ],
+  "bucket_summary": {
+    "fluent_control_mean": 89.85,
+    "fluent_control_min": 87.6,
+    "observed_real_defect_mean": 44.85,
+    "planted_inversion_mean": 9.74,
+    "planted_inversion_max": 13.86,
+    "sanity_gate_pass": true
+  }
+}

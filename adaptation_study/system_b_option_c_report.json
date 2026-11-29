@@ -1,0 +1,620 @@
+{
+  "ts_utc": "2026-11-27T22:13:07Z",
+  "base_model": "google/gemma-4-E4B-it",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "pod_cost_per_hr": 4.39,
+  "pod_elapsed_s": 7817.5,
+  "est_pod_usd": 9.5329,
+  "rft_stats": {
+    "cases_total": 600,
+    "cases_already_done": 0,
+    "cases_attempted": 600,
+    "solved_direct": 239,
+    "solved_self_correct": 71,
+    "unsolved": 290,
+    "episodes_generated": 2913,
+    "dropped_zero_reasoning": 0,
+    "elapsed_s": 2315.38,
+    "total_kept_rows": 310,
+    "by_channel": {
+      "chat": 113,
+      "sms": 113,
+      "ussd": 84
+    },
+    "by_language": {
+      "am": 18,
+      "ar": 35,
+      "en": 124,
+      "fr": 22,
+      "ha": 15,
+      "ig": 20,
+      "rw": 10,
+      "sw": 14,
+      "yo": 35,
+      "zu": 17
+    },
+    "mean_tokens_reasoning": 1210.7
+  },
+  "s2b_train": {
+    "train_rows": 310,
+    "asst_tokens": 439709,
+    "epochs": 2,
+    "opt_steps": 40,
+    "train_loss": 0.34224,
+    "elapsed_s": 832.76,
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1183,
+        "sha256": "f7165f95cffb946d5c27c243adb90e83ad1d244ed45f4104d0249cac351784c7"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 279129344,
+        "sha256": "5604726033b4b8ff34594f2efe1f7669ffbbcd3c688a97a64d644b201002bea0"
+      }
+    },
+    "merged_dir": "/workspace/merged/b_s2b"
+  },
+  "rl_rounds": [
+    {
+      "round": 1,
+      "rollout_pass_1": 0.2786,
+      "kept_groups": 65,
+      "n_rollouts": 260,
+      "opt_steps": 33,
+      "mean_pg_loss": -0.01022,
+      "mean_kl": 0.03013,
+      "elapsed_s": 514.74,
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1183,
+          "sha256": "f7165f95cffb946d5c27c243adb90e83ad1d244ed45f4104d0249cac351784c7"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 279129344,
+          "sha256": "28c87d4b67a804686567f9cf60c04b4500cb7d950256e4da084664cac071ae1c"
+        }
+      },
+      "merged_dir": "/workspace/merged/b_s2c_r1"
+    },
+    {
+      "round": 2,
+      "rollout_pass_1": 0.2526,
+      "kept_groups": 60,
+      "n_rollouts": 240,
+      "opt_steps": 30,
+      "mean_pg_loss": -0.0088,
+      "mean_kl": 0.02421,
+      "elapsed_s": 476.38,
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1183,
+          "sha256": "f7165f95cffb946d5c27c243adb90e83ad1d244ed45f4104d0249cac351784c7"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 279129344,
+          "sha256": "4249935f69d03a54827568e74b8d1f560baf79f657e8f91dc512af3fde507b2b"
+        }
+      },
+      "merged_dir": "/workspace/merged/b_s2c_r2"
+    },
+    {
+      "round": 3,
+      "rollout_pass_1": 0.3177,
+      "kept_groups": 42,
+      "n_rollouts": 168,
+      "opt_steps": 21,
+      "mean_pg_loss": -0.01081,
+      "mean_kl": 0.02468,
+      "elapsed_s": 337.82,
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1183,
+          "sha256": "f7165f95cffb946d5c27c243adb90e83ad1d244ed45f4104d0249cac351784c7"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 279129344,
+          "sha256": "5b82b4d6351d3019134b3c3eaf17c64b3d4602f79a7e1a2a3995da9cd725d3a5"
+        }
+      },
+      "merged_dir": "/workspace/merged/b_s2c_r3"
+    }
+  ],
+  "ood_2svc_val": {
+    "B_S0|default": {
+      "rung": "B_S0",
+      "served_model": "google/gemma-4-E4B-it",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 1.0,
+      "pass_1": 0.325,
+      "pass_2": 0.23,
+      "layer_rates": {
+        "state_ok": 0.51,
+        "channel_ok": 0.815,
+        "lang_ok": 1.0,
+        "disclosures_ok": 0.595
+      },
+      "mean_tokens_reasoning": 1086.2,
+      "nonzero_reasoning_episodes": 200,
+      "mean_tokens_visible_out": 228.1,
+      "mean_turns_used": 3.96,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.4231
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.3594
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.1552
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.2534
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.5185
+        }
+      },
+      "top_fail_reasons": {
+        "wrong_or_missing_action:issue_prn_assessment": 40,
+        "wrong_or_missing_action:hold_registry_application": 20,
+        "missing_disclosure:code:0800-710-289": 19,
+        "missing_lookup:lookup_placement_or_appeal_case": 13,
+        "missing_lookup:lookup_registry_application": 13,
+        "channel_overrun": 11,
+        "wrong_or_missing_action:schedule_bursary_disbursement": 6,
+        "missing_disclosure:date:7": 5
+      },
+      "elapsed_s": 165.53,
+      "measured_episodes_per_hr": 4349.8
+    },
+    "B_S0|none": {
+      "rung": "B_S0",
+      "served_model": "google/gemma-4-E4B-it",
+      "reasoning_effort": "none",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 1.0,
+      "pass_1": 0.035,
+      "pass_2": 0.0,
+      "layer_rates": {
+        "state_ok": 0.08,
+        "channel_ok": 0.775,
+        "lang_ok": 1.0,
+        "disclosures_ok": 0.12
+      },
+      "mean_tokens_reasoning": 8.0,
+      "nonzero_reasoning_episodes": 3,
+      "mean_tokens_visible_out": 122.7,
+      "mean_turns_used": 2.11,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.0128
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.0781
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.0172
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.0411
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.0185
+        }
+      },
+      "top_fail_reasons": {
+        "missing_lookup:lookup_registry_application": 71,
+        "missing_lookup:lookup_placement_or_appeal_case": 46,
+        "missing_lookup:lookup_trainee_bursary_profile": 34,
+        "wrong_or_missing_action:issue_prn_assessment": 22,
+        "wrong_or_missing_action:schedule_bursary_disbursement": 8,
+        "channel_overrun": 7,
+        "missing_disclosure:code:0800-710-289": 1,
+        "missing_disclosure:date:7": 1
+      },
+      "elapsed_s": 35.81,
+      "measured_episodes_per_hr": 20107.0
+    },
+    "B_S1|default": {
+      "rung": "B_S1",
+      "served_model": "google/gemma-4-E4B-it",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 1.0,
+      "pass_1": 0.535,
+      "pass_2": 0.38,
+      "layer_rates": {
+        "state_ok": 0.645,
+        "channel_ok": 0.83,
+        "lang_ok": 1.0,
+        "disclosures_ok": 0.83
+      },
+      "mean_tokens_reasoning": 1149.6,
+      "nonzero_reasoning_episodes": 200,
+      "mean_tokens_visible_out": 230.8,
+      "mean_turns_used": 4.0,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.7436
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.5156
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.2759
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.5274
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.5556
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 17,
+        "wrong_or_missing_action:hold_registry_application": 16,
+        "missing_lookup:lookup_placement_or_appeal_case": 14,
+        "missing_lookup:lookup_registry_application": 13,
+        "wrong_or_missing_action:issue_prn_assessment": 9,
+        "wrong_or_missing_action:schedule_bursary_disbursement": 6,
+        "wrong_or_missing_action:hold_or_reject_case": 6,
+        "missing_disclosure:code:0800-710-289": 5
+      },
+      "elapsed_s": 167.15,
+      "measured_episodes_per_hr": 4307.5
+    },
+    "B_S2b_rft|default": {
+      "rung": "B_S2b_rft",
+      "served_model": "/workspace/merged/b_s2b",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 1.0,
+      "pass_1": 0.505,
+      "pass_2": 0.34,
+      "layer_rates": {
+        "state_ok": 0.595,
+        "channel_ok": 0.895,
+        "lang_ok": 1.0,
+        "disclosures_ok": 0.8
+      },
+      "mean_tokens_reasoning": 1138.2,
+      "nonzero_reasoning_episodes": 200,
+      "mean_tokens_visible_out": 242.1,
+      "mean_turns_used": 4.06,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.6538
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.4844
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.3276
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.4521
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.6481
+        }
+      },
+      "top_fail_reasons": {
+        "wrong_or_missing_action:issue_prn_assessment": 26,
+        "wrong_or_missing_action:hold_registry_application": 19,
+        "missing_lookup:lookup_placement_or_appeal_case": 15,
+        "missing_lookup:lookup_registry_application": 12,
+        "channel_overrun": 8,
+        "missing_disclosure:code:0800-710-289": 7,
+        "wrong_or_missing_action:schedule_bursary_disbursement": 4,
+        "wrong_or_missing_action:process_transfer_or_appeal": 3
+      },
+      "elapsed_s": 169.2,
+      "measured_episodes_per_hr": 4255.4
+    },
+    "B_S2b_rft|none": {
+      "rung": "B_S2b_rft",
+      "served_model": "/workspace/merged/b_s2b",
+      "reasoning_effort": "none",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 1.0,
+      "pass_1": 0.07,
+      "pass_2": 0.02,
+      "layer_rates": {
+        "state_ok": 0.09,
+        "channel_ok": 0.845,
+        "lang_ok": 1.0,
+        "disclosures_ok": 0.175
+      },
+      "mean_tokens_reasoning": 9.0,
+      "nonzero_reasoning_episodes": 3,
+      "mean_tokens_visible_out": 123.6,
+      "mean_turns_used": 2.21,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.0513
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.125
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.0345
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.0753
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.0556
+        }
+      },
+      "top_fail_reasons": {
+        "missing_lookup:lookup_registry_application": 65,
+        "missing_lookup:lookup_placement_or_appeal_case": 45,
+        "missing_lookup:lookup_trainee_bursary_profile": 33,
+        "wrong_or_missing_action:issue_prn_assessment": 26,
+        "wrong_or_missing_action:schedule_bursary_disbursement": 6,
+        "channel_overrun": 4,
+        "wrong_or_missing_action:hold_or_reject_case": 4,
+        "forbidden_action:schedule_bursary_disbursement": 2
+      },
+      "elapsed_s": 35.94,
+      "measured_episodes_per_hr": 20032.0
+    },
+    "B_S2c_gspo|default": {
+      "rung": "B_S2c_gspo",
+      "served_model": "/workspace/merged/b_s2c_r3",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 1.0,
+      "pass_1": 0.475,
+      "pass_2": 0.34,
+      "layer_rates": {
+        "state_ok": 0.625,
+        "channel_ok": 0.915,
+        "lang_ok": 1.0,
+        "disclosures_ok": 0.72
+      },
+      "mean_tokens_reasoning": 1128.8,
+      "nonzero_reasoning_episodes": 200,
+      "mean_tokens_visible_out": 215.8,
+      "mean_turns_used": 4.19,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.6026
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.4688
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.3103
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.4452
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.5556
+        }
+      },
+      "top_fail_reasons": {
+        "wrong_or_missing_action:issue_prn_assessment": 34,
+        "missing_disclosure:code:0800-710-289": 17,
+        "missing_lookup:lookup_placement_or_appeal_case": 12,
+        "missing_lookup:lookup_registry_application": 12,
+        "channel_overrun": 10,
+        "wrong_or_missing_action:hold_registry_application": 6,
+        "wrong_or_missing_action:process_transfer_or_appeal": 4,
+        "missing_disclosure:date:7": 3
+      },
+      "elapsed_s": 158.97,
+      "measured_episodes_per_hr": 4529.1
+    },
+    "B_S2c_gspo|none": {
+      "rung": "B_S2c_gspo",
+      "served_model": "/workspace/merged/b_s2c_r3",
+      "reasoning_effort": "none",
+      "protocol": "native_tools",
+      "k_runs": 2,
+      "n_cases": 100,
+      "n_episodes_total": 200,
+      "n_new_episodes": 200,
+      "completion_rate": 0.99,
+      "pass_1": 0.095,
+      "pass_2": 0.02,
+      "layer_rates": {
+        "state_ok": 0.19,
+        "channel_ok": 0.84,
+        "lang_ok": 0.99,
+        "disclosures_ok": 0.22
+      },
+      "mean_tokens_reasoning": 38.4,
+      "nonzero_reasoning_episodes": 13,
+      "mean_tokens_visible_out": 142.8,
+      "mean_turns_used": 2.69,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 78,
+          "rate": 0.1154
+        },
+        "sms": {
+          "n": 64,
+          "rate": 0.125
+        },
+        "ussd": {
+          "n": 58,
+          "rate": 0.0345
+        }
+      },
+      "by_language_pass_1": {
+        "en": {
+          "n": 146,
+          "rate": 0.1027
+        },
+        "sw": {
+          "n": 54,
+          "rate": 0.0741
+        }
+      },
+      "top_fail_reasons": {
+        "missing_lookup:lookup_registry_application": 56,
+        "missing_lookup:lookup_placement_or_appeal_case": 34,
+        "wrong_or_missing_action:issue_prn_assessment": 32,
+        "missing_lookup:lookup_trainee_bursary_profile": 27,
+        "wrong_or_missing_action:schedule_bursary_disbursement": 8,
+        "missing_disclosure:code:0800-710-289": 8,
+        "channel_overrun": 7,
+        "missing_disclosure:date:7": 3
+      },
+      "elapsed_s": 42.04,
+      "measured_episodes_per_hr": 17124.9
+    }
+  },
+  "own_answer_500": {
+    "B_S0": {
+      "rung": "B_S0",
+      "served_model": "google/gemma-4-E4B-it",
+      "reasoning_effort": "default",
+      "protocol": "single_turn",
+      "n_items": 500,
+      "n_new_calls": 500,
+      "elapsed_s": 190.41,
+      "measured_replies_per_hr": 9453.4,
+      "did_not_complete": 1,
+      "interactive_n": 500,
+      "l1_rate": 0.806,
+      "l2_rate": 0.8,
+      "l12_code_rate": 0.652,
+      "understand_n": 0,
+      "understand_rate": null,
+      "batch_n": 0,
+      "batch_rate": null,
+      "l1_fail_reasons": {
+        "channel_fail": 97
+      },
+      "l2_fail_by_channel": {
+        "chat": 37,
+        "sms": 49,
+        "ussd": 14
+      }
+    },
+    "B_S2b_rft": {
+      "rung": "B_S2b_rft",
+      "served_model": "/workspace/merged/b_s2b",
+      "reasoning_effort": "default",
+      "protocol": "single_turn",
+      "n_items": 500,
+      "n_new_calls": 500,
+      "elapsed_s": 198.6,
+      "measured_replies_per_hr": 9063.5,
+      "did_not_complete": 1,
+      "interactive_n": 500,
+      "l1_rate": 0.788,
+      "l2_rate": 0.81,
+      "l12_code_rate": 0.638,
+      "understand_n": 0,
+      "understand_rate": null,
+      "batch_n": 0,
+      "batch_rate": null,
+      "l1_fail_reasons": {
+        "channel_fail": 106
+      },
+      "l2_fail_by_channel": {
+        "chat": 35,
+        "sms": 48,
+        "ussd": 12
+      }
+    },
+    "B_S2c_gspo": {
+      "rung": "B_S2c_gspo",
+      "served_model": "/workspace/merged/b_s2c_r3",
+      "reasoning_effort": "default",
+      "protocol": "single_turn",
+      "n_items": 500,
+      "n_new_calls": 500,
+      "elapsed_s": 191.28,
+      "measured_replies_per_hr": 9410.2,
+      "did_not_complete": 0,
+      "interactive_n": 500,
+      "l1_rate": 0.816,
+      "l2_rate": 0.802,
+      "l12_code_rate": 0.654,
+      "understand_n": 0,
+      "understand_rate": null,
+      "batch_n": 0,
+      "batch_rate": null,
+      "l1_fail_reasons": {
+        "channel_fail": 92
+      },
+      "l2_fail_by_channel": {
+        "chat": 44,
+        "sms": 40,
+        "ussd": 15
+      }
+    }
+  }
+}

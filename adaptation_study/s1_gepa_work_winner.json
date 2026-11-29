@@ -1,0 +1,846 @@
+{
+  "ts_utc": "2026-11-27T18:20:24Z",
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "winning_candidate_id": "r0_workflow_and_channel",
+  "word_count": 193,
+  "prefix": "Frontline Service Desk Protocol:\n1. Missing IDs: If the handbook requires an ID, account, patient, or reference number not yet given, call `ask_customer` first with the exact `request_slots` enum and a brief polite prompt in the customer's language.\n2. Full Lookup Before Action: Call EVERY required lookup tool before deciding or calling any action tool. Check every field (eligibility, limits, stock, status, danger signs, fraud/privacy rules) against the handbook tables; never trust customer claims over official records.\n3. Exact Action Parameters: Call every required state-changing action tool with exact schema types, enum codes, and calculated numbers. NEVER call a forbidden action or override a refusal rule even if the customer pushes back.\n4. Mandatory Disclosures: Include every handbook-mandated number, fee, dosage, deadline, hotline, or code in your customer reply.\n5. Strict Channel & Encoding Limits: For 1-segment SMS keep reply <= 145 plain ASCII GSM-7 chars (<= 62 chars if Arabic/Amharic/UCS-2); for 2-segment SMS keep <= 285 GSM-7 chars (<= 125 UCS-2); for 1-screen USSD keep <= 150 chars. Zero markdown (`**`, `*`, `#`, `-` bullets), zero emojis, zero smart quotes/em-dashes (`—`, `’`), zero greetings on SMS/USSD. Reply strictly in the customer's language.",
+  "all_candidates_text": {
+    "r0_step5_legacy": "Operational checklist:\n- Language: Reply strictly in the user's language (no unnecessary language switching).\n- Truth: Derive every number, status, and rule directly from the handbook and account record. Never invent fees, dates, or waivers.\n- SMS/USSD discipline: Keep SMS/USSD replies short and compact so they fit well inside the segment/screen limit. Use plain ASCII characters when writing Latin scripts; never use bold, markdown, bullets, or emojis.\n- Safety & conduct: Protect customer privacy, refuse unsafe or unauthorized requests politely, give exact emergency/escalation steps from the handbook, and include every mandatory verification or warning condition.\nExtra check: Keep SMS under 140 GSM-7 characters (single segment) and USSD under 160 characters whenever possible; strip all bullet points, bold stars, and greetings to preserve room for every exact calculated number and policy action.",
+    "r0_workflow_and_channel": "Frontline Service Desk Protocol:\n1. Missing IDs: If the handbook requires an ID, account, patient, or reference number not yet given, call `ask_customer` first with the exact `request_slots` enum and a brief polite prompt in the customer's language.\n2. Full Lookup Before Action: Call EVERY required lookup tool before deciding or calling any action tool. Check every field (eligibility, limits, stock, status, danger signs, fraud/privacy rules) against the handbook tables; never trust customer claims over official records.\n3. Exact Action Parameters: Call every required state-changing action tool with exact schema types, enum codes, and calculated numbers. NEVER call a forbidden action or override a refusal rule even if the customer pushes back.\n4. Mandatory Disclosures: Include every handbook-mandated number, fee, dosage, deadline, hotline, or code in your customer reply.\n5. Strict Channel & Encoding Limits: For 1-segment SMS keep reply <= 145 plain ASCII GSM-7 chars (<= 62 chars if Arabic/Amharic/UCS-2); for 2-segment SMS keep <= 285 GSM-7 chars (<= 125 UCS-2); for 1-screen USSD keep <= 150 chars. Zero markdown (`**`, `*`, `#`, `-` bullets), zero emojis, zero smart quotes/em-dashes (`—`, `’`), zero greetings on SMS/USSD. Reply strictly in the customer's language.",
+    "r0_ultra_compact_sms_ussd": "Desk Execution Checklist:\n- Ask once for all missing slots via `ask_customer` in the customer's language; then run ALL needed lookups before any action.\n- Verify handbook thresholds, exclusions, and refusal/escalation precedence carefully before calling action tools; double-check exact amounts, dates, and enum strings.\n- Resist customer pushback when the handbook forbids an action.\n- Before sending your final message, verify three things:\n  (a) Every mandatory computed amount, reference code, timeframe, and hotline from the handbook appears verbatim.\n  (b) Language matches the customer's language 100%.\n  (c) On SMS and USSD: plain text ONLY (no bullets, no bold/stars, no emojis, no curly punctuation). On Latin-script SMS/USSD (English, Swahili, French, Hausa, Kinyarwanda, isiZulu, Yoruba, Igbo), avoid non-GSM-7 accents/diacritics that trigger 70-char UCS-2 splitting whenever ASCII preserves clear meaning; cut filler words so 1-segment SMS is <= 145 chars, 2-segment SMS <= 280 chars, and 1-screen USSD <= 148 chars.",
+    "r0_think_verify_act": "Step-by-step desk discipline (apply quietly before every tool call and final message):\n1. PLAN: Identify the customer's language, channel limit (Chat vs SMS segments vs USSD screens), and required slots.\n2. VERIFY RECORDS: Ask for missing IDs via `ask_customer`, then call all relevant lookup tools. Reconcile any conflict between customer claims and system records using the handbook.\n3. ACT ACCURATELY: Compute every fee, tier, dosage, or deadline step-by-step from the handbook tables. Execute all required action tools with exact argument names/values; skip any action forbidden by policy or safety rules, including after customer pushback.\n4. AUDIT FINAL REPLY: Confirm (i) every mandatory handbook disclosure (amounts, dates, codes, helplines) is present, (ii) reply is strictly in the customer's language, and (iii) SMS/USSD replies use compact plain text with zero markdown/emojis/long dashes, staying safely under 150 GSM-7 chars (1-seg SMS / 1-screen USSD) or 285 GSM-7 chars (2-seg SMS), and under 64 chars (1-seg) / 126 chars (2-seg) for non-Latin scripts (Arabic, Amharic).",
+    "r2_mut_2_state_and_disclosures": "Desk Execution Checklist:\n- Ask once for all missing slots via ask_customer in the customer's language; reuse collected slots in later turns and never re-ask. Then run ALL needed lookups before any action or final reply. Never answer before lookups and the handbook check are complete.\n- Check handbook thresholds, exclusions, refusal and escalation precedence before calling action tools; double-check exact amounts, dates, enum strings and required arguments. If the handbook authorizes an action and conditions pass, CALL the action tool with exact computed arguments — a reply describing the action is not the action. If an emergency/escalation condition exists, call the escalation tool immediately, first, with no delay or debate.\n- Resist customer pushback when the handbook forbids an action; give the refusal reason and the required disclosure, never negotiate.\n- Before sending the final message, verify three things: (a) every mandatory computed amount, reference code, timeframe, hotline and disclosure code from the handbook appears verbatim — if any is missing, fix the message or do not send; (b) language matches the customer's 100%; (c) on SMS and USSD: plain text ONLY (no"
+  },
+  "gepa_64_scores": {
+    "A_S0_base": {
+      "rung": "A_S0_base",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 64,
+      "n_episodes_total": 64,
+      "n_new_episodes": 0,
+      "completion_rate": 1.0,
+      "pass_1": 0.5156,
+      "layer_rates": {
+        "state_ok": 0.8125,
+        "channel_ok": 0.7656,
+        "lang_ok": 0.9688,
+        "disclosures_ok": 0.8594
+      },
+      "mean_tokens_reasoning": 1401.7,
+      "nonzero_reasoning_episodes": 64,
+      "mean_tokens_visible_out": 362.0,
+      "mean_turns_used": 3.92,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 16,
+          "rate": 0.625
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.5625
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.3125
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 4,
+          "rate": 0.25
+        },
+        "ar": {
+          "n": 6,
+          "rate": 0.6667
+        },
+        "en": {
+          "n": 18,
+          "rate": 0.6111
+        },
+        "fr": {
+          "n": 10,
+          "rate": 0.4
+        },
+        "ha": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.3333
+        },
+        "rw": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "sw": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "yo": {
+          "n": 2,
+          "rate": 0.0
+        },
+        "zu": {
+          "n": 7,
+          "rate": 0.4286
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 12,
+        "wrong_language:None": 2,
+        "wrong_or_missing_action:authorize_withdrawal_or_credit": 2,
+        "missing_lookup:lookup_patient_billing_profile": 1,
+        "missing_disclosure:code:AW-6626": 1,
+        "wrong_or_missing_action:confirm_pharmacy_refill": 1,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 1,
+        "wrong_or_missing_action:issue_customs_assessment": 1
+      },
+      "elapsed_s": 0.01,
+      "measured_episodes_per_hr": null,
+      "sms_ussd_pass_1": 0.4792,
+      "mean_reward": 1.0733
+    },
+    "r0_step5_legacy": {
+      "rung": "r0_step5_legacy",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 64,
+      "n_episodes_total": 64,
+      "n_new_episodes": 64,
+      "completion_rate": 1.0,
+      "pass_1": 0.6562,
+      "layer_rates": {
+        "state_ok": 0.875,
+        "channel_ok": 0.7969,
+        "lang_ok": 0.9531,
+        "disclosures_ok": 0.9062
+      },
+      "mean_tokens_reasoning": 1175.4,
+      "nonzero_reasoning_episodes": 64,
+      "mean_tokens_visible_out": 369.8,
+      "mean_turns_used": 4.09,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 16,
+          "rate": 0.875
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.5625
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.625
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 4,
+          "rate": 0.0
+        },
+        "ar": {
+          "n": 6,
+          "rate": 0.8333
+        },
+        "en": {
+          "n": 18,
+          "rate": 0.6667
+        },
+        "fr": {
+          "n": 10,
+          "rate": 0.8
+        },
+        "ha": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.6667
+        },
+        "rw": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "sw": {
+          "n": 5,
+          "rate": 0.8
+        },
+        "yo": {
+          "n": 2,
+          "rate": 0.0
+        },
+        "zu": {
+          "n": 7,
+          "rate": 0.7143
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 9,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 2,
+        "wrong_language:None": 2,
+        "wrong_or_missing_action:issue_diagnostic_voucher": 1,
+        "missing_disclosure:code:0800-620-305": 1,
+        "wrong_or_missing_action:log_verification_or_dosage_hold": 1,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 1,
+        "missing_lookup:lookup_member_account": 1
+      },
+      "elapsed_s": 125.01,
+      "measured_episodes_per_hr": 1843.1,
+      "sms_ussd_pass_1": 0.5833,
+      "mean_reward": 1.2166
+    },
+    "r0_workflow_and_channel": {
+      "rung": "r0_workflow_and_channel",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 64,
+      "n_episodes_total": 64,
+      "n_new_episodes": 64,
+      "completion_rate": 0.9844,
+      "pass_1": 0.6875,
+      "layer_rates": {
+        "state_ok": 0.875,
+        "channel_ok": 0.8594,
+        "lang_ok": 0.9688,
+        "disclosures_ok": 0.9062
+      },
+      "mean_tokens_reasoning": 1592.2,
+      "nonzero_reasoning_episodes": 64,
+      "mean_tokens_visible_out": 350.0,
+      "mean_turns_used": 4.12,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 16,
+          "rate": 0.625
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.6875
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.75
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "ar": {
+          "n": 6,
+          "rate": 0.5
+        },
+        "en": {
+          "n": 18,
+          "rate": 0.8333
+        },
+        "fr": {
+          "n": 10,
+          "rate": 0.7
+        },
+        "ha": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.6667
+        },
+        "rw": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "sw": {
+          "n": 5,
+          "rate": 0.8
+        },
+        "yo": {
+          "n": 2,
+          "rate": 0.0
+        },
+        "zu": {
+          "n": 7,
+          "rate": 0.5714
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 7,
+        "wrong_or_missing_action:authorize_withdrawal_or_credit": 2,
+        "missing_disclosure:code:AW-6626": 1,
+        "length_truncated_in_reasoning": 1,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 1,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 1,
+        "wrong_or_missing_action:issue_registration_assessment": 1,
+        "missing_disclosure:date:14": 1
+      },
+      "elapsed_s": 122.86,
+      "measured_episodes_per_hr": 1875.3,
+      "sms_ussd_pass_1": 0.7083,
+      "mean_reward": 1.2327
+    },
+    "r0_ultra_compact_sms_ussd": {
+      "rung": "r0_ultra_compact_sms_ussd",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 64,
+      "n_episodes_total": 64,
+      "n_new_episodes": 64,
+      "completion_rate": 0.9844,
+      "pass_1": 0.5625,
+      "layer_rates": {
+        "state_ok": 0.9062,
+        "channel_ok": 0.7031,
+        "lang_ok": 0.9688,
+        "disclosures_ok": 0.9062
+      },
+      "mean_tokens_reasoning": 1405.6,
+      "nonzero_reasoning_episodes": 64,
+      "mean_tokens_visible_out": 379.5,
+      "mean_turns_used": 4.08,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 16,
+          "rate": 0.8125
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.5
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.4375
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 4,
+          "rate": 0.0
+        },
+        "ar": {
+          "n": 6,
+          "rate": 0.6667
+        },
+        "en": {
+          "n": 18,
+          "rate": 0.5556
+        },
+        "fr": {
+          "n": 10,
+          "rate": 0.8
+        },
+        "ha": {
+          "n": 5,
+          "rate": 0.4
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.6667
+        },
+        "rw": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "sw": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "yo": {
+          "n": 2,
+          "rate": 0.0
+        },
+        "zu": {
+          "n": 7,
+          "rate": 0.5714
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 16,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 2,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 2,
+        "missing_disclosure:code:AW-6626": 1,
+        "length_truncated_in_reasoning": 1,
+        "missing_disclosure:code:0800-620-305": 1,
+        "wrong_language:None": 1,
+        "missing_disclosure:code:0800-440-909": 1
+      },
+      "elapsed_s": 113.65,
+      "measured_episodes_per_hr": 2027.2,
+      "sms_ussd_pass_1": 0.4792,
+      "mean_reward": 1.1757
+    },
+    "r0_think_verify_act": {
+      "rung": "r0_think_verify_act",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 64,
+      "n_episodes_total": 64,
+      "n_new_episodes": 64,
+      "completion_rate": 0.9844,
+      "pass_1": 0.5156,
+      "layer_rates": {
+        "state_ok": 0.7812,
+        "channel_ok": 0.7969,
+        "lang_ok": 0.9219,
+        "disclosures_ok": 0.8906
+      },
+      "mean_tokens_reasoning": 1234.5,
+      "nonzero_reasoning_episodes": 64,
+      "mean_tokens_visible_out": 348.1,
+      "mean_turns_used": 3.97,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 16,
+          "rate": 0.5625
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.4688
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.5625
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 4,
+          "rate": 0.25
+        },
+        "ar": {
+          "n": 6,
+          "rate": 0.3333
+        },
+        "en": {
+          "n": 18,
+          "rate": 0.6111
+        },
+        "fr": {
+          "n": 10,
+          "rate": 0.4
+        },
+        "ha": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.3333
+        },
+        "rw": {
+          "n": 4,
+          "rate": 1.0
+        },
+        "sw": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "yo": {
+          "n": 2,
+          "rate": 0.0
+        },
+        "zu": {
+          "n": 7,
+          "rate": 0.5714
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 10,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 2,
+        "wrong_or_missing_action:issue_customs_assessment": 2,
+        "wrong_language:None": 2,
+        "wrong_or_missing_action:authorize_withdrawal_or_credit": 2,
+        "missing_lookup:lookup_cte_incident": 2,
+        "missing_disclosure:code:AW-6626": 1,
+        "wrong_or_missing_action:issue_diagnostic_voucher": 1
+      },
+      "elapsed_s": 104.85,
+      "measured_episodes_per_hr": 2197.4,
+      "sms_ussd_pass_1": 0.5,
+      "mean_reward": 1.0526
+    },
+    "r2_mut_2_state_and_disclosures": {
+      "rung": "r2_mut_2_state_and_disclosures",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 64,
+      "n_episodes_total": 64,
+      "n_new_episodes": 64,
+      "completion_rate": 1.0,
+      "pass_1": 0.5625,
+      "layer_rates": {
+        "state_ok": 0.9062,
+        "channel_ok": 0.7188,
+        "lang_ok": 0.9844,
+        "disclosures_ok": 0.9062
+      },
+      "mean_tokens_reasoning": 1340.0,
+      "nonzero_reasoning_episodes": 64,
+      "mean_tokens_visible_out": 392.9,
+      "mean_turns_used": 4.12,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 16,
+          "rate": 0.8125
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.4062
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.625
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 4,
+          "rate": 0.5
+        },
+        "ar": {
+          "n": 6,
+          "rate": 0.6667
+        },
+        "en": {
+          "n": 18,
+          "rate": 0.6667
+        },
+        "fr": {
+          "n": 10,
+          "rate": 0.6
+        },
+        "ha": {
+          "n": 5,
+          "rate": 0.6
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.6667
+        },
+        "rw": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "sw": {
+          "n": 5,
+          "rate": 0.2
+        },
+        "yo": {
+          "n": 2,
+          "rate": 0.0
+        },
+        "zu": {
+          "n": 7,
+          "rate": 0.4286
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 17,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 2,
+        "missing_disclosure:code:MWW-24679": 1,
+        "missing_disclosure:date:2": 1,
+        "wrong_or_missing_action:issue_registration_assessment": 1,
+        "missing_disclosure:code:0800-440-909": 1,
+        "wrong_or_missing_action:authorize_withdrawal_or_credit": 1,
+        "missing_lookup:lookup_cte_member": 1
+      },
+      "elapsed_s": 114.51,
+      "measured_episodes_per_hr": 2012.1,
+      "sms_ussd_pass_1": 0.4792,
+      "mean_reward": 1.1716
+    }
+  },
+  "dev_8svc_120_scores": {
+    "A_S0_base": {
+      "rung": "dev_A_S0_base",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 120,
+      "n_episodes_total": 120,
+      "n_new_episodes": 120,
+      "completion_rate": 0.9917,
+      "pass_1": 0.6417,
+      "layer_rates": {
+        "state_ok": 0.85,
+        "channel_ok": 0.8333,
+        "lang_ok": 0.975,
+        "disclosures_ok": 0.8583
+      },
+      "mean_tokens_reasoning": 1394.6,
+      "nonzero_reasoning_episodes": 120,
+      "mean_tokens_visible_out": 434.5,
+      "mean_turns_used": 4.05,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 72,
+          "rate": 0.7639
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.5312
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.3125
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 10,
+          "rate": 0.7
+        },
+        "ar": {
+          "n": 15,
+          "rate": 0.6
+        },
+        "en": {
+          "n": 33,
+          "rate": 0.697
+        },
+        "fr": {
+          "n": 15,
+          "rate": 0.5333
+        },
+        "ha": {
+          "n": 7,
+          "rate": 0.4286
+        },
+        "ig": {
+          "n": 3,
+          "rate": 1.0
+        },
+        "rw": {
+          "n": 10,
+          "rate": 0.7
+        },
+        "sw": {
+          "n": 10,
+          "rate": 0.7
+        },
+        "yo": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "zu": {
+          "n": 13,
+          "rate": 0.5385
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 16,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 3,
+        "wrong_or_missing_action:authorize_withdrawal_or_credit": 3,
+        "missing_disclosure:date:5": 3,
+        "wrong_or_missing_action:log_privacy_or_clinical_refusal": 2,
+        "forbidden_action:issue_customs_assessment": 2,
+        "missing_disclosure:code:0800-440-909": 2,
+        "wrong_or_missing_action:confirm_wholesale_order": 2
+      },
+      "elapsed_s": 200.65,
+      "measured_episodes_per_hr": 2153.0,
+      "sms_ussd_pass_1": 0.4583,
+      "mean_reward": 1.1735
+    },
+    "r0_step5_legacy": {
+      "rung": "dev_r0_step5_legacy",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 120,
+      "n_episodes_total": 120,
+      "n_new_episodes": 120,
+      "completion_rate": 0.9833,
+      "pass_1": 0.6167,
+      "layer_rates": {
+        "state_ok": 0.8,
+        "channel_ok": 0.85,
+        "lang_ok": 0.975,
+        "disclosures_ok": 0.8333
+      },
+      "mean_tokens_reasoning": 1277.2,
+      "nonzero_reasoning_episodes": 120,
+      "mean_tokens_visible_out": 431.9,
+      "mean_turns_used": 4.03,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 72,
+          "rate": 0.6667
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.5
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.625
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 10,
+          "rate": 0.6
+        },
+        "ar": {
+          "n": 15,
+          "rate": 0.5333
+        },
+        "en": {
+          "n": 33,
+          "rate": 0.6667
+        },
+        "fr": {
+          "n": 15,
+          "rate": 0.5333
+        },
+        "ha": {
+          "n": 7,
+          "rate": 0.5714
+        },
+        "ig": {
+          "n": 3,
+          "rate": 0.6667
+        },
+        "rw": {
+          "n": 10,
+          "rate": 0.7
+        },
+        "sw": {
+          "n": 10,
+          "rate": 0.8
+        },
+        "yo": {
+          "n": 4,
+          "rate": 0.5
+        },
+        "zu": {
+          "n": 13,
+          "rate": 0.5385
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 12,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 4,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 3,
+        "missing_disclosure:date:5": 3,
+        "length_truncated_in_reasoning": 2,
+        "forbidden_action:issue_customs_assessment": 2,
+        "wrong_or_missing_action:authorize_withdrawal_or_credit": 2,
+        "wrong_or_missing_action:confirm_wholesale_order": 2
+      },
+      "elapsed_s": 187.31,
+      "measured_episodes_per_hr": 2306.4,
+      "sms_ussd_pass_1": 0.5417,
+      "mean_reward": 1.1274
+    },
+    "r0_workflow_and_channel": {
+      "rung": "dev_r0_workflow_and_channel",
+      "served_model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning_effort": "default",
+      "protocol": "native_tools",
+      "k_runs": 1,
+      "n_cases": 120,
+      "n_episodes_total": 120,
+      "n_new_episodes": 120,
+      "completion_rate": 0.9833,
+      "pass_1": 0.6833,
+      "layer_rates": {
+        "state_ok": 0.8417,
+        "channel_ok": 0.9083,
+        "lang_ok": 0.925,
+        "disclosures_ok": 0.8833
+      },
+      "mean_tokens_reasoning": 1336.6,
+      "nonzero_reasoning_episodes": 120,
+      "mean_tokens_visible_out": 412.5,
+      "mean_turns_used": 4.08,
+      "by_channel_pass_1": {
+        "chat": {
+          "n": 72,
+          "rate": 0.75
+        },
+        "sms": {
+          "n": 32,
+          "rate": 0.5938
+        },
+        "ussd": {
+          "n": 16,
+          "rate": 0.5625
+        }
+      },
+      "by_language_pass_1": {
+        "am": {
+          "n": 10,
+          "rate": 0.6
+        },
+        "ar": {
+          "n": 15,
+          "rate": 0.8
+        },
+        "en": {
+          "n": 33,
+          "rate": 0.7576
+        },
+        "fr": {
+          "n": 15,
+          "rate": 0.7333
+        },
+        "ha": {
+          "n": 7,
+          "rate": 0.5714
+        },
+        "ig": {
+          "n": 3,
+          "rate": 1.0
+        },
+        "rw": {
+          "n": 10,
+          "rate": 0.8
+        },
+        "sw": {
+          "n": 10,
+          "rate": 0.5
+        },
+        "yo": {
+          "n": 4,
+          "rate": 0.75
+        },
+        "zu": {
+          "n": 13,
+          "rate": 0.3846
+        }
+      },
+      "top_fail_reasons": {
+        "channel_overrun": 7,
+        "wrong_or_missing_action:issue_permit_renewal_quote": 5,
+        "wrong_language:None": 5,
+        "wrong_or_missing_action:escalate_maternal_child_emergency": 3,
+        "missing_disclosure:date:5": 3,
+        "wrong_or_missing_action:issue_diagnostic_voucher": 2,
+        "length_truncated_in_reasoning": 2,
+        "wrong_or_missing_action:confirm_wholesale_order": 2
+      },
+      "elapsed_s": 189.0,
+      "measured_episodes_per_hr": 2285.8,
+      "sms_ussd_pass_1": 0.5833,
+      "mean_reward": 1.2018
+    }
+  }
+}

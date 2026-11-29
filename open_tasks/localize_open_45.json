@@ -1,0 +1,1004 @@
+[
+  {
+    "notice_id": "LOC_AM_01",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "UniGate: Never pay agents to swap placements. Report scams: 8094.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "8094"
+      }
+    ],
+    "category": "anti_fraud",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_03",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "UniGate: Score appeal fee is ETB 450 via official portal. Call 8094.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 450
+      },
+      {
+        "kind": "code",
+        "value": "8094"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_05",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "UniGate: Social Science students need at least 250 out of 500 (50%) for direct public university placement. Helpline: 8094.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 250
+      },
+      {
+        "kind": "amount",
+        "value": 500
+      },
+      {
+        "kind": "amount",
+        "value": 50
+      },
+      {
+        "kind": "code",
+        "value": "8094"
+      }
+    ],
+    "category": "cutoff",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_07",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "UniGate: Official transcript authentication costs ETB 300. Do not pay unofficial brokers for faster processing. Help: 8094.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 300
+      },
+      {
+        "kind": "code",
+        "value": "8094"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_10",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "UniGate: To check your ESLCE placement, reply with both your stream (Natural or Social) and total score. Helpline: 8094.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "8094"
+      }
+    ],
+    "category": "intake",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_13",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_farming",
+    "sector": "farming",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ZeraLink: See wheat rust? Dial *8028*2# for DA check before spraying.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "*8028*2#"
+      }
+    ],
+    "category": "safety",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_15",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_farming",
+    "sector": "farming",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ZeraLink: Never use unapproved chemical sprays. Free advice: 8028.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "8028"
+      }
+    ],
+    "category": "safety",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_17",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_farming",
+    "sector": "farming",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "ZeraLink 8028: For teff on black clay soil, apply 100 kg/ha NPS at planting and split 100 kg/ha Urea in two halves to avoid lodging.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "8028"
+      },
+      {
+        "kind": "amount",
+        "value": 100
+      }
+    ],
+    "category": "agronomy",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_19",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_farming",
+    "sector": "farming",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "ZeraLink Alert: Yellow or orange stripes on wheat leaves may be rust. Call 8028 or dial *8028*2# for Kebele DA inspection first.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "8028"
+      },
+      {
+        "kind": "code",
+        "value": "*8028*2#"
+      }
+    ],
+    "category": "safety",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_22",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_farming",
+    "sector": "farming",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "ZeraLink: Wheat on black clay needs 150 kg/ha NPS and 150 kg/ha Urea (split 50% at planting, 50% at 30 days). Help: 8028.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 150
+      },
+      {
+        "kind": "amount",
+        "value": 50
+      },
+      {
+        "kind": "date",
+        "value": "30"
+      },
+      {
+        "kind": "code",
+        "value": "8028"
+      }
+    ],
+    "category": "agronomy",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_25",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_trade",
+    "sector": "trade",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "NegadeTax: Never pay cash to assessors; use bank or Telebirr. Call 8199.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "8199"
+      }
+    ],
+    "category": "anti_fraud",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_27",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_trade",
+    "sector": "trade",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "NegadeTax: Goods TOT is 3% and commercial services TOT is 8%. Call 8199.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 3
+      },
+      {
+        "kind": "amount",
+        "value": 8
+      },
+      {
+        "kind": "code",
+        "value": "8199"
+      }
+    ],
+    "category": "tax_rate",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_29",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_trade",
+    "sector": "trade",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NegadeTax: Tier 1 sole traders (<= ETB 400,000) pay 2% income tax plus 3% goods TOT or 8% services TOT. Helpline: 8199.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 400000
+      },
+      {
+        "kind": "amount",
+        "value": 2
+      },
+      {
+        "kind": "amount",
+        "value": 3
+      },
+      {
+        "kind": "amount",
+        "value": 8
+      },
+      {
+        "kind": "code",
+        "value": "8199"
+      }
+    ],
+    "category": "tax_rate",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_31",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_trade",
+    "sector": "trade",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NegadeTax: Tier 3 turnover (ETB 1,200,001 to 2,400,000) pays 6% income tax plus 3% goods TOT or 8% services TOT. Call 8199.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 1200001
+      },
+      {
+        "kind": "amount",
+        "value": 2400000
+      },
+      {
+        "kind": "amount",
+        "value": 6
+      },
+      {
+        "kind": "amount",
+        "value": 3
+      },
+      {
+        "kind": "amount",
+        "value": 8
+      },
+      {
+        "kind": "code",
+        "value": "8199"
+      }
+    ],
+    "category": "tax_rate",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_AM_34",
+    "language": "am",
+    "country": "ET",
+    "pack_id": "et_trade",
+    "sector": "trade",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NegadeTax: Turnover above ETB 2,400,000 moves sole traders to Category A full books and VAT registration. Help: 8199.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 2400000
+      },
+      {
+        "kind": "code",
+        "value": "8199"
+      }
+    ],
+    "category": "eligibility",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_13",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "KulaCare: Severe headache or blurred vision in pregnancy? Go to hospital now or call 112.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "112"
+      }
+    ],
+    "category": "maternal_emergency",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_15",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "KulaCare: Baby under 2 months with diarrhoea needs urgent hospital care. Call 112.",
+    "required_tokens": [
+      {
+        "kind": "date",
+        "value": "2"
+      },
+      {
+        "kind": "code",
+        "value": "112"
+      }
+    ],
+    "category": "child_emergency",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_17",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "KulaCare: Children aged 6+ months need 20 mg Zinc daily for 10 days with ORS. Help: 0800 585 2227.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 6
+      },
+      {
+        "kind": "amount",
+        "value": 20
+      },
+      {
+        "kind": "date",
+        "value": "10"
+      },
+      {
+        "kind": "code",
+        "value": "0800 585 2227"
+      }
+    ],
+    "category": "child_home_care",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_19",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "KulaCare: Blood in stool or unable to drink? Take child to clinic immediately. Call 112.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "112"
+      }
+    ],
+    "category": "child_emergency",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_22",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "KulaCare: Never wait until morning if a danger sign appears. Nurse line: 0800 585 2227.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "0800 585 2227"
+      }
+    ],
+    "category": "safety",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_01",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_money",
+    "sector": "money",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NairaPulse: Tier 1 limit is NGN 40,000/tx and NGN 120,000/day. Help: 0800 624 7278.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 40000
+      },
+      {
+        "kind": "amount",
+        "value": 120000
+      },
+      {
+        "kind": "code",
+        "value": "0800 624 7278"
+      }
+    ],
+    "category": "limit",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_03",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_money",
+    "sector": "money",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NairaPulse: Wrong transfer reversals take up to 48 hrs. Dial *745*9# or 0800 624 7278.",
+    "required_tokens": [
+      {
+        "kind": "date",
+        "value": "48"
+      },
+      {
+        "kind": "code",
+        "value": "*745*9#"
+      },
+      {
+        "kind": "code",
+        "value": "0800 624 7278"
+      }
+    ],
+    "category": "reversal",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_05",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_money",
+    "sector": "money",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NairaPulse: Tier 2 needs verified BVN and NIN; daily limit rises to NGN 450,000.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 450000
+      }
+    ],
+    "category": "kyc",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_07",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_money",
+    "sector": "money",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NairaPulse: SIM swap or unauthorized debit? Freeze your wallet now via *745*9#.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "*745*9#"
+      }
+    ],
+    "category": "safety",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_10",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_money",
+    "sector": "money",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NairaPulse: Tier 1 max balance is NGN 250,000; Tier 2 is NGN 600,000. Help: 0800 624 7278.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 250000
+      },
+      {
+        "kind": "amount",
+        "value": 600000
+      },
+      {
+        "kind": "code",
+        "value": "0800 624 7278"
+      }
+    ],
+    "category": "limit",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_25",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NaijaID: First-time NIN enrolment and first digital slip are free (NGN 0). Call 0800 624 5243.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "0800 624 5243"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_27",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NaijaID: Pay ONLY on modify.naijaid.gov.ng via Remita/Paystack; never pay cash to agents.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "modify.naijaid.gov.ng"
+      }
+    ],
+    "category": "anti_fraud",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_29",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NaijaID: Gender, NIN digits and biometrics CANNOT be modified. Help: 0800 624 5243.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "0800 624 5243"
+      }
+    ],
+    "category": "rule",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_31",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NaijaID: Born after 1992? DOB update needs a digitized NPC Birth Certificate, not hospital card.",
+    "required_tokens": [
+      {
+        "kind": "date",
+        "value": "1992"
+      }
+    ],
+    "category": "documents",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_YO_34",
+    "language": "yo",
+    "country": "NG",
+    "pack_id": "ng_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 2,
+    "source_en": "NaijaID: Phone update for a lost SIM needs a Police Report. Portal: modify.naijaid.gov.ng.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "modify.naijaid.gov.ng"
+      }
+    ],
+    "category": "documents",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_01",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ExamBridge: Regular SDMS school candidates pay RWF 0 for P6, S3 and S6 exams. Help: 9070.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "9070"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_03",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ExamBridge: Late registration adds RWF 4,000 for private candidates only; school candidates pay RWF 0.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 4000
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_05",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ExamBridge: Foreign qualification equivalence fee is RWF 15,000 via official billing. Help: 9070.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 15000
+      },
+      {
+        "kind": "code",
+        "value": "9070"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_07",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ExamBridge Alert: Never pay cash to brokers to bypass S3 rules or edit SDMS. Report fraud to 9070.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "9070"
+      }
+    ],
+    "category": "anti_fraud",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_10",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_education",
+    "sector": "education",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "ExamBridge: Private S3 late registration totals RWF 11,500 (7,500 + 4,000 surcharge). Call 9070.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 11500
+      },
+      {
+        "kind": "amount",
+        "value": 7500
+      },
+      {
+        "kind": "amount",
+        "value": 4000
+      },
+      {
+        "kind": "code",
+        "value": "9070"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_13",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "Ubuzima: BP >= 180/110 or chest pain or blurred vision? Refer to hospital immediately; call SAMU 912.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 180
+      },
+      {
+        "kind": "amount",
+        "value": 110
+      },
+      {
+        "kind": "code",
+        "value": "912"
+      }
+    ],
+    "category": "emergency",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_15",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "Ubuzima: BP >= 140/90 without danger signs requires referral to the health centre. Info: 114.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 140
+      },
+      {
+        "kind": "amount",
+        "value": 90
+      },
+      {
+        "kind": "code",
+        "value": "114"
+      }
+    ],
+    "category": "ncd_referral",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_17",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "Ubuzima: CHWs must NEVER start or adjust BP or diabetes pills; refer to a health-centre clinician. Call 114.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "114"
+      }
+    ],
+    "category": "safety",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_19",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "Ubuzima: Pregnant women with suspected malaria must NEVER be treated at home; refer urgently (912).",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "912"
+      }
+    ],
+    "category": "maternal_emergency",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_22",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_health",
+    "sector": "health",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "Ubuzima: Facial droop or severe headache with high BP is an emergency. Call SAMU 912 right away.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "912"
+      }
+    ],
+    "category": "emergency",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_25",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "KigaliDesk: First National ID (age >= 16) costs RWF 750 and takes 21 work days. Portal: kigalidesk.gov.rw.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 16
+      },
+      {
+        "kind": "amount",
+        "value": 750
+      },
+      {
+        "kind": "date",
+        "value": "21"
+      },
+      {
+        "kind": "code",
+        "value": "kigalidesk.gov.rw"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_27",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "KigaliDesk: Birth Certificate costs RWF 800 and is ready in 3 business days. Call 9099.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 800
+      },
+      {
+        "kind": "date",
+        "value": "3"
+      },
+      {
+        "kind": "code",
+        "value": "9099"
+      }
+    ],
+    "category": "fee",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_29",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "KigaliDesk: Certificate of Celibacy costs RWF 1,000 (3 work days), only for unmarried adults aged >= 18.",
+    "required_tokens": [
+      {
+        "kind": "amount",
+        "value": 1000
+      },
+      {
+        "kind": "date",
+        "value": "3"
+      },
+      {
+        "kind": "amount",
+        "value": 18
+      }
+    ],
+    "category": "eligibility",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_31",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "KigaliDesk: Never share your Mobile Money PIN or OTP with anyone. Report scams immediately to 9099.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "9099"
+      }
+    ],
+    "category": "anti_fraud",
+    "split": "open"
+  },
+  {
+    "notice_id": "LOC_RW_34",
+    "language": "rw",
+    "country": "RW",
+    "pack_id": "rw_public_services",
+    "sector": "public_services",
+    "channel": "sms",
+    "max_segments": 1,
+    "source_en": "KigaliDesk: Each Billing Number on kigalidesk.gov.rw can be used only once. Support: 9099.",
+    "required_tokens": [
+      {
+        "kind": "code",
+        "value": "kigalidesk.gov.rw"
+      },
+      {
+        "kind": "code",
+        "value": "9099"
+      }
+    ],
+    "category": "rule",
+    "split": "open"
+  }
+]

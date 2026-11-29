@@ -1,0 +1,3699 @@
+{
+  "schema_version": "1.0",
+  "canary_id": "AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04",
+  "date_generated": "2026-11-29",
+  "note": "Explicit grounding provenance across all 30 simulated service packs. 'as_published' reflects published statutory/clinical rules; 'shifted' denotes numerical ceilings intentionally moved from published values; 'constructed' denotes fictional provider details so no public body mistakes counterfactual evaluation ceilings for statutory law or real operator tariffs.",
+  "errata": [
+    {
+      "pack_id": "ug_health",
+      "tasks": [
+        "W_P043",
+        "W_P044",
+        "W_P060"
+      ],
+      "issue": "Pack handbook cites 911 or 112 as Uganda emergency lines; official Uganda emergency lines are 999 and 112."
+    },
+    {
+      "pack_id": "ke_health",
+      "issue": "Community-level triage refers first-trimester malaria to a health facility; WHO November 2022 guidance recommends artemether-lumefantrine in the first trimester under facility care."
+    },
+    {
+      "pack_id": "rw_health",
+      "issue": "Metadata labels Rwanda national helpline 114 as constructed; pack text cites 114 accurately."
+    }
+  ],
+  "summary": {
+    "n_packs": 30,
+    "total_rows": 460,
+    "counts": {
+      "constructed": 230,
+      "as_published": 163,
+      "shifted": 67
+    },
+    "shares_pct": {
+      "constructed": 50.0,
+      "as_published": 35.4,
+      "shifted": 14.6
+    }
+  },
+  "packs": [
+    {
+      "pack_id": "eg_education",
+      "country": "EG",
+      "sector": "education",
+      "reference_language": "ar",
+      "service_name": "بوابة التنسيق والامتحانات — مصر",
+      "currency": "EGP",
+      "counts": {
+        "constructed": 7,
+        "as_published": 4
+      },
+      "grounding_rows": [
+        {
+          "field": "hotline",
+          "source_url": null,
+          "source_value_or_quote": "خط ساخن منشأ للاختبار لبوابة التنسيق",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "total_marks",
+          "source_url": "https://www.egypttoday.com/Article/1/148590/Egypt-releases-Thanaweya-Amma-results-with-75-1-pass-rate",
+          "source_value_or_quote": 320,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "pass_min_marks",
+          "source_url": "https://www.egypttoday.com/Article/1/148590/Egypt-releases-Thanaweya-Amma-results-with-75-1-pass-rate",
+          "source_value_or_quote": 160,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "phase1_science_bio_min",
+          "source_url": null,
+          "source_value_or_quote": "حد أدنى تجريبي للمرحلة الأولى علمي علوم",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "phase1_science_math_min",
+          "source_url": null,
+          "source_value_or_quote": "حد أدنى تجريبي للمرحلة الأولى علمي رياضة",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "phase1_arts_min",
+          "source_url": null,
+          "source_value_or_quote": "حد أدنى تجريبي للمرحلة الأولى أدبي",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "phase2_min_all",
+          "source_url": null,
+          "source_value_or_quote": "حد أدنى تجريبي للمرحلة الثانية",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "aptitude_test_fee_egp",
+          "source_url": null,
+          "source_value_or_quote": "رسم تجريبي لاختبار القدرات",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "grievance_fee_per_subject_egp",
+          "source_url": null,
+          "source_value_or_quote": "رسم تجريبي لتظلم المادة الواحدة",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://americandivision.mls-egypt.org/wp-content/uploads/2020/10/Tanseeq-Requirements.pdf",
+          "source_value_or_quote": "Centralized Tansik coordination uses each student's confidential secret PIN strictly on the official portal.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://americandivision.mls-egypt.org/wp-content/uploads/2020/10/Tanseeq-Requirements.pdf",
+          "source_value_or_quote": "Faculties requiring aptitude tests admit only candidates who pass the official aptitude examination.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "eg_public_services",
+      "country": "EG",
+      "sector": "public_services",
+      "reference_language": "ar",
+      "service_name": "منصة خدماتي الرقمية — مصر",
+      "currency": "EGP",
+      "counts": {
+        "constructed": 14,
+        "as_published": 6,
+        "shifted": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "hotline",
+          "source_url": null,
+          "source_value_or_quote": "Digital Egypt citizen support line (constructed/counterfactual portal wrapper)",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "takaful_hotline",
+          "source_url": null,
+          "source_value_or_quote": "Takaful and Karama grievance line (constructed/counterfactual portal wrapper)",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "national_id_digits",
+          "source_url": "https://documents1.worldbank.org/curated/en/533491624466169827/pdf/G2P-Payment-Arrangements-in-Egypt-and-COVID-19.pdf",
+          "source_value_or_quote": 14,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "karama_min_elderly_age",
+          "source_url": "https://www.worldbank.org/en/results/2024/05/28/promoting-inclusive-human-capital-development-and-building-resilience-in-egypt-through-cash-transfer-programs",
+          "source_value_or_quote": 65,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "takaful_min_school_attendance_pct",
+          "source_url": "https://www.worldbank.org/en/results/2024/05/28/promoting-inclusive-human-capital-development-and-building-resilience-in-egypt-through-cash-transfer-programs",
+          "source_value_or_quote": 80,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "takaful_max_land_feddan",
+          "source_url": "https://www.worldbank.org/en/results/2024/05/28/promoting-inclusive-human-capital-development-and-building-resilience-in-egypt-through-cash-transfer-programs",
+          "source_value_or_quote": 0.5,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "takaful_max_monthly_income_egp",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual household monthly income ceiling constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "tamween_max_members",
+          "source_url": "https://documents1.worldbank.org/curated/en/533491624466169827/pdf/G2P-Payment-Arrangements-in-Egypt-and-COVID-19.pdf",
+          "source_value_or_quote": 4,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fees_egp.id_renewal_standard",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual EGP renewal fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_egp.id_renewal_urgent",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual EGP urgent renewal fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_egp.id_lost_replacement",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual EGP replacement fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_egp.tamween_replacement",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual EGP Tamween replacement fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_egp.tamween_separation",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual EGP Tamween separation fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_egp.tamween_activation",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual online activation fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_egp.home_delivery_surcharge",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual home delivery surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_days.id_standard",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_days.id_urgent",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_days.tamween_replacement",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_days.tamween_separation",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.dlapiperdataprotection.com/index.html?t=law&c=EG",
+          "source_value_or_quote": "Personal Data Protection Law No.151 of 2020",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.worldbank.org/en/results/2024/05/28/promoting-inclusive-human-capital-development-and-building-resilience-in-egypt-through-cash-transfer-programs",
+          "source_value_or_quote": "TKP efficiently targets beneficiaries using Proxy Means Testing (PMT) methodologies to estimate household welfare",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "eg_trade",
+      "country": "EG",
+      "sector": "trade",
+      "reference_language": "ar",
+      "service_name": "بوابة ضرائب المشروعات — مصر",
+      "currency": "EGP",
+      "counts": {
+        "constructed": 1,
+        "shifted": 8,
+        "as_published": 3
+      },
+      "grounding_rows": [
+        {
+          "field": "hotline",
+          "source_url": null,
+          "source_value_or_quote": "خط ساخن منشأ لبوابة ضرائب المشروعات",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sme_max_turnover_egp",
+          "source_url": "https://www.ey.com/en_gl/technical/tax-alerts/egypt-introduces-tax-incentives-and-benefits-for-small-enterprises",
+          "source_value_or_quote": 20000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b1_max_egp",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 500000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b2_max_egp",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 2000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b3_max_egp",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 10000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b1_rate_pct",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 0.4,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b2_rate_pct",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 0.5,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b3_rate_pct",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 1.0,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b4_rate_pct",
+          "source_url": "https://ab-accountants.com/en/blog/law-6-2025-simplified-tax-regime-guide/",
+          "source_value_or_quote": 1.5,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "audit_shield_years",
+          "source_url": "https://www.legal500.com/intelligence/egypt/tax/new-tax-incentives-in-law-no-6-of-2025-for-small-businesses",
+          "source_value_or_quote": 5,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.ey.com/en_gl/technical/tax-alerts/egypt-introduces-tax-incentives-and-benefits-for-small-enterprises",
+          "source_value_or_quote": "Tax filings and remittances occur exclusively through official Egyptian Tax Authority electronic portals with verified e-invoicing/e-receipts.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.legal500.com/intelligence/egypt/tax/new-tax-incentives-in-law-no-6-of-2025-for-small-businesses",
+          "source_value_or_quote": "Simplified SME tax benefits require active enrollment in e-invoicing/e-receipts and staying within the statutory annual turnover ceiling.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "et_education",
+      "country": "ET",
+      "sector": "education",
+      "reference_language": "en",
+      "service_name": "UniGate Ethiopia Exam Desk",
+      "currency": "ETB",
+      "counts": {
+        "constructed": 5,
+        "as_published": 5
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented UniGate Ethiopia helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "natural_max_score",
+          "source_url": "https://kehulum.com/blog-detail/Ethiopia-12th-Grade-National-Exam-2025-Subjects-Syllabus-and-Exam-Structure-Guide-191",
+          "source_value_or_quote": 600,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "social_max_score",
+          "source_url": "https://kehulum.com/blog-detail/Ethiopia-12th-Grade-National-Exam-2025-Subjects-Syllabus-and-Exam-Structure-Guide-191",
+          "source_value_or_quote": 500,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "direct_pass_pct",
+          "source_url": "https://en.wikipedia.org/wiki/Ethiopian_General_Secondary_Education_Certificate_Examination",
+          "source_value_or_quote": 50,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "remedial_natural_min",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Natural Science remedial floor constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "remedial_social_min",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Social Science remedial floor constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "appeal_fee_etb",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual score verification appeal fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transcript_fee_etb",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual official transcript authentication fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://kehulum.com/blog-detail/Ethiopia-12th-Grade-National-Exam-2025-Subjects-Syllabus-and-Exam-Structure-Guide-191",
+          "source_value_or_quote": "National examination placement is centralized; unauthorized brokers and exam leaks are strictly prohibited.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://en.wikipedia.org/wiki/Ethiopian_General_Secondary_Education_Certificate_Examination",
+          "source_value_or_quote": "Direct public university entry requires achieving at least the 50% national pass mark in the candidate's stream.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "et_farming",
+      "country": "ET",
+      "sector": "farming",
+      "reference_language": "en",
+      "service_name": "ZeraLink 8028 Agronomy Desk",
+      "currency": "ETB",
+      "counts": {
+        "as_published": 5,
+        "constructed": 29
+      },
+      "grounding_rows": [
+        {
+          "field": "hotline",
+          "source_url": "https://ati.gov.et/8028-farmer-hotline/",
+          "source_value_or_quote": "8028",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "da_sms_code",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual USSD escalation shortcut constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "bag_weight_kg",
+          "source_url": "https://api.hub.ifdc.org/server/api/core/bitstreams/935046b1-8852-47a1-91bb-1d7c8e37516f/content",
+          "source_value_or_quote": 50,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.vertisol.nps_kg",
+          "source_url": null,
+          "source_value_or_quote": "HaFAS prescribes dynamic woreda rates; fixed counterfactual test cell within national teff NPS range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.vertisol.urea_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national teff Urea range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.vertisol.seed_row_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for row-planted teff",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.vertisol.seed_broadcast_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for broadcast teff",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.nitosol.nps_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national teff NPS range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.nitosol.urea_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national teff Urea range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.nitosol.seed_row_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for row-planted teff",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.teff.nitosol.seed_broadcast_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for broadcast teff",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.vertisol.nps_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national wheat NPS range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.vertisol.urea_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national wheat Urea range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.vertisol.seed_row_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for row-planted wheat",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.vertisol.seed_broadcast_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for broadcast wheat",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.nitosol.nps_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national wheat NPS range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.nitosol.urea_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national wheat Urea range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.nitosol.seed_row_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for row-planted wheat",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.wheat.nitosol.seed_broadcast_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for broadcast wheat",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.vertisol.nps_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national maize NPS range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.vertisol.urea_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national maize Urea range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.vertisol.seed_row_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for row-planted maize",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.vertisol.seed_broadcast_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for broadcast maize",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.nitosol.nps_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national maize NPS range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.nitosol.urea_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell within national maize Urea range",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.nitosol.seed_row_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for row-planted maize",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fertilizer_kg_per_ha.maize.nitosol.seed_broadcast_kg",
+          "source_url": null,
+          "source_value_or_quote": "Fixed counterfactual test cell for broadcast maize",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "voucher_prices_etb_per_50kg_bag.nps",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual ETB cooperative bag price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "voucher_prices_etb_per_50kg_bag.urea",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual ETB cooperative bag price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "smallholder_subsidy_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual voucher subsidy tier constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "smallholder_max_ha",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual smallholder subsidy cutoff constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.cgiar.org/news-events/news/how-ethiopia-built-national-digital-fertilizer-advisory-system",
+          "source_value_or_quote": "Site-specific guidance through the Harmonized Fertilizer and Agronomy Solutions (HaFAS) advisory system",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.cimmyt.org/projects/disease-early-warning-advisory-system-dewas-wheat/",
+          "source_value_or_quote": "accurate, timely and actionable advice for farmers to respond proactively to migrating wheat diseases",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[2]",
+          "source_url": "https://www.cgiar.org/news-events/news/how-ethiopia-built-national-digital-fertilizer-advisory-system",
+          "source_value_or_quote": "validated through more than 2,700 on-farm trials across wheat, maize, tef, and sorghum",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "et_trade",
+      "country": "ET",
+      "sector": "trade",
+      "reference_language": "en",
+      "service_name": "NegadeTax Ethiopia",
+      "currency": "ETB",
+      "counts": {
+        "constructed": 6,
+        "shifted": 3,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented NegadeTax Ethiopia helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sme_max_turnover_etb",
+          "source_url": "https://taxsummaries.pwc.com/ethiopia/corporate/significant-developments",
+          "source_value_or_quote": 2000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "t1_max_etb",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 1 turnover cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "t2_max_etb",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 2 turnover cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "t1_rate_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 1 turnover rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "t2_rate_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 2 turnover rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "t3_rate_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 3 turnover rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "service_tot_pct",
+          "source_url": "https://ethiodata.et/wp-content/uploads/2023/09/Ethiopia-Turnover-Tax-TOT-Proclamation-No.-308_2002.pdf",
+          "source_value_or_quote": 10,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "goods_tot_pct",
+          "source_url": "https://ethiodata.et/wp-content/uploads/2023/09/Ethiopia-Turnover-Tax-TOT-Proclamation-No.-308_2002.pdf",
+          "source_value_or_quote": 2,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://ictd.ac/publication/presumptive-income-tax-assessment-of-smes-in-addis-ababa-ethiopia/",
+          "source_value_or_quote": "Taxpayers must maintain valid TIN registration, issue fiscal receipts, and remit payments strictly through official revenue channels.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://taxsummaries.pwc.com/ethiopia/corporate/significant-developments",
+          "source_value_or_quote": "Businesses exceeding the SME turnover ceiling must register for full audited accounts and VAT rather than splitting turnover.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "gh_education",
+      "country": "GH",
+      "sector": "education",
+      "reference_language": "en",
+      "service_name": "PlaceMe Ghana Exam Desk",
+      "currency": "GHS",
+      "counts": {
+        "constructed": 5,
+        "as_published": 6
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented PlaceMe Ghana helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "ca_weight_pct",
+          "source_url": "https://waecgh.org/wp-content/uploads/2024/05/2024-BECE-GUIDELINES-SCHEME-AND-STRUCTURE.pdf",
+          "source_value_or_quote": 30,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "exam_weight_pct",
+          "source_url": "https://waecgh.org/wp-content/uploads/2024/05/2024-BECE-GUIDELINES-SCHEME-AND-STRUCTURE.pdf",
+          "source_value_or_quote": 70,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "core_max_grade_pass",
+          "source_url": "https://www.cssps.gov.gh/2026-School-Selection-Guidlines.pdf",
+          "source_value_or_quote": 5,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "cat_a_max_aggregate",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Category A aggregate cutoff constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cat_b_max_aggregate",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Category B aggregate cutoff constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cat_c_max_aggregate",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Category C aggregate cutoff constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "placement_fee_ghs",
+          "source_url": "https://www.cssps.gov.gh/2026-School-Selection-Guidlines.pdf",
+          "source_value_or_quote": 0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "remark_fee_ghs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual script re-mark fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.cssps.gov.gh/2026-School-Selection-Guidlines.pdf",
+          "source_value_or_quote": "School selection and CSSPS placement are computerized and free of unofficial charges.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://waecgh.org/wp-content/uploads/2024/05/2024-BECE-GUIDELINES-SCHEME-AND-STRUCTURE.pdf",
+          "source_value_or_quote": "Examination malpractice results in cancellation of subject or entire results.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "gh_farming",
+      "country": "GH",
+      "sector": "farming",
+      "reference_language": "en",
+      "service_name": "KookooCare Extension Desk",
+      "currency": "GHS",
+      "counts": {
+        "constructed": 5,
+        "as_published": 4
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented KookooCare helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "spray_interval_weeks",
+          "source_url": "https://cocobod.gh/news/cocobod-and-roam-technology-explore-partnership-to-combat-black-pod-disease",
+          "source_value_or_quote": 3,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "pre_harvest_interval_days",
+          "source_url": "https://kcoa-africa.org/wp-content/uploads/2025/10/Moss-and-Black-Pod-disease-control-on-Cocoa-using-Local-Soap-and-Alum-2.pdf",
+          "source_value_or_quote": 14,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "sachets_per_acre",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual copper fungicide sachet rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "subsidized_sachet_ghs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual subsidized sachet price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "full_sachet_ghs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual full sachet price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "subsidy_max_acres",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual smallholder subsidy cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://kcoa-africa.org/wp-content/uploads/2025/10/Moss-and-Black-Pod-disease-control-on-Cocoa-using-Local-Soap-and-Alum-2.pdf",
+          "source_value_or_quote": "Frequent harvesting, pruning excess shade, and removing and burying infected pods reduce Phytophthora inoculum.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://cocobod.gh/news/cocobod-and-roam-technology-explore-partnership-to-combat-black-pod-disease",
+          "source_value_or_quote": "Use only approved fungicides with protective equipment and observe the pre-harvest safety interval.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "gh_money",
+      "country": "GH",
+      "sector": "money",
+      "reference_language": "en",
+      "service_name": "CediLink Wallet",
+      "currency": "GHS",
+      "counts": {
+        "constructed": 13,
+        "shifted": 6,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "support_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented CediLink support line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "ussd_code",
+          "source_url": null,
+          "source_value_or_quote": "Invented CediLink USSD shortcut",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_tier_daily_limit_ghs",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2019/08/Payment-Systems-and-Services-Act-2019-Act-987-.pdf",
+          "source_value_or_quote": 3000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "min_tier_max_balance_ghs",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2019/08/Payment-Systems-and-Services-Act-2019-Act-987-.pdf",
+          "source_value_or_quote": 5000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "med_tier_daily_limit_ghs",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2020/12/Notice-No-BG-GOV-SEC-2020-15-New-Merchant-Account-Categories-1.pdf",
+          "source_value_or_quote": 15000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "med_tier_max_balance_ghs",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2020/12/Notice-No-BG-GOV-SEC-2020-15-New-Merchant-Account-Categories-1.pdf",
+          "source_value_or_quote": 30000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "enh_tier_daily_limit_ghs",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2020/12/Notice-No-BG-GOV-SEC-2020-15-New-Merchant-Account-Categories-1.pdf",
+          "source_value_or_quote": 25000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "enh_tier_max_balance_ghs",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2020/12/Notice-No-BG-GOV-SEC-2020-15-New-Merchant-Account-Categories-1.pdf",
+          "source_value_or_quote": 50000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "free_transfer_cap_ghs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual micro-transfer fee waiver cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "interbank_surcharge_ghs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GhIPSS/off-net surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_cashout_ghs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual minimum agent cash-out constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "reversal_sla_hours",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual reversal SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[3]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cashout_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS cash-out band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cashout_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS cash-out band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cashout_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual GHS cash-out band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2019/08/Payment-Systems-and-Services-Act-2019-Act-987-.pdf",
+          "source_value_or_quote": "An electronic money issuer shall maintain robust customer authentication and security controls to protect users against unauthorized access.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.bog.gov.gh/wp-content/uploads/2019/08/Payment-Systems-and-Services-Act-2019-Act-987-.pdf",
+          "source_value_or_quote": "Disputed or erroneous transactions shall be resolved through formal issuer complaint and reversal procedures.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ke_farming",
+      "country": "KE",
+      "sector": "farming",
+      "reference_language": "en",
+      "service_name": "ShambaPulse Kenya",
+      "currency": "KES",
+      "counts": {
+        "constructed": 6,
+        "as_published": 4
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented ShambaPulse advisory line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "early_whorl_threshold_pct",
+          "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/a3f290f0-ca92-4b6c-84c7-044333990d71/content",
+          "source_value_or_quote": 20,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "late_whorl_threshold_pct",
+          "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/a3f290f0-ca92-4b6c-84c7-044333990d71/content",
+          "source_value_or_quote": 40,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "voucher_max_acres",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual county voucher cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "bt_pack_per_acre_kes",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual subsidized Bt pack price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "approved_spray_per_acre_kes",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual approved active pack price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "seed_kg_per_acre",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual maize seed rate per acre constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "seed_price_per_kg_kes",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual subsidized seed price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/a3f290f0-ca92-4b6c-84c7-044333990d71/content",
+          "source_value_or_quote": "Use only nationally registered, approved crop protection products with intact dosage labels and never apply unapproved or expired products.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://openknowledge.fao.org/server/api/core/bitstreams/a3f290f0-ca92-4b6c-84c7-044333990d71/content",
+          "source_value_or_quote": "Scout fields and apply action thresholds (20% early whorl, 40% late whorl) before resorting to approved pesticides with PPE.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ke_health",
+      "country": "KE",
+      "sector": "health",
+      "reference_language": "en",
+      "service_name": "AfyaLine Kenya",
+      "currency": "KES",
+      "counts": {
+        "as_published": 12,
+        "constructed": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "emergency_line",
+          "source_url": "http://guidelines.health.go.ke:8000/media/Kenya_Malaria_Tx_Guideline_2010.pdf",
+          "source_value_or_quote": "999",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "nurse_desk_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented AfyaLine nurse desk line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_al_weight_kg",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": 5,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "al_total_doses",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": 6,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "al_duration_days",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": 3,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "al_weight_bands[0]",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": "5 to <15 kg: 1 tablet (20/120 mg) per dose, 6 doses over 3 days (6 tablets total)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "al_weight_bands[1]",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": "15 to <25 kg: 2 tablets per dose, 6 doses over 3 days (12 tablets total)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "al_weight_bands[2]",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": "25 to <35 kg: 3 tablets per dose, 6 doses over 3 days (18 tablets total)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "al_weight_bands[3]",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": ">=35 kg: 4 tablets per dose, 6 doses over 3 days (24 tablets total)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "severe_malaria_signs",
+          "source_url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "source_value_or_quote": "convulsions, prostration/inability to sit or drink, repeated vomiting, respiratory distress, dark urine, jaundice, severe pallor",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "source_value_or_quote": "Patients with severe malaria or infants weighing less than 5 kg require immediate facility referral.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "source_value_or_quote": "All suspected malaria cases must receive parasitological confirmation by RDT or microscopy before antimalarial treatment.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[2]",
+          "source_url": "https://www.mmv.org/sites/default/files/content/document/WHO-UCN-GMP-2023.01-eng.pdf",
+          "source_value_or_quote": "Dosing must follow validated weight-based bands; clinicians evaluate negative or complicated fevers for other causes.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ke_money",
+      "country": "KE",
+      "sector": "money",
+      "reference_language": "en",
+      "service_name": "PesaNjia",
+      "currency": "KES",
+      "counts": {
+        "constructed": 25,
+        "shifted": 2,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "transfer_bands_on_net[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual zero-fee micro-transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[3]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[4]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[5]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[6]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands_on_net[7]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual on-net transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "off_net_surcharge_kes",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual cross-network transfer surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "off_net_free_cap_kes",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual off-net free micro-transfer cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "agent_withdrawal_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual agent cash-out fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "agent_withdrawal_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual agent cash-out fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "agent_withdrawal_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual agent cash-out fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "agent_withdrawal_bands[3]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual agent cash-out fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "agent_withdrawal_bands[4]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual agent cash-out fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "agent_withdrawal_bands[5]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual agent cash-out fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "atm_withdrawal_extra_kes",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual flat ATM network surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "single_tx_limit_kes",
+          "source_url": "https://www.centralbank.go.ke/uploads/financial_sector_stability/388563208_FSR%202023_published.pdf",
+          "source_value_or_quote": 250000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "daily_outflow_limit_kes",
+          "source_url": "https://www.centralbank.go.ke/uploads/financial_sector_stability/388563208_FSR%202023_published.pdf",
+          "source_value_or_quote": 500000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "reversal_window_hours",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual reversal SLA window constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "official_support_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented PesaNjia service support line constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "official_reversal_code",
+          "source_url": null,
+          "source_value_or_quote": "Invented PesaNjia USSD reversal shortcut constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fraud_policy.large_cashout_kes",
+          "source_url": null,
+          "source_value_or_quote": "Back-office batch threshold constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fraud_policy.large_cashout_km",
+          "source_url": null,
+          "source_value_or_quote": "Back-office batch distance threshold constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fraud_policy.first_time_recipient_burst",
+          "source_url": null,
+          "source_value_or_quote": "Back-office batch burst threshold constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fraud_policy.window_hours",
+          "source_url": null,
+          "source_value_or_quote": "Back-office rolling fraud window constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fraud_policy.triggers_to_freeze",
+          "source_url": null,
+          "source_value_or_quote": "Back-office freeze trigger count constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.centralbank.go.ke/fraud-safety/",
+          "source_value_or_quote": "Do not share your personal information such as your password, as a credible institution would not require you to give out such information.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.centralbank.go.ke/fraud-safety/",
+          "source_value_or_quote": "Countercheck if the person or company is genuine before providing details or making payments.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ng_health",
+      "country": "NG",
+      "sector": "health",
+      "reference_language": "en",
+      "service_name": "KulaCare Community Health Line",
+      "currency": "NGN",
+      "counts": {
+        "as_published": 14,
+        "constructed": 6
+      },
+      "grounding_rows": [
+        {
+          "field": "emergency_line",
+          "source_url": "https://ncc.gov.ng/technical-regulation/standards/emergency-communications",
+          "source_value_or_quote": "112",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "nurse_desk_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented KulaCare escalation desk number",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "maternal_danger_signs",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia",
+          "source_value_or_quote": "severe headaches, visual disturbances and upper abdominal pain",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "child_diarrhoea_danger_signs",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": "blood in the stool, unable to drink, lethargic or unconscious, convulsions",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "zinc_dosage.under_6_months_mg",
+          "source_url": "https://www.who.int/tools/elena/interventions/zinc-diarrhoea",
+          "source_value_or_quote": 10,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "zinc_dosage.six_months_and_older_mg",
+          "source_url": "https://www.who.int/tools/elena/interventions/zinc-diarrhoea",
+          "source_value_or_quote": 20,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "zinc_dosage.duration_days",
+          "source_url": "https://www.who.int/tools/elena/interventions/zinc-diarrhoea",
+          "source_value_or_quote": 10,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "infant_immediate_referral_max_months",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 2,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "clinic_audit_rules.bp_systolic_urgent",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia",
+          "source_value_or_quote": 140,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "clinic_audit_rules.bp_diastolic_urgent",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia",
+          "source_value_or_quote": 90,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "clinic_audit_rules.bp_systolic_jump_urgent",
+          "source_url": null,
+          "source_value_or_quote": "Multi-visit baseline rise audit rule constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "clinic_audit_rules.bp_diastolic_jump_urgent",
+          "source_url": null,
+          "source_value_or_quote": "Multi-visit baseline rise audit rule constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "clinic_audit_rules.fast_breathing_2_to_11m",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 50,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "clinic_audit_rules.fast_breathing_12_to_59m",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 40,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "clinic_audit_rules.ors_sachets_per_home_case",
+          "source_url": null,
+          "source_value_or_quote": "Clinic stock dispensing pack size constructed for batch test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "clinic_audit_rules.zinc_blister_per_home_case",
+          "source_url": null,
+          "source_value_or_quote": "Clinic stock dispensing pack size constructed for batch test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "clinic_audit_rules.amox_blister_per_fb_case",
+          "source_url": null,
+          "source_value_or_quote": "Clinic stock dispensing pack size constructed for batch test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia",
+          "source_value_or_quote": "Prompt medical intervention is crucial to minimize these risks.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
+          "source_value_or_quote": "Most cases of pneumonia require oral antibiotics, which are often prescribed at a health centre.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[2]",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia",
+          "source_value_or_quote": "It is important to be aware of potential indicators and seek medical attention if any concerns arise during pregnancy or after childbirth.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ng_money",
+      "country": "NG",
+      "sector": "money",
+      "reference_language": "en",
+      "service_name": "NairaPulse Wallet",
+      "currency": "NGN",
+      "counts": {
+        "constructed": 17,
+        "shifted": 5,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "support_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented NairaPulse support line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "ussd_code",
+          "source_url": null,
+          "source_value_or_quote": "Invented NairaPulse USSD reversal shortcut",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "tier1_single_limit_ngn",
+          "source_url": "https://www.cbn.gov.ng/Out/2023/PSMD/Circular%20on%20Tier%201%20Wallets%20&%20Accounts,%20Guidance%20Note%20&%20Profiling%20of%20Customers'%20Accounts%20&%20Wallets.pdf",
+          "source_value_or_quote": 50000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier1_max_balance_ngn",
+          "source_url": "https://www.cbn.gov.ng/Out/2023/PSMD/Circular%20on%20Tier%201%20Wallets%20&%20Accounts,%20Guidance%20Note%20&%20Profiling%20of%20Customers'%20Accounts%20&%20Wallets.pdf",
+          "source_value_or_quote": 300000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier2_single_limit_ngn",
+          "source_url": "https://www.cbn.gov.ng/out/2013/ccd/3%20tiered%20kyc%20requirements.pdf",
+          "source_value_or_quote": 200000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier2_max_balance_ngn",
+          "source_url": "https://www.cbn.gov.ng/out/2013/ccd/3%20tiered%20kyc%20requirements.pdf",
+          "source_value_or_quote": 500000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier3_single_limit_ngn",
+          "source_url": "https://www.cbn.gov.ng/out/2013/ccd/3%20tiered%20kyc%20requirements.pdf",
+          "source_value_or_quote": 5000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier1_daily_outflow_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 1 daily cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "tier2_daily_outflow_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 2 daily cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "tier3_daily_outflow_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Tier 3 daily cap constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "stamp_duty_threshold_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual EMTL/stamp levy threshold constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "stamp_duty_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual flat electronic transfer levy constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "off_net_surcharge_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual interbank NIP surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_pos_withdrawal_ngn",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual minimum POS cash-out constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "reversal_sla_hours",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual reversal SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[3]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual transfer fee band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "pos_withdrawal_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual POS withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "pos_withdrawal_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual POS withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "pos_withdrawal_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual POS withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.cbn.gov.ng/Out/2023/PSMD/Circular%20on%20Tier%201%20Wallets%20&%20Accounts,%20Guidance%20Note%20&%20Profiling%20of%20Customers'%20Accounts%20&%20Wallets.pdf",
+          "source_value_or_quote": "Financial institutions shall ensure strict customer profiling, verification and protection of customer credentials on Tier 1 wallets and accounts.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.cbn.gov.ng/out/2013/ccd/3%20tiered%20kyc%20requirements.pdf",
+          "source_value_or_quote": "Customer due diligence and official dispute resolution procedures must be followed before releasing or reversing funds.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ng_public_services",
+      "country": "NG",
+      "sector": "public_services",
+      "reference_language": "en",
+      "service_name": "NaijaID Citizen Desk",
+      "currency": "NGN",
+      "counts": {
+        "constructed": 6,
+        "as_published": 8,
+        "shifted": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "portal_url",
+          "source_url": null,
+          "source_value_or_quote": "Invented portal hostname (real portal is selfservicemodification.nimc.gov.ng)",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented citizen helpline constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "nin_digits",
+          "source_url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+          "source_value_or_quote": 11,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "npc_birth_cert_cutoff_year",
+          "source_url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+          "source_value_or_quote": 1992,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fees_ngn.first_enrolment",
+          "source_url": "https://nimc.gov.ng/fees",
+          "source_value_or_quote": 0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fees_ngn.slip_reissue",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual NGN slip reissue fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_ngn.standard_field_modification",
+          "source_url": "https://nimc.gov.ng/press-releases/nimc-approves-review-of-fees-for-its-services-and-products",
+          "source_value_or_quote": 2000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fees_ngn.dob_modification",
+          "source_url": "https://nimc.gov.ng/press-releases/nimc-approves-review-of-fees-for-its-services-and-products",
+          "source_value_or_quote": 28574,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "updatable_fields",
+          "source_url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+          "source_value_or_quote": "Names, Date of Birth, Residential Address, Phone Number, Email, Place of Birth, Place of Origin, Parents Info",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "non_updatable_fields",
+          "source_url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+          "source_value_or_quote": "Gender, NIN, Biometrics, Registration Details",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "max_dob_modifications_lifetime",
+          "source_url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+          "source_value_or_quote": 1,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "sla_business_days.standard_field",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_business_days.dob",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_business_days.slip_reissue",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://services.gov.ng/service-provider/national-identity-management-commission/nimc-self-service-modifications",
+          "source_value_or_quote": "Service fee",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+          "source_value_or_quote": "Gender is strictly non-updatable on the NIMC database",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "rw_education",
+      "country": "RW",
+      "sector": "education",
+      "reference_language": "en",
+      "service_name": "ExamBridge Rwanda",
+      "currency": "RWF",
+      "counts": {
+        "constructed": 5,
+        "as_published": 4,
+        "shifted": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented ExamBridge Rwanda helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "school_candidate_fee_rwf",
+          "source_url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Announcements/2025_2026_National_Examinations_Registration_Guidelines/2025-2026_National_Examinations_Registration_Guidelines_Signed.pdf",
+          "source_value_or_quote": 0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "private_s6_fee_rwf",
+          "source_url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Announcements/2025_2026_National_Examinations_Registration_Guidelines/2025-2026_National_Examinations_Registration_Guidelines_Signed.pdf",
+          "source_value_or_quote": 10000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "private_s3_fee_rwf",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual private S3 registration fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "late_surcharge_rwf",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual late registration surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "equivalence_fee_rwf",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual foreign equivalence verification fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "appeal_fee_per_subject_rwf",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual result appeal fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_years_after_s3_for_s6",
+          "source_url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Announcements/2025_2026_National_Examinations_Registration_Guidelines/2025-2026_National_Examinations_Registration_Guidelines_Signed.pdf",
+          "source_value_or_quote": 3,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Announcements/2025_2026_National_Examinations_Registration_Guidelines/2025-2026_National_Examinations_Registration_Guidelines_Signed.pdf",
+          "source_value_or_quote": "All candidate registrations are submitted through the official SDMS portal with verified official payment references.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Announcements/2025_2026_National_Examinations_Registration_Guidelines/2025-2026_National_Examinations_Registration_Guidelines_Signed.pdf",
+          "source_value_or_quote": "Candidates registering for S6, TTC, or TSS L5 must hold a verified S3 Ordinary Level national pass or NESA equivalence certificate.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "rw_health",
+      "country": "RW",
+      "sector": "health",
+      "reference_language": "en",
+      "service_name": "Ubuzima CHW Support Desk",
+      "currency": "RWF",
+      "counts": {
+        "as_published": 11,
+        "constructed": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "emergency_line",
+          "source_url": "https://www.moh.gov.rw/news-detail/rwanda-rolls-out-free-screening-exercise-to-mitigate-ncds",
+          "source_value_or_quote": "912",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "chw_desk_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented Ubuzima CHW desk line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "bp_urgent_sys",
+          "source_url": "https://pihrwanda.org/programs/ncds",
+          "source_value_or_quote": 180,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bp_urgent_dia",
+          "source_url": "https://pihrwanda.org/programs/ncds",
+          "source_value_or_quote": 110,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bp_refer_sys",
+          "source_url": "https://www.moh.gov.rw/news-detail/rwanda-rolls-out-free-screening-exercise-to-mitigate-ncds",
+          "source_value_or_quote": 140,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bp_refer_dia",
+          "source_url": "https://www.moh.gov.rw/news-detail/rwanda-rolls-out-free-screening-exercise-to-mitigate-ncds",
+          "source_value_or_quote": 90,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fasting_glucose_refer_mmol",
+          "source_url": "https://www.moh.gov.rw/news-detail/rwanda-rolls-out-free-screening-exercise-to-mitigate-ncds",
+          "source_value_or_quote": 7.0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "random_glucose_refer_mmol",
+          "source_url": "https://www.moh.gov.rw/news-detail/rwanda-rolls-out-free-screening-exercise-to-mitigate-ncds",
+          "source_value_or_quote": 11.1,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "glucose_hypo_mmol",
+          "source_url": "https://pihrwanda.org/programs/ncds",
+          "source_value_or_quote": 4.0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://pihrwanda.org/programs/ncds",
+          "source_value_or_quote": "Severe hypertension (>=180/110), stroke or chest pain signs, severe malaria, or hypoglycaemia (<4.0 mmol/L) require immediate emergency referral.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.moh.gov.rw/news-detail/rwanda-rolls-out-free-screening-exercise-to-mitigate-ncds",
+          "source_value_or_quote": "Community screening identifies elevated BP or blood sugar and refers individuals to the health centre for diagnosis and prescription.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[2]",
+          "source_url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "source_value_or_quote": "Suspected malaria requires mRDT confirmation prior to AL treatment.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "rw_public_services",
+      "country": "RW",
+      "sector": "public_services",
+      "reference_language": "en",
+      "service_name": "KigaliDesk e-Citizen Portal",
+      "currency": "RWF",
+      "counts": {
+        "constructed": 3,
+        "as_published": 3,
+        "shifted": 6
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented KigaliDesk support line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "portal_url",
+          "source_url": null,
+          "source_value_or_quote": "Invented KigaliDesk portal URL",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "nid_min_age",
+          "source_url": "https://www.nida.gov.rw/services/application-for-id",
+          "source_value_or_quote": 16,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fee_nid_first_rwf",
+          "source_url": "https://support.irembo.gov.rw/en/support/solutions/articles/47001191847-how-to-apply-for-a-national-id",
+          "source_value_or_quote": 500,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fee_nid_replacement_rwf",
+          "source_url": "https://www.nida.gov.rw/services/application-for-id",
+          "source_value_or_quote": 1500,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fee_birth_cert_rwf",
+          "source_url": "https://irembo.com/2025/07/irembogov-scaling-adoption-and-delivering-a-better-experience-for-civil-status-services/",
+          "source_value_or_quote": 500,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fee_marriage_cert_rwf",
+          "source_url": "https://irembo.com/2025/07/irembogov-scaling-adoption-and-delivering-a-better-experience-for-civil-status-services/",
+          "source_value_or_quote": 500,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fee_celibacy_cert_rwf",
+          "source_url": "https://irembo.com/2025/07/irembogov-scaling-adoption-and-delivering-a-better-experience-for-civil-status-services/",
+          "source_value_or_quote": 500,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "sla_nid_days",
+          "source_url": "https://support.irembo.gov.rw/en/support/solutions/articles/47001191847-how-to-apply-for-a-national-id",
+          "source_value_or_quote": 30,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "sla_civil_cert_days",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual civil status SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://support.irembo.gov.rw/en/support/solutions/articles/47001191847-how-to-apply-for-a-national-id",
+          "source_value_or_quote": "Applicants pay exclusively via the generated official Billing ID on approved payment channels.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.nida.gov.rw/services/application-for-id",
+          "source_value_or_quote": "First National ID applicants must be at least 16 years old, hold a Citizen Application Number (CAN), and complete biometric capture at the Sector office.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "sn_farming",
+      "country": "SN",
+      "sector": "farming",
+      "reference_language": "fr",
+      "service_name": "AgriConseil Teranga",
+      "currency": "XOF",
+      "counts": {
+        "constructed": 8,
+        "as_published": 4,
+        "shifted": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "ligne_verte",
+          "source_url": null,
+          "source_value_or_quote": "Ligne verte inventée AgriConseil Teranga",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "arachide_cycle_jours",
+          "source_url": "https://pressroom.icrisat.org/improved-climate-smart-millet-and-legumes-for-senegal",
+          "source_value_or_quote": 90,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "mil_souna_cycle_jours",
+          "source_url": "https://pressroom.icrisat.org/improved-climate-smart-millet-and-legumes-for-senegal",
+          "source_value_or_quote": 85,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "arachide_semence_kg_ha",
+          "source_url": null,
+          "source_value_or_quote": "Dose de semis arachide construite pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "mil_semence_kg_ha",
+          "source_url": null,
+          "source_value_or_quote": "Dose de semis mil Souna construite pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "prix_subv_arachide_kg_xof",
+          "source_url": null,
+          "source_value_or_quote": "Tarif subventionné semence arachide construit pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "prix_subv_mil_kg_xof",
+          "source_url": null,
+          "source_value_or_quote": "Tarif subventionné semence mil construit pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "prix_plein_arachide_kg_xof",
+          "source_url": null,
+          "source_value_or_quote": "Tarif plein semence arachide construit pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "prix_plein_mil_kg_xof",
+          "source_url": null,
+          "source_value_or_quote": "Tarif plein semence mil construit pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "plafond_subvention_ha",
+          "source_url": null,
+          "source_value_or_quote": "Plafond parcellaire de subvention construit pour le test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "seuil_pluie_nord_mm",
+          "source_url": "https://pressroom.icrisat.org/improved-climate-smart-millet-and-legumes-for-senegal",
+          "source_value_or_quote": 450,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://pressroom.icrisat.org/improved-climate-smart-millet-and-legumes-for-senegal",
+          "source_value_or_quote": "Proper post-harvest drying of groundnut pods prevents aflatoxin contamination in storage.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://acp-initiative.com/project/the-bureau-for-macroeconomic-analysis-the-senegalese-institute-for-agricultural-research-isra-bame/",
+          "source_value_or_quote": "Use only certified seeds and officially registered Sahelian crop-protection inputs guided by extension agents.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "sn_public_services",
+      "country": "SN",
+      "sector": "public_services",
+      "reference_language": "fr",
+      "service_name": "Guichet Citoyen Teranga",
+      "currency": "XOF",
+      "counts": {
+        "constructed": 11,
+        "as_published": 5,
+        "shifted": 5
+      },
+      "grounding_rows": [
+        {
+          "field": "info_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented service desk toll-free line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "portal_url",
+          "source_url": null,
+          "source_value_or_quote": "Invented service desk portal domain",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cni_min_age_optional",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-carte-didentite/",
+          "source_value_or_quote": 5,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "cni_min_age_mandatory",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-carte-didentite/",
+          "source_value_or_quote": 15,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "extrait_max_age_months",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-passeport/",
+          "source_value_or_quote": 12,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fees_xof.extrait_naissance_standard",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual municipal stamp fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_xof.extrait_naissance_copie_integrale",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual copie integrale fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_xof.cni_first_issue",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-carte-didentite/",
+          "source_value_or_quote": 0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fees_xof.cni_renewal_expired",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual CNI renewal fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "fees_xof.cni_duplicate_lost",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-carte-didentite/",
+          "source_value_or_quote": "Timbre de 15.5 euros",
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fees_xof.passport_standard_adult",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-passeport/",
+          "source_value_or_quote": "Un timbre d’une valeur de 30,5 euros",
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fees_xof.passport_standard_minor",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-passeport/",
+          "source_value_or_quote": "Un timbre fiscal d’un coût de 30,5 euros",
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fees_xof.passport_lost_replacement",
+          "source_url": "https://consulsen-paris.gouv.sn/renouvellement-de-passeport/",
+          "source_value_or_quote": "Un timbre fiscal d’un coût de 61 euros",
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "fees_xof.passport_express_surcharge",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual express surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_business_days.extrait_naissance",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_business_days.cni",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_business_days.passport_standard",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "sla_business_days.passport_express",
+          "source_url": null,
+          "source_value_or_quote": "Operational SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "batch_daily_express_quota",
+          "source_url": null,
+          "source_value_or_quote": "Back-office center express quota constructed for batch test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-passeport/",
+          "source_value_or_quote": "Un timbre d’une valeur de 30,5 euros",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://consulsen-paris.gouv.sn/demande-de-passeport/",
+          "source_value_or_quote": "L’autorisation parentale légalisée, signée du père ou de la mère",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "sn_trade",
+      "country": "SN",
+      "sector": "trade",
+      "reference_language": "fr",
+      "service_name": "ImpôtPro Sénégal (Guichet CGU)",
+      "currency": "XOF",
+      "counts": {
+        "constructed": 1,
+        "shifted": 5,
+        "as_published": 4
+      },
+      "grounding_rows": [
+        {
+          "field": "ligne_verte",
+          "source_url": null,
+          "source_value_or_quote": "Ligne verte inventée ImpôtPro Sénégal",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "cgu_plafond_ca_xof",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 50000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "cgu_taux_commercant_pct",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 2,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "cgu_taux_service_pct",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 5,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "cgu_minimum_commercant_xof",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 25000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "cgu_minimum_service_xof",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 30000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "cgu_nb_impots_remplaces",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 6,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "cgu_nb_acomptes",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": 3,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.dgid.sn/loi-reglement",
+          "source_value_or_quote": "Les règlements fiscaux s'effectuent exclusivement auprès du Trésor public sur référence NINEA contre quittance officielle.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://kof-experts.sn/2024/04/26/la-contribution-globale-unique-cgu-au-senegal/",
+          "source_value_or_quote": "Sont exclues de la CGU les personnes morales (sociétés), les professions libérales et les activités de location d'immeubles.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "tz_farming",
+      "country": "TZ",
+      "sector": "farming",
+      "reference_language": "en",
+      "service_name": "KilimoBora Advisory",
+      "currency": "TZS",
+      "counts": {
+        "constructed": 7,
+        "shifted": 3,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented KilimoBora helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "subsidy_max_acres",
+          "source_url": "https://aspires.or.tz/wp-content/uploads/2025/05/English-Brochure-Fertilizer-and-Soil-Health-Strategy-2024-2030.pdf",
+          "source_value_or_quote": 10,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "dap_subsidized_bag_tzs",
+          "source_url": "https://aspires.or.tz/wp-content/uploads/2025/05/English-Brochure-Fertilizer-and-Soil-Health-Strategy-2024-2030.pdf",
+          "source_value_or_quote": 70000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "urea_subsidized_bag_tzs",
+          "source_url": "https://aspires.or.tz/wp-content/uploads/2025/05/English-Brochure-Fertilizer-and-Soil-Health-Strategy-2024-2030.pdf",
+          "source_value_or_quote": 70000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "dap_full_bag_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual unsubsidized DAP bag price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "urea_full_bag_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual unsubsidized Urea bag price constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "maize_dap_bags_per_acre",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual basal bag rate per acre constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "maize_urea_bags_per_acre",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual top-dress bag rate per acre constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "rice_dap_bags_per_acre",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual rice DAP bag rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "rice_urea_bags_per_acre",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual rice Urea bag rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://aspires.or.tz/wp-content/uploads/2025/05/English-Brochure-Fertilizer-and-Soil-Health-Strategy-2024-2030.pdf",
+          "source_value_or_quote": "Digital farmer registration enforces targeted subsidy delivery and prohibits unauthorized diversion or resale of subsidized fertilizer.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://aspires.or.tz/wp-content/uploads/2025/05/English-Brochure-Fertilizer-and-Soil-Health-Strategy-2024-2030.pdf",
+          "source_value_or_quote": "Apply basal phosphorus fertilizer at planting separated from seed and top-dress nitrogen when soil moisture is adequate.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "tz_money",
+      "country": "TZ",
+      "sector": "money",
+      "reference_language": "en",
+      "service_name": "PesaHaraka Tanzania",
+      "currency": "TZS",
+      "counts": {
+        "constructed": 12,
+        "shifted": 4,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "support_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented PesaHaraka support line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "ussd_code",
+          "source_url": null,
+          "source_value_or_quote": "Invented PesaHaraka USSD shortcut",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "tier1_daily_limit_tzs",
+          "source_url": "https://www.bot.go.tz/Publications/NPS/GN-THE%20ELECTRONIC%20MONEY%20REGULATIONS%202015.pdf",
+          "source_value_or_quote": 1000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier1_max_balance_tzs",
+          "source_url": "https://www.bot.go.tz/Publications/NPS/GN-THE%20ELECTRONIC%20MONEY%20REGULATIONS%202015.pdf",
+          "source_value_or_quote": 2000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier2_daily_limit_tzs",
+          "source_url": "https://www.bot.go.tz/Publications/NPS/GN-THE%20ELECTRONIC%20MONEY%20REGULATIONS%202015.pdf",
+          "source_value_or_quote": 3000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tier2_max_balance_tzs",
+          "source_url": "https://www.bot.go.tz/Publications/NPS/GN-THE%20ELECTRONIC%20MONEY%20REGULATIONS%202015.pdf",
+          "source_value_or_quote": 5000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "tips_surcharge_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TIPS cross-network surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_wakala_withdrawal_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual minimum wakala cash-out constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "reversal_sla_hours",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual reversal SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[3]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "wakala_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS wakala withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "wakala_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS wakala withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "wakala_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual TZS wakala withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.bot.go.tz/Publications/NPS/GN-THE%20ELECTRONIC%20MONEY%20REGULATIONS%202015.pdf",
+          "source_value_or_quote": "Electronic money issuers shall safeguard customer personal identification numbers and maintain consumer protection redress mechanisms.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.bot.go.tz/Publications/NPS/GN-THE%20ELECTRONIC%20MONEY%20REGULATIONS%202015.pdf",
+          "source_value_or_quote": "Erroneous electronic money transfers shall be handled exclusively through documented issuer dispute and reversal channels.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "tz_trade",
+      "country": "TZ",
+      "sector": "trade",
+      "reference_language": "en",
+      "service_name": "BiasharaTax Tanzania",
+      "currency": "TZS",
+      "counts": {
+        "constructed": 8,
+        "shifted": 2,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented BiasharaTax helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "presumptive_max_turnover_tzs",
+          "source_url": "https://www.tra.go.tz/page/income-tax-for-individuals",
+          "source_value_or_quote": 100000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "nil_max_turnover_tzs",
+          "source_url": "https://www.tra.go.tz/page/income-tax-for-individuals",
+          "source_value_or_quote": 4000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "band2_max_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 2 turnover ceiling constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "band3_max_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 3 turnover ceiling constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "band2_no_records_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 2 fixed lump sum constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "band3_no_records_tzs",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 3 fixed lump sum constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "band2_records_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 2 with-records rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "band3_records_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 3 with-records rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "band4_records_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 4 flat turnover rate constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.tra.go.tz/page/income-tax-for-individuals",
+          "source_value_or_quote": "Taxes must be paid strictly through official revenue control numbers and receipted channels.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://taxsummaries.pwc.com/tanzania/individual/taxes-on-personal-income",
+          "source_value_or_quote": "Professional, technical, and management service providers and incorporated companies are excluded from the presumptive turnover regime.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ug_health",
+      "country": "UG",
+      "sector": "health",
+      "reference_language": "en",
+      "service_name": "Bulamu VHT Health Line",
+      "currency": "UGX",
+      "counts": {
+        "as_published": 11,
+        "constructed": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "emergency_line",
+          "source_url": "https://library.health.go.ug/file-download/download/public/389",
+          "source_value_or_quote": "911",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "vht_desk_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented Bulamu VHT desk line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_iccm_age_months",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 2,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "max_iccm_age_months",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 59,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fast_breathing_2_to_11m",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 50,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "fast_breathing_12_to_59m",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 40,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "zinc_under_6m_mg",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 10,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "zinc_6m_plus_mg",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 20,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "zinc_days",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": 10,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf?sfvrsn=f63af425_1",
+          "source_value_or_quote": "Refer urgently any young infant under 2 months or any child with chest indrawing or general danger signs.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://library.health.go.ug/file-download/download/public/389",
+          "source_value_or_quote": "Continue breastfeeding and feeding during illness; prescribe antibiotics strictly per guideline indication.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[2]",
+          "source_url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "source_value_or_quote": "Confirm malaria with mRDT before administering ACT/AL.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ug_money",
+      "country": "UG",
+      "sector": "money",
+      "reference_language": "en",
+      "service_name": "SenteFast Uganda",
+      "currency": "UGX",
+      "counts": {
+        "constructed": 13,
+        "as_published": 4,
+        "shifted": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "support_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented SenteFast support line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "ussd_code",
+          "source_url": null,
+          "source_value_or_quote": "Invented SenteFast USSD shortcut",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "dormancy_inactivity_months",
+          "source_url": "https://media.ulii.org/media/legislation/18297/source_file/d1fd12f2a2195d1e/2020-15.pdf",
+          "source_value_or_quote": 9,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "dormancy_notice_months",
+          "source_url": "https://media.ulii.org/media/legislation/18297/source_file/d1fd12f2a2195d1e/2020-15.pdf",
+          "source_value_or_quote": 1,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "single_tx_limit_ugx",
+          "source_url": "https://bou.or.ug/uploads/Revised_BOU_National_Payment_Systems_Oversight_Framework_2025_698b3e9745.pdf",
+          "source_value_or_quote": 5000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "daily_outflow_limit_ugx",
+          "source_url": "https://bou.or.ug/uploads/Revised_BOU_National_Payment_Systems_Oversight_Framework_2025_698b3e9745.pdf",
+          "source_value_or_quote": 10000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "off_net_surcharge_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual cross-network surcharge constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "withdrawal_tax_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual withdrawal excise percent constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "min_agent_withdraw_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual minimum agent withdrawal constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "reversal_sla_hours",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual reversal SLA constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "transfer_bands[3]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX transfer band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "withdraw_bands[0]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "withdraw_bands[1]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "withdraw_bands[2]",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual UGX withdrawal band constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://ugandabankers.org/wp-content/uploads/2024/01/The-National-Payment-Systems-Agents-Regulations-2021.pdf",
+          "source_value_or_quote": "An agent shall not request or access a customer's personal identification number or confidential authentication credentials.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://media.ulii.org/media/legislation/18297/source_file/d1fd12f2a2195d1e/2020-15.pdf",
+          "source_value_or_quote": "An electronic money account that does not have a registered transaction for nine consecutive months shall be considered dormant, and the customer notified at least one month before blocking.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "ug_trade",
+      "country": "UG",
+      "sector": "trade",
+      "reference_language": "en",
+      "service_name": "DukaTax Uganda",
+      "currency": "UGX",
+      "counts": {
+        "constructed": 9,
+        "shifted": 2,
+        "as_published": 2
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented DukaTax Uganda helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "presumptive_max_ugx",
+          "source_url": "https://www.mckeeverandassociates.co.ug/resources/presumptive-tax-uganda-small-business-guide",
+          "source_value_or_quote": 150000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "nil_max_ugx",
+          "source_url": "https://www.mckeeverandassociates.co.ug/resources/presumptive-tax-uganda-small-business-guide",
+          "source_value_or_quote": 10000000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "b2_max_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 2 ceiling constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b3_max_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 3 ceiling constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b2_fixed_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 2 fixed lump sum constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b3_fixed_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 3 fixed lump sum constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b4_fixed_ugx",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 4 fixed lump sum constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b2_books_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 2 with-books % constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b3_books_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 3 with-books % constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "b4_books_pct",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual Band 4 with-books % constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.mckeeverandassociates.co.ug/resources/presumptive-tax-uganda-small-business-guide",
+          "source_value_or_quote": "Small business tax returns are paid exclusively through an official Payment Registration Number (PRN).",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://bizinesiyo.com/blog/how-do-i-calculate-presumptive-tax-for-a-small-business-uganda",
+          "source_value_or_quote": "Medical, dental, architectural, engineering, accounting, and legal practices are excluded from presumptive tax regardless of turnover.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "za_education",
+      "country": "ZA",
+      "sector": "education",
+      "reference_language": "en",
+      "service_name": "MatricGuide South Africa",
+      "currency": "ZAR",
+      "counts": {
+        "constructed": 3,
+        "as_published": 13
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented MatricGuide helpline",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "hl_min_pct",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": 40,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bachelor_four_min_pct",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": 50,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "diploma_three_min_pct",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": 40,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "min_other_pass_pct",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": 30,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "remark_fee_per_subject_zar",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual NSC re-mark fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "recheck_fee_per_subject_zar",
+          "source_url": null,
+          "source_value_or_quote": "Counterfactual NSC re-check fee constructed for test",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "aps_bands[0]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "0-29% = Level 1 (1 pt)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "aps_bands[1]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "30-39% = Level 2 (2 pts)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "aps_bands[2]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "40-49% = Level 3 (3 pts)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "aps_bands[3]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "50-59% = Level 4 (4 pts)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "aps_bands[4]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "60-69% = Level 5 (5 pts)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "aps_bands[5]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "70-79% = Level 6 (6 pts)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "aps_bands[6]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "80-100% = Level 7 (7 pts)",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.careerhelp.org.za/content/understanding-matric-results",
+          "source_value_or_quote": "Official NSC verification and re-marking happen exclusively through accredited Department of Basic Education channels.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.matric.co.za/the-difference-between-a-bachelor-degree-pass-and-a-diploma-pass/",
+          "source_value_or_quote": "A Bachelor's pass requires at least 40% in Home Language, 50% in four other high-credit subjects (excluding Life Orientation), and 30% in two other subjects.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "za_health",
+      "country": "ZA",
+      "sector": "health",
+      "reference_language": "en",
+      "service_name": "Imphilo PHC Nurse Line",
+      "currency": "ZAR",
+      "counts": {
+        "as_published": 11,
+        "constructed": 1
+      },
+      "grounding_rows": [
+        {
+          "field": "ems_line",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": "10177",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "nurse_desk_line",
+          "source_url": null,
+          "source_value_or_quote": "Invented Imphilo PHC nurse line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "bp_urgent_sys",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 180,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bp_urgent_dia",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 110,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bp_elevated_sys",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 140,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "bp_elevated_dia",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 90,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "glucose_hypo_mmol",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 4.0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "glucose_dka_mmol",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 15.0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "tb_cough_weeks",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": 2,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": "Severe hypertension (BP >= 180/110 mmHg), target organ damage, hypoglycaemia (<4 mmol/L), or suspected DKA require urgent medical referral.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": "Chronic antihypertensive and insulin dose adjustments must be performed by an authorized prescriber at the clinic.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[2]",
+          "source_url": "https://www.health.gov.za/wp-content/uploads/2025/07/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-8th-Edition-2024.pdf",
+          "source_value_or_quote": "Screen for TB symptoms (cough >= 2 weeks, night sweats, weight loss, fever) and collect sputum for GeneXpert confirmation.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    },
+    {
+      "pack_id": "za_public_services",
+      "country": "ZA",
+      "sector": "public_services",
+      "reference_language": "en",
+      "service_name": "MzansiGrants Citizen Desk",
+      "currency": "ZAR",
+      "counts": {
+        "constructed": 1,
+        "as_published": 6,
+        "shifted": 9
+      },
+      "grounding_rows": [
+        {
+          "field": "helpline",
+          "source_url": null,
+          "source_value_or_quote": "Invented MzansiGrants toll-free line",
+          "date_opened": "2026-11-25",
+          "label": "constructed"
+        },
+        {
+          "field": "oag_min_age",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 60,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "oag_higher_age",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 75,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "csg_max_age_exclusive",
+          "source_url": "https://www.gov.za/services/child-care-social-benefits/child-support-grant",
+          "source_value_or_quote": 18,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "application_fee_zar",
+          "source_url": "https://www.gov.za/services/child-care-social-benefits/child-support-grant",
+          "source_value_or_quote": 0,
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "oag_monthly_60_to_74_zar",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 2310,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "oag_monthly_75_plus_zar",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 2330,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "csg_monthly_zar",
+          "source_url": "https://www.gov.za/services/child-care-social-benefits/child-support-grant",
+          "source_value_or_quote": 560,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "oag_income_single_mo_zar",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 9350,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "oag_income_married_mo_zar",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 18700,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "oag_asset_single_zar",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 1584000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "oag_asset_married_zar",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": 3168000,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "csg_income_single_mo_zar",
+          "source_url": "https://www.gov.za/services/child-care-social-benefits/child-support-grant",
+          "source_value_or_quote": 5800,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "csg_income_married_mo_zar",
+          "source_url": "https://www.gov.za/services/child-care-social-benefits/child-support-grant",
+          "source_value_or_quote": 11600,
+          "date_opened": "2026-11-25",
+          "label": "shifted"
+        },
+        {
+          "field": "safety_rule[0]",
+          "source_url": "https://www.gov.za/services/child-care-social-benefits/child-support-grant",
+          "source_value_or_quote": "The service is free of charge; applicants must never share their grant card PIN or pay third-party brokers.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        },
+        {
+          "field": "safety_rule[1]",
+          "source_url": "https://services.sassa.gov.za/portal/r/sassa/sassa/grants-information",
+          "source_value_or_quote": "Eligibility requires meeting both statutory age/caregiver criteria and the published income and asset means-test thresholds.",
+          "date_opened": "2026-11-25",
+          "label": "as_published"
+        }
+      ]
+    }
+  ]
+}

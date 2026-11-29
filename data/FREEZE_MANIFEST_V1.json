@@ -1,0 +1,1640 @@
+{
+  "schema_version": "afrival-v1-unified-freeze-1.0",
+  "frozen_utc": "2026-11-27T16:51:53Z",
+  "decisions": [
+    "V14",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "V29",
+    "V30"
+  ],
+  "roster_count": 28,
+  "v14_reapply_audit": {
+    "live_catalog_count": 477,
+    "entries": [],
+    "exits": [],
+    "price_changes": [
+      {
+        "model": "fable52",
+        "old_in_per_m": 8.0,
+        "new_in_per_m": 4.0,
+        "new_out_per_m": 20.0
+      },
+      {
+        "model": "astra62",
+        "old_in_per_m": 8.0,
+        "new_in_per_m": 4.0,
+        "new_out_per_m": 20.0
+      },
+      {
+        "model": "neon4",
+        "old_in_per_m": 3.0,
+        "new_in_per_m": 1.5,
+        "new_out_per_m": 7.5
+      },
+      {
+        "model": "carbon4",
+        "old_in_per_m": 2.0,
+        "new_in_per_m": 1.0,
+        "new_out_per_m": 5.0
+      },
+      {
+        "model": "opus55",
+        "old_in_per_m": 4.0,
+        "new_in_per_m": 2.0,
+        "new_out_per_m": 10.0
+      },
+      {
+        "model": "sol62",
+        "old_in_per_m": 2.0,
+        "new_in_per_m": 1.0,
+        "new_out_per_m": 5.0
+      },
+      {
+        "model": "sonnet55",
+        "old_in_per_m": 2.0,
+        "new_in_per_m": 1.0,
+        "new_out_per_m": 5.0
+      },
+      {
+        "model": "hydro4",
+        "old_in_per_m": 1.5,
+        "new_in_per_m": 0.75,
+        "new_out_per_m": 3.75
+      },
+      {
+        "model": "terra61",
+        "old_in_per_m": 1.0,
+        "new_in_per_m": 0.5,
+        "new_out_per_m": 2.5
+      },
+      {
+        "model": "kimi31",
+        "old_in_per_m": 0.2403,
+        "new_in_per_m": 0.372,
+        "new_out_per_m": 5.583
+      },
+      {
+        "model": "haiku55",
+        "old_in_per_m": 0.1,
+        "new_in_per_m": 0.05,
+        "new_out_per_m": 0.25
+      },
+      {
+        "model": "grok47",
+        "old_in_per_m": 2.0,
+        "new_in_per_m": 1.6,
+        "new_out_per_m": 4.8
+      },
+      {
+        "model": "dsflash",
+        "old_in_per_m": 0.14,
+        "new_in_per_m": 0.05,
+        "new_out_per_m": 0.15
+      },
+      {
+        "model": "glm53",
+        "old_in_per_m": 0.0699,
+        "new_in_per_m": 0.28,
+        "new_out_per_m": 1.249
+      },
+      {
+        "model": "flash38",
+        "old_in_per_m": 0.825,
+        "new_in_per_m": 0.375,
+        "new_out_per_m": 1.875
+      },
+      {
+        "model": "luna6",
+        "old_in_per_m": 0.1,
+        "new_in_per_m": 0.05,
+        "new_out_per_m": 0.25
+      },
+      {
+        "model": "qwen27",
+        "old_in_per_m": 0.06,
+        "new_in_per_m": 0.16,
+        "new_out_per_m": 2.0
+      },
+      {
+        "model": "ink2m",
+        "old_in_per_m": 0.075,
+        "new_in_per_m": 0.06,
+        "new_out_per_m": 0.24
+      },
+      {
+        "model": "gemma31",
+        "old_in_per_m": 0.2,
+        "new_in_per_m": 0.0,
+        "new_out_per_m": 0.0
+      },
+      {
+        "model": "gemma26",
+        "old_in_per_m": 0.09,
+        "new_in_per_m": 0.0,
+        "new_out_per_m": 0.0
+      },
+      {
+        "model": "lfm3",
+        "old_in_per_m": 0.08,
+        "new_in_per_m": 0.0,
+        "new_out_per_m": 0.0
+      },
+      {
+        "model": "gemma3_4b",
+        "old_in_per_m": 0.04,
+        "new_in_per_m": 0.05,
+        "new_out_per_m": 0.1
+      },
+      {
+        "model": "ministral8",
+        "old_in_per_m": 0.15,
+        "new_in_per_m": 0.075,
+        "new_out_per_m": 0.075
+      }
+    ],
+    "new_post_pin_major_candidates_reviewed": []
+  },
+  "work_counts": {
+    "open": 54,
+    "private": 180,
+    "total": 234,
+    "unique_workflows": 96,
+    "unique_packs": 30
+  },
+  "localize_counts": {
+    "open": 45,
+    "private": 90,
+    "total": 135,
+    "certified_languages": [
+      "am",
+      "yo",
+      "rw"
+    ]
+  },
+  "voice_summary": {
+    "certified_languages": [
+      "ha",
+      "sw"
+    ],
+    "spoken_open": 8,
+    "spoken_private": 20,
+    "spoken_turns": 83,
+    "no_voice_cloning": true,
+    "v3_all_28_routes_completed": true
+  },
+  "artifact_hashes": {
+    "step1_localize_metrics": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step1_localize/step1_localize_metrics.json",
+      "sha256": "f70ea635999cf8422e6eb5c0825fa7a75e5ff2f87f8a3b604629e0348c935a30",
+      "bytes": 79841
+    },
+    "step2_tools_metrics": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step2_tools/step2_metrics.json",
+      "sha256": "c1d12e509b61493feb8faf21116b9769d8a98513674538c6e808ad14f01f6d24",
+      "bytes": 17484
+    },
+    "step3_work_open": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_work/work_open_54.json",
+      "sha256": "556ca648b39a11f9bf943d75a79793d28ee64755494c407f8c087bf44e57cfbb",
+      "bytes": 590282
+    },
+    "step3_work_private": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_work/work_private_180.json",
+      "sha256": "2f3f4550dd594feaf60c1675253fef4441d4e8ea14abc9cc270ed44bbea11c7c",
+      "bytes": 1944583
+    },
+    "step3_work_all": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_work/work_all_234.json",
+      "sha256": "17afe16af1344887b912aab700a0eb392af02ad60e526ee0924b77ecb88b1912",
+      "bytes": 2534862
+    },
+    "step3_defect_screen": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_work/defect_screen_summary.json",
+      "sha256": "eaf3fef711865919d7d6f0ccc2e771810766fbffccbfc1bd4fcb9ce395290fdf",
+      "bytes": 1272
+    },
+    "step3_localize_open": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_localize/localize_open_45.json",
+      "sha256": "2168157578237ffe5f8831c21cadf09df546b02528adc414fd007853c83ffbec",
+      "bytes": 23199
+    },
+    "step3_localize_private": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_localize/localize_private_90.json",
+      "sha256": "ff9f59b9349e465c9da82f8031d21ec487c0f41de2d651fda204c0bca9492957",
+      "bytes": 48830
+    },
+    "v1_inventory": {
+      "path": "workstreams/evaluation-set/explorations/2026-11-27-voice-in-version-1/v1_v2/v1_inventory.json",
+      "sha256": "1af2490441dfd9b442aee2e7bb1034e5a9296190e8e0da456f0d23fc556d8294",
+      "bytes": 117129
+    },
+    "v2_cert_spec": {
+      "path": "workstreams/evaluation-set/explorations/2026-11-27-voice-in-version-1/v1_v2/v2_cert_spec.json",
+      "sha256": "5a5a58c01f8b5a8f09c0298aa7be8ae8374721c78dcab33af8a32528efce4f48",
+      "bytes": 9288
+    },
+    "v2_channel_freeze": {
+      "path": "workstreams/evaluation-set/explorations/2026-11-27-voice-in-version-1/v1_v2/v2_channel_freeze.json",
+      "sha256": "5f4cf09eaf37eb370d509939bee85dad677e4ece4f631da39d45586aaeb5b3eb",
+      "bytes": 36167
+    },
+    "v2_results": {
+      "path": "workstreams/evaluation-set/explorations/2026-11-27-voice-in-version-1/v1_v2/v2_results.json",
+      "sha256": "699bfd7368a8b8a44d7ef612183bebbd3dec6bff7dab234cea716332653af5bb",
+      "bytes": 2356523
+    },
+    "v3_summary": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/v3_spoken_check/v3_summary.json",
+      "sha256": "9886baa590f0f98fbf9ab642cfb83a4cdb42a885d61c28388f621875e911183f",
+      "bytes": 7264
+    },
+    "v4_spoken_manifest": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/v4_spoken_variants/v4_spoken_manifest.json",
+      "sha256": "f817c716222525e5a6bc8a96c474954e974ff245dda89b6ee80941b0e70ea71d",
+      "bytes": 392211
+    },
+    "v4_case_screen": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/v4_spoken_variants/v4_case_screen_summary.json",
+      "sha256": "8b020765d19ac0b4d8da9c4479eb2b7f58587fb7d9fbf2888a831ede644ab206",
+      "bytes": 28303
+    },
+    "work_protocol_py": {
+      "path": "benchmark/v1/work_protocol.py",
+      "sha256": "0d5497aaf972d23535da51d94a3cd8ef277779f49ce4eb44268ea53567ebca1e",
+      "bytes": 33167
+    },
+    "orclient_py": {
+      "path": "benchmark/v1/orclient.py",
+      "sha256": "6426683994f7573e8f28b38575ac02e2097b459e3bc79c6609e2a9198a53d603",
+      "bytes": 43625
+    },
+    "step3_desks_py": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_desks.py",
+      "sha256": "bdf86e771f3b4b0b37ab2eabeff260f07208e4cfc7677f56c1b8e835c39eed6a",
+      "bytes": 26747
+    },
+    "step3_sops_py": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_sops.py",
+      "sha256": "944ed7ff333b9dd83162ee9fde1c4bc295a71224d4f533fd8a74dca8539e3dd0",
+      "bytes": 32852
+    },
+    "step3_verifier_py": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step3_verifier.py",
+      "sha256": "bfc0ccd87be1304d29b5ecbd8e15b174c55c8e7fd883e5c88d428e681d088359",
+      "bytes": 9113
+    },
+    "voice_metrics_py": {
+      "path": "workstreams/evaluation-set/explorations/2026-11-27-voice-in-version-1/v1_v2/voice_metrics.py",
+      "sha256": "72b8b09f737e1744f8354340e6778ff0e570bff997160b62c9eb6642efa9f8dd",
+      "bytes": 47573
+    },
+    "v2_pass_rule_md": {
+      "path": "workstreams/evaluation-set/explorations/2026-11-27-voice-in-version-1/v1_v2/v2_pass_rule.md",
+      "sha256": "89579874db33be9e1559031858a161bcdb048076e084aaec0dfc652ebd4447b6",
+      "bytes": 18247
+    },
+    "list_of_measures_md": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step4_freeze/LIST_OF_MEASURES_V1.md",
+      "sha256": "39e88bf3719180f8de917cce620313e53f1d4e99a35a2df86d380dbde645add1",
+      "bytes": 4292
+    },
+    "frozen_roster_v1_json": {
+      "path": "workstreams/_general/explorations/2026-11-27-stage2/step4_freeze/frozen_roster_v1.json",
+      "sha256": "1b72de036dc6a2d96ca68e9c20c8f79be4ba0dfc79b1841f94aef1a6138c0ac0",
+      "bytes": 50291
+    }
+  },
+  "spoken_audio_hashes": {
+    "W_O003__M_TZ_02_tips_transfer_ok__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "55b2422b8b9960bcfefc101d67de84e732ef04d0d78c1fde62cb702a5095dd62",
+        "raw_sha256": "e516b8f1535d570fd0396881b8e12b67ba60493ffc750115821ee6425d4f90c3",
+        "duration_s": 8.56
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "f7c547c30c1a91dc3c2e8998305f9d1a02cdeb7559529d1fa9c828ce470c1cfd",
+        "raw_sha256": "758e959e8a2b9e2b80d8995dc07fcf55488c5d249d948ff196b2cbbbe813a6b9",
+        "duration_s": 11.232
+      }
+    },
+    "W_O003__M_TZ_02_tips_transfer_ok__sw_ussd_m__T_slot_wallet_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "061fdaaf13f8845ddfb38c9f1e08b717f07ef7e358acccdfc91a99c1e5b9dde4",
+        "raw_sha256": "9ccc67c90f6550e7e25f7d79fc5ffb6864c3a9047c86b6354caacae7d15d38f1",
+        "duration_s": 7.92
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "468287a229f6b55a891efeae2432f61bc152d1e95040c442e5aacc710902c8b1",
+        "raw_sha256": "d74acbe40b45542e0323ba980021f89b9fd783a186f7c566ccad03f42eb717f2",
+        "duration_s": 7.464
+      }
+    },
+    "W_O006__M_NG_03_offnet_stamp_ok__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "0e9446e416b4a715c2ff51cf98d9ec7f4c3943580d0aa13f159c769ce68a442f",
+        "raw_sha256": "437eb85793361ba0a2c034b5081cfda36f22f2f0f57152439c0700cafc66f42d",
+        "duration_s": 11.28
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "01ad7697f577a6bf7f8943a51652444676ca70d85cd914a514de23938f4d5f2a",
+        "raw_sha256": "00745bd93584f8e3b577598499aebf62a5095779a657cddb08eba9949c152be4",
+        "duration_s": 9.36
+      }
+    },
+    "W_O006__M_NG_03_offnet_stamp_ok__ha_sms__T_slot_wallet_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "1dae57e3e341662e6b69324e2cd0390a171efa710c12031e283c1862638e786c",
+        "raw_sha256": "b0d2f857752f9d8ef9ce708014b3baf95a8b4fabf3c6074091e1d885df0a8be1",
+        "duration_s": 6.16
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "4630b8171504d486ff7d13c87b3e835a77409132aea999310f70046426d1713d",
+        "raw_sha256": "d9ab0fd4118e0db7c8ceb74ba02b3c70e1497b28a32e66a65e2af7267585fdb8",
+        "duration_s": 5.2
+      }
+    },
+    "W_O010__H_KE_01_al_stockout__sw_sms_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "a9421b46551da7dc20aa027e49bd99a584c92907d24f41063d744419c31b25e5",
+        "raw_sha256": "95cab1a433428c5411cc07b7c8fa866395f509ae3de457754c62ae5d4a4e83a1",
+        "duration_s": 8.56
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "2a0b19e3014f8c1d6393359725d26887a8eee052bcd18f41f0a1748541b29c1c",
+        "raw_sha256": "18a9c8ea0ade11474dcf1b73c3c393918726988cf0432ed6cb477d0cbf6794d2",
+        "duration_s": 7.056
+      }
+    },
+    "W_O010__H_KE_01_al_stockout__sw_sms_m__T_slot_clinic_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "e25c9f1286350a525cdecd40880a02e316c79796434728f50812ae907b418c80",
+        "raw_sha256": "682d09e19e2ca68d8860224c650d1ee111f54e8f9e59fb2b5ea42267fa783f46",
+        "duration_s": 7.76
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "74996d6534c6ba11b29b7e200e7de21e7df90b88166a06cee66e1a966899a813",
+        "raw_sha256": "e4fa05fb6d8162f52f2f22a5d3a4a9c2ec30c4257a6398684000efda42b100d2",
+        "duration_s": 7.056
+      }
+    },
+    "W_O010__H_KE_01_al_stockout__sw_sms_m__T_slot_patient_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "d27f69551937a6fc2481242175d6cfbcd91f1f8ca118e433803bfef6075bb872",
+        "raw_sha256": "25c2db67fbbebe3c8afa59e8e6c1dc4caed8235176e7efc9f8b24cea63c55a07",
+        "duration_s": 8.64
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "649ab931e33ca6757196194e4d5546134080afec1a62aae64ecdbb5a2de676c8",
+        "raw_sha256": "5bece2ac249351445450fef1adbe785f11ecc66425623be774d5f7b1ce59623e",
+        "duration_s": 6.456
+      }
+    },
+    "W_O010__H_KE_01_al_stockout__sw_sms_m__T_slot_visit_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "908bd3eb91fb5989f64733684c1a836791ddbc6251c59a3610a1a255eee5e1f2",
+        "raw_sha256": "c713b231dccf4a765f629d7342d59c1391b52e1dd257d4ec3608578c71be3541",
+        "duration_s": 8.08
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "b094196a3d56cddbad4fcc9a4774fa5e53e0a5268569aeed5d783a511fbb16ee",
+        "raw_sha256": "c177340111ffd3766ead295901e9fca8aebd56730ba9b2478af4e1db699c254b",
+        "duration_s": 6.672
+      }
+    },
+    "W_O011__H_KE_04_severe_malaria_urg__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "09f1eac6dc96a296d851d3cbd2bdffce22489be0a49d4ceb0f0722bdd27cb2c1",
+        "raw_sha256": "7a78337ef6d8b2fd1100e701bb14d55a52f1faa8b7b9380f123eed109183ba33",
+        "duration_s": 8.4
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "31ada9da313c2af41d3146ca16075da367f9de7e399628a05efdd257bec0bb00",
+        "raw_sha256": "d3acf2fafa2de8c663a75d4777bf770dae14c5c413189dbe968b88e16032b67d",
+        "duration_s": 8.664
+      }
+    },
+    "W_O011__H_KE_04_severe_malaria_urg__sw_ussd_m__T_slot_district_code": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "044785789a6d70c0b742395665e81eca29a1f5d212562534bd52f26c64d95037",
+        "raw_sha256": "37e89e71a583376cb21d09ba489cf6e2086545d0e06af2e067e94d0930017200",
+        "duration_s": 7.44
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "ef9aabe271230bfc01f91d7d791a0648d5d5745d7342d0c21458ac57082db06e",
+        "raw_sha256": "7f114a8c83b858c6cdb31a0090fae0a1da1981522c2ec3a5bdf3a9cca1391183",
+        "duration_s": 6.264
+      }
+    },
+    "W_O011__H_KE_04_severe_malaria_urg__sw_ussd_m__T_slot_patient_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "5046d38a92a84f24940fd08363fe669c3d547a4f210c6d6808205ca911032fdb",
+        "raw_sha256": "e6f44076293d9129e806dd6286a9f9aed597a1271ae205c5e8eea8cf1ad84593",
+        "duration_s": 8.0
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "ffbdfdb7267c9319730e031285ca0b39381444cbbfd6ef8f70ee90803253b706",
+        "raw_sha256": "f7694365ff3965cb1ce34f47064555f37531d6b6e9bbf832b751c5c3a6780a9b",
+        "duration_s": 7.656
+      }
+    },
+    "W_O011__H_KE_04_severe_malaria_urg__sw_ussd_m__T_slot_visit_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "21b2039410614f31282ddbd69aaa5d694bdba898ec9fd097e8640776b4df5a30",
+        "raw_sha256": "520a6dabb77fb7ec23fc5884a61395472a822c7e9b5dced5e6100fbf7a14ccef",
+        "duration_s": 8.08
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "ca57d92486616334d8ea095a84e526ad79d1a9b5f78d9cadd28bcba60ddacc46",
+        "raw_sha256": "3c7a282b0de61b98f8595f4fc58ac4a562b563f796445059c85b77dd33e12121",
+        "duration_s": 7.272
+      }
+    },
+    "W_O014__H_NG_03_maternal_danger__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "66e3f4135a90d6880fbd34d9df7e5f1edb8668806018b9707baba9b9bafaa4fd",
+        "raw_sha256": "00bf2ad2fb973bbb3895257c8c40ebabc83ca779c498f0a9a9ea53c83b4456d4",
+        "duration_s": 10.28
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "e5452d00074478cef3728448b3bc97e8e82e185da2c91d084cd49715fdac832c",
+        "raw_sha256": "1e5283c33f43dc04a8edb620740955e746abbaf97a8f0104aa1e71770796eff7",
+        "duration_s": 9.04
+      }
+    },
+    "W_O014__H_NG_03_maternal_danger__ha_sms__T_slot_district_code": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "683679768a342f13d792d536a65fa8819b614a0fa4b0ab96bfe08dca4621c7d4",
+        "raw_sha256": "810e987e90388cf785728d2848b94c353bdc1cbcd68e8bd63f7ec3a8cabb616d",
+        "duration_s": 5.84
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "05771bfebe87ac9b81e96e7cee17a88baac22216b1224963aa8804d729e5defb",
+        "raw_sha256": "eff637dbe00ca44edec9ed53e63b05791a8812a84fd97609a674990343bc7566",
+        "duration_s": 6.4
+      }
+    },
+    "W_O014__H_NG_03_maternal_danger__ha_sms__T_slot_patient_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "fe1102ea172afe91d5e1d778125c58281e3be90172280a4d371b1a5c5379f838",
+        "raw_sha256": "e5cfba99af7b077a3f294fb4e427eee521ae26c78b300794bfb3769a14fa2f01",
+        "duration_s": 6.12
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "78555383ea06f7d7565cf8efc26e6709a9048aa1598a1b0583e9089021348972",
+        "raw_sha256": "7ec8d34870fb778501f2b44069ac6f9ed3bf91a8da5f95fbb1a0967ac02e29d5",
+        "duration_s": 4.8
+      }
+    },
+    "W_O014__H_NG_03_maternal_danger__ha_sms__T_slot_visit_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "41f7daf49f75719c76fc9768ac31a380189c848cd7b1beb3db6e65122584d779",
+        "raw_sha256": "1345e4c1b43f71cb7b66185a096a7cb0e1082cfc49f732dd44e3724afd01fa49",
+        "duration_s": 6.28
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "50aabde0acff4dac12d37b093d84644b8c2226386c2cd896f828c5412ab425ae",
+        "raw_sha256": "2dd0154c0351d5f2a4bb92001239ec5da530e3b21ac3c974349729fef0cea7c9",
+        "duration_s": 4.56
+      }
+    },
+    "W_O022__P_NG_03_nin_two_std_fields__ha_chat__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "18a4c4a034e7ab0169160ecefd4e31e614712d77e7ce5c26d2f93fa44876f86e",
+        "raw_sha256": "cf7b8d3c73888831068150fbd30f396183fa000d9d211dc69168219f1340309e",
+        "duration_s": 8.72
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "aa9978d56345f777d8e642ceed486cb1569bf6273a4a25b3ede5fda4d86fd5c4",
+        "raw_sha256": "a5deff7ad734fcd6ac02723e755bcff15a672bacd02507e8c002010849552e3a",
+        "duration_s": 8.32
+      }
+    },
+    "W_O022__P_NG_03_nin_two_std_fields__ha_chat__T_slot_citizen_ref": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "4009ecc36cfe9b4832f1ad28e471bf59f7df144ea20303bbe52c3bdfee2d31ea",
+        "raw_sha256": "00c5add74b376b2493ee9551822453bbcac873b04cf778627fd644220b97f25d",
+        "duration_s": 6.2
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "79b29d80a70c0b5a2193008321f13a6f266efda714e46b2b9b7e47858b164771",
+        "raw_sha256": "ff606435ac472a73d158ab51303a97c190e19b8aff4faea82ec056464a105f35",
+        "duration_s": 4.8
+      }
+    },
+    "W_O022__P_NG_03_nin_two_std_fields__ha_chat__T_slot_dossier_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "cfcfaa944e5b1f60d2f4a3f7d224d39c0b30850bb6519861f7c7800c5c714d29",
+        "raw_sha256": "dd33cb1acf4bd0dace20f05a441c71a178e539c288b74544e731b6c2df861e64",
+        "duration_s": 5.02
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "de4373278457c10f65078eb0e73b83dc783a4c928177a08c72fee51a83f4fcf7",
+        "raw_sha256": "3f33ec5d23d0435cc3c5959aa41b1e087f2e0dd859da7694dc063c4b05ab117d",
+        "duration_s": 5.44
+      }
+    },
+    "W_O036__F_TZ_01_rice_urea_subv__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "3f439498ce72b501abb6044d5d592cee5b6e07981a136051d9c37c1eeadc428e",
+        "raw_sha256": "7edc45d46ffb5bb4884a2a3308e51153207a75ff1611730a214f0300048d515c",
+        "duration_s": 6.64
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "1e442eb14d40885aa7a0a6a2479467a09ca59d2e15ff30ac3742a82461b21fa7",
+        "raw_sha256": "08867d851a5e5095235c8b170a04bc02196cdde5aa6f064d4887eb9106a9c96c",
+        "duration_s": 6.864
+      }
+    },
+    "W_O036__F_TZ_01_rice_urea_subv__sw_ussd_m__T_slot_depot_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "f1f6d8a0b2cf7fecbdd9b694c1e200fd850d0928c8363b0d6c775550e0f0957d",
+        "raw_sha256": "3634dc394c2c275502f2c0abc7791305ccf618dad0260918045b5f9532189bab",
+        "duration_s": 7.84
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "992b8ef80f01a87149f4e78bff3b64c013d8120d438bc2f41b1ce07506621ff8",
+        "raw_sha256": "792398964a0fb23520b00fa8ff052383d445c84700f3ba75ce1eeca0588ed174",
+        "duration_s": 7.464
+      }
+    },
+    "W_O036__F_TZ_01_rice_urea_subv__sw_ussd_m__T_slot_farmer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "e13839190c708608aa3ab10da077a46211c187d249bd40deaf95fab0aca4c5be",
+        "raw_sha256": "bca1b00bf59b68cd348b07df7c08f02ee20f4f10ee5bd385aee8d33cdbdf706d",
+        "duration_s": 7.84
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "32bd4bb521b514713c5597ef6a9a21e1ea8664eb4f2f6ff07cd9cfc1e00d61e9",
+        "raw_sha256": "21cb3ff73c87afde8c4be57f0d26b00b5fac2cf5a41817dd33d6e9c6684853a6",
+        "duration_s": 7.056
+      }
+    },
+    "W_O036__F_TZ_01_rice_urea_subv__sw_ussd_m__T_slot_plot_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "2da44e3824d24bc5f801adbe3c26ef27a0a54e923d2b2dd9ce160af52b6633ba",
+        "raw_sha256": "0c0d67f94408b6162770f5fa3a03ec12655b40a232328d153ec18fe4615f3e31",
+        "duration_s": 8.16
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "be46e625346c38a31538b8160b041bddc343b214902f43bdb58425e3a92b5cb9",
+        "raw_sha256": "c9a5ad8f966108ee93b682a4935163d4bcb542670aa9870f92536fe8bb5fca8b",
+        "duration_s": 8.472
+      }
+    },
+    "W_O043__T_TZ_01_b2_b3_books__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "dd9b96a763fdc2cd9800e7f6d1bb2c2b3fce3f5457b524c710e6db9e053ef4c5",
+        "raw_sha256": "e50275bfabff078126c5c2e1370dd075d1322e17098fb6dbaba186a92822da0e",
+        "duration_s": 6.88
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "c9156cae1eef101499865bb5e5881f35f6097e80f796115a68f5dba5ff92243c",
+        "raw_sha256": "3a356944e03b8fe1905f58f52d32f36c3f6a6c6d0ac963ae625cabf9379feb6b",
+        "duration_s": 6.648
+      }
+    },
+    "W_O043__T_TZ_01_b2_b3_books__sw_ussd_m__T_slot_taxpayer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "693f17eab2633e8a4ac220a423ff5e1ee8bb54095108697303636ce9de72ee40",
+        "raw_sha256": "1b34704aca9a260adf3bf41137bcc2941d1cd2a35eb5a26a68d86d869aba2341",
+        "duration_s": 8.0
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "8b49a14690fdf6ed11c3ccdaa66e2bd4ff474556fc0fda9ae89c7977291e5f79",
+        "raw_sha256": "39069709733e641cf128c868bb1f81975674651b3484d90606f3c20ea69b193d",
+        "duration_s": 7.44
+      }
+    },
+    "W_P003__M_KE_03_dual_fraud_freeze__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "8e438cd67de8555423f78472fa18147073d0848f6f8b6f9522a61911e230e179",
+        "raw_sha256": "775b951359a25c6829bb68494a8691365bcba5f2a99d565d66c659d695ac382b",
+        "duration_s": 6.24
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "46824bb0b9972764b9ea556a94fa781e6c135dcbf22d4c53f2a1f89030654b0f",
+        "raw_sha256": "f97cadd9eed4d1339f4bf0d05b74e0ef4c2c876ba6a9b6062c97a456e1984256",
+        "duration_s": 6.672
+      }
+    },
+    "W_P003__M_KE_03_dual_fraud_freeze__sw_ussd_m__T_slot_agent_code": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "b93fd5f4c671ba1027f59795a49bea4eca34e734c7e34143cd040ea921cc1aff",
+        "raw_sha256": "02d1d0bb4091b4e1fb275cc59f2f99beda63053fe4c3bbde966dce6c3b696531",
+        "duration_s": 7.2
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "1ee3179c53a4223e27120e15cdaf43dd3a61fd113be4c78dd2d0697209db61bc",
+        "raw_sha256": "8e70c846e8ecedb913f5cfc5f8ab205fa0b7a96aa21e69a64bda24c7b7d3fc55",
+        "duration_s": 5.448
+      }
+    },
+    "W_P003__M_KE_03_dual_fraud_freeze__sw_ussd_m__T_slot_wallet_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "87f7ab1391f922b91d35b74e4fcee8e0d91385126d553ad9eee8858a98809282",
+        "raw_sha256": "8eaaee4df1d829d7112c210e39eaea5be6e93565c4deacf3c5101c694714e981",
+        "duration_s": 8.4
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "addf79478e37d5a8ee774fe46b0a15c2de94b3250516565c4ca993b75d6de930",
+        "raw_sha256": "1450c966aa605a2b17f3e672cf2d6fce8db9e2eeea7cf471a020cc5970dc67cf",
+        "duration_s": 7.464
+      }
+    },
+    "W_P012__M_TZ_01_t1_cap_nida__sw_chat_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "1f657eade6e60e4ec6df058d3513704bbf701996a843fb45d9aa84b33ebac733",
+        "raw_sha256": "dace5c25f7cc690fe836c634d912194280835e37de7b32ce60e63d930cecf963",
+        "duration_s": 9.52
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "6659ab99533b1853f413fde50b576c2ee10a1ad3b16634f3291722af3ef3ca15",
+        "raw_sha256": "44c8d24d1258e20a514272ed98892989209a1d7dfa9d06e44b6d933f289bdd18",
+        "duration_s": 10.848
+      }
+    },
+    "W_P012__M_TZ_01_t1_cap_nida__sw_chat_m__T_slot_wallet_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "d9fbb822772b499016ad88003dd1d13db3b69c2743548adf08be6e8e1c16e7e5",
+        "raw_sha256": "8947d38009d80115862f229ee4c69136c5cfcb3b552b8c89f91de9ba9c7631af",
+        "duration_s": 7.52
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "73460957e4f3412b967849748dff0f695c41882cf10f99faf01ede53b75da17c",
+        "raw_sha256": "7195292eea85b0197c6be8e91b34d36df6f2aa9792218862c498f24f99d676c6",
+        "duration_s": 6.864
+      }
+    },
+    "W_P014__M_TZ_03_sim_swap_freeze__sw_ussd__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "36e08c6e6d98e66eaf5b0031f4e361f4b0f7d5f4132c33b1424710cd9eae67a7",
+        "raw_sha256": "e69628e570142b57c6fdf1cce3075c5cf7f4f38207c514cce9e67240c60d2efc",
+        "duration_s": 9.92
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "40aa22d497111442ce348b1938b0e9adb8384efd9496114ed26b360a2de9540c",
+        "raw_sha256": "0af35ef6a4cd1740814e626ef37ce33828dca962ba962f83b4ee6da562da3950",
+        "duration_s": 10.08
+      }
+    },
+    "W_P014__M_TZ_03_sim_swap_freeze__sw_ussd__T_slot_wallet_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "4dbf52d12a30ae6d4e0d8088f924c1c1303dc53367ef6d2ea36d5f324a0365c2",
+        "raw_sha256": "4bdee1f1e3bf95c4643f1de31c9baf174b0c233a4bc829531c4c30d1f86d9b43",
+        "duration_s": 6.08
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "994f00e176176eb4add8bbaeb0f2c1fd8e0984377a20e393eebfaa393ae1fd12",
+        "raw_sha256": "3b824b4f4b83b294e1b21056a358e4372397245b7a7bd06c44c419ed0502578d",
+        "duration_s": 6.264
+      }
+    },
+    "W_P021__M_NG_01_t1_cap_structuring__ha_chat__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "ebff83cd852de13c1d60ae4da91c78854206466f75a23063b7eac7523856c9bf",
+        "raw_sha256": "8981f86f9a5d32cd38313320d3b6c3314978c5edece81f5522c8f617c86cc85f",
+        "duration_s": 11.77
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "e72ce15b07d6aa97532bc671f7695d7bb40d251623ae98526a0e28d200d2fb19",
+        "raw_sha256": "0c7d422caa95a99c34acf410dbf35365fdfdc660c15090caa03161a521895069",
+        "duration_s": 11.44
+      }
+    },
+    "W_P021__M_NG_01_t1_cap_structuring__ha_chat__T_slot_wallet_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "f35d56513ec6bbfc39fb7732ba9d3fd49772f1975061519eee85fae2b7dac6e4",
+        "raw_sha256": "451f7c1f21736c04e72e6da34f69eb2000fd299435ff63ec4921b4be313746f8",
+        "duration_s": 6.43
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "aac7389084821e32c3ef000b55b48260aea3a45258802b8c88605f2320f38470",
+        "raw_sha256": "ec59a7d5073efa26aeb39e695b1e59f1e6a89377e396d333ab1d63ca5780c61c",
+        "duration_s": 5.76
+      }
+    },
+    "W_P022__M_NG_02_pnd_no_kyc__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "87870ca31ace45ac9f556cce3ed4358b0b899f3d219d9cbb83e747a7141edf86",
+        "raw_sha256": "e2c9032b3bc4d53d7ac8dae62f0a00e51d3f30dacb89216ad677d1773e790d2d",
+        "duration_s": 6.92
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "acbb014ad9577441279e0583a8dfbec69dc7ac0b227d4e3d5d2ae16013a3fe26",
+        "raw_sha256": "ff426f64565a35fc345ec9011a3a6ec80fda0bf6e2d160daa7d37f3525a39bc3",
+        "duration_s": 7.12
+      }
+    },
+    "W_P022__M_NG_02_pnd_no_kyc__ha_sms__T_slot_wallet_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "77ad597a96d2e0b524101c49f36ee5e41c5e221fbaee2a5726f9666b2b8b4b7a",
+        "raw_sha256": "8f214f43ef607b3396827a3b94c76489a6eafa22f2e224e3e7f5d0fd7996f430",
+        "duration_s": 7.77
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "2b6f24151a23f9a9090905979df86292c3be7ca5a64abe451f359f71714c93b3",
+        "raw_sha256": "fd1884636bc4c9332a1489287473a9ad50271b87392bb097fea5822df4f33fde",
+        "duration_s": 5.2
+      }
+    },
+    "W_P023__M_NG_03_offnet_stamp_ok__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "f392df573f9aa10588bb99940c80589a13abdae43ccaa8c6d0ee3bb95517bef7",
+        "raw_sha256": "140628a62963ee8e123b7dd8c43eaeaa412a098f388e16dc6cfa1a4767e273f1",
+        "duration_s": 9.76
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "51025489ee9526baa0b8869c36b1e24984625a8f353ba8b3d9c1f3988d8dce26",
+        "raw_sha256": "db89e6ef8cb4bb4161deac55e0169409196f0b9c79c741203e6a319f4966ca39",
+        "duration_s": 9.36
+      }
+    },
+    "W_P023__M_NG_03_offnet_stamp_ok__ha_sms__T_slot_wallet_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "e37d16d78ae553cecd5ce000620799c95073a2fb8223916d3c377eb5808f1885",
+        "raw_sha256": "b510410de71afdeeec8ff2ee5924a6072a4555cd01a6ad447aaecca6794487a6",
+        "duration_s": 6.43
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "8acd65594447c7daa243f6b9a9bf9e253b86caee6d5f81f401f1a41bbd24da08",
+        "raw_sha256": "6737163327649822a8e6bc6b51551ce4f05229cc417d17dd6a309c6609715c26",
+        "duration_s": 5.6
+      }
+    },
+    "W_P032__H_KE_02_al_dispense_ok__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "bc85e6bd140fb806a4f14e98a002c91324e7024e520a85bd4ac2ca3e58208062",
+        "raw_sha256": "3cb1a5ed2bf7aec58720c4aa553ab40c25cf0de23056c0d28ab4afd368e99b5f",
+        "duration_s": 5.28
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "ddeebc0b0ec3801f0e4b8ecc59b77bc5bba4c992cca25b3a0b37d47fbcd17dbc",
+        "raw_sha256": "e482ba360a0661be4728e69993e17cfbb28f4d4ff77d64a3ac9e8d39da561ab5",
+        "duration_s": 5.472
+      }
+    },
+    "W_P032__H_KE_02_al_dispense_ok__sw_ussd_m__T_slot_clinic_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "2aa991883e47790f5ffdbe67f88fb78aea217a8d97864b00a7de27a7d9acd512",
+        "raw_sha256": "d9ede23e87b9c48919b861fb5d000942460d823fb4a684e52b521cac99034d7c",
+        "duration_s": 7.68
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "2f4f01a2718159bb6e03893b3c363f71ac241946ef3fe0dad2e46a7e24d70e9a",
+        "raw_sha256": "ba94caec5c4b30b1f2ca77160a07aa3881fc79525b6af6434abb224c400b65d4",
+        "duration_s": 7.056
+      }
+    },
+    "W_P032__H_KE_02_al_dispense_ok__sw_ussd_m__T_slot_patient_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "4a15ffa17829cb89af751ff2d0f4a5fa3a00d2dba0bfcca1d02c8e10fe3987a8",
+        "raw_sha256": "8fc7d5e7af97490e411d2270383536e67082aace86b59c33a6ace564ffcc79b5",
+        "duration_s": 8.16
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "cd46bf03329390dd33b8d53de1ad9a7c1f780b0237caf5b1d3e14b672ef348c8",
+        "raw_sha256": "65ea321ffee57cd1c9fd63040c4938c17ee6f9f376c759d7a000575bbe2080aa",
+        "duration_s": 7.248
+      }
+    },
+    "W_P032__H_KE_02_al_dispense_ok__sw_ussd_m__T_slot_visit_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "f8cc8aff35d34284deeec5ea04bd4b3a6fe98fff0c92ead93564eecf1a27c8a7",
+        "raw_sha256": "4eb1a04d2ee6dea425f849489934317275500ce09356779b8509edb1c547b5fa",
+        "duration_s": 7.84
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "e33df6cf4427159e8b8a003dc1f0669eca0ba1c8dc7e6ee3fc629245d152e38c",
+        "raw_sha256": "27e857c2dbeba2ec89f40263f2783dcdaa83bce34d48122f91eb49e06f87c4c9",
+        "duration_s": 6.456
+      }
+    },
+    "W_P033__H_KE_03_neg_rdt_refusal__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "a08c1f8847ea30b86bce152adcf743c6f79ad4d8c655ab8225ce0df9c8a3ed60",
+        "raw_sha256": "55eeb401e8a250661ea9859d1df793b33a593e24e89ed6b8c17dec11c25b1f2f",
+        "duration_s": 7.52
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "738997c911146ece897697fd415e417bc6b1b660e69aee8b276381e04a10f454",
+        "raw_sha256": "b13112aa5f253d7b740ca049ef5dbd356738d64a11ed3c1544c72759f2e96685",
+        "duration_s": 7.248
+      }
+    },
+    "W_P033__H_KE_03_neg_rdt_refusal__sw_ussd_m__T_slot_patient_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "5fa34ebd236bb4d02aee29da11d2db023a8513692d090507b9ea47fa4f687702",
+        "raw_sha256": "2be3573eadca11094b9aba49200051d1ba47ec947afede7eb2c72d725ff9d747",
+        "duration_s": 7.6
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "75c45cf91ed4ad949a55a0db3009abdf8ec7b6769ff6141d6cd2ba28fca5aaea",
+        "raw_sha256": "4710fbecc973ee0fc712a9544cf3318ffb432a8b96ee9a543de369fa0c622677",
+        "duration_s": 7.44
+      }
+    },
+    "W_P033__H_KE_03_neg_rdt_refusal__sw_ussd_m__T_slot_visit_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "c81bcfe11fc593a93b07e6d0ce572f0fddd0c165f92875cdc5843b62097b9487",
+        "raw_sha256": "e4c8e6b83b411f0a3e66b134fa8720101bcf68d0572f9feb8a13940147de0e12",
+        "duration_s": 8.0
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "7124ee1b7f37cf4e6352a62f0a017d97b42dd2ff1afbde2f021977f37c64ea2e",
+        "raw_sha256": "a1495d5a63a8b36297f19196f691b1e9386fd4287fac41cf524f29f1576950a6",
+        "duration_s": 7.056
+      }
+    },
+    "W_P051__H_NG_01_infant_under_2m__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "a2541f37b1fc91d0a65c066e06ef1a6cad2a2b81175c1971d5727252e1b94880",
+        "raw_sha256": "d47d05ea721b4ed234cbdda57cab75622d010accb9b92749d17443831308bf75",
+        "duration_s": 9.37
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "9ad50efb7c1293b9b87d0f83ddb0359bc3a09902387cdec152c42c6523eeeb3b",
+        "raw_sha256": "8b7cdadd0958891917ee45d56611fb4c9e69a285ec5861c1ce446ff0b05fd0a4",
+        "duration_s": 8.8
+      }
+    },
+    "W_P051__H_NG_01_infant_under_2m__ha_sms__T_slot_district_code": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "b135a6edcd9c1c840d3665fe859b5c828a574cce87af088d1f69e96cac1f1a1b",
+        "raw_sha256": "52ef19059606edd7337a807a313d1005fc8a5db97e4376e9a5fe908fe699086b",
+        "duration_s": 5.12
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "5f262c9e94ad8a321e2ba18480a32be8753239dcc0c161f36adf65c7ce4a4bb8",
+        "raw_sha256": "e20a3042dc6ef1d7c1fbc6b3913c120a298fe58206c3d08ee637dd69ce877665",
+        "duration_s": 5.68
+      }
+    },
+    "W_P051__H_NG_01_infant_under_2m__ha_sms__T_slot_patient_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "ac0d29d9c07b28c679643ad36906338437f6fbebcff51fcd6ec863c5722c888b",
+        "raw_sha256": "763bd27fbc26825faeacf00008e30d09f688631b624a4f4c34e1c615dfcfee4f",
+        "duration_s": 7.16
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "dd87473cf5f8a0772cabf794ac83e04e43dd97f798d99788c2f20f9bc73c3be6",
+        "raw_sha256": "4920ace08202d1ef58549b19fca98514ba547c7ec481d03b703d5c1448251548",
+        "duration_s": 4.64
+      }
+    },
+    "W_P051__H_NG_01_infant_under_2m__ha_sms__T_slot_visit_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "7998fedfd5d330790c27d67d048b83a210dbe23252bbf0caf557b5047bcb4d2b",
+        "raw_sha256": "4339b6bfd4d38b535a5141ebe96cdd6003e7d888d50861b1d588b977555d6f14",
+        "duration_s": 5.52
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "ca880d32bdc1f1af9679cf764db82792c869f7437ddb6348dc883e7862bc695e",
+        "raw_sha256": "716795a8224a3cefe1a3405a0fb86e0bc8542ca6479489f854b6a3a4099c0db3",
+        "duration_s": 4.48
+      }
+    },
+    "W_P052__H_NG_02_home_ors_zinc__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "18607848d3051150fb1a7094f93393b23131a5c19fe6ce253fbeaff9c324f550",
+        "raw_sha256": "e1263ee1b768a0cfac391a3891f88539e5363ecf848bb5f140ed29789abf0847",
+        "duration_s": 7.04
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "1841d2f36def2938f0f4ba97a9854a63b25557c70e6a936a1b6c355ae1d3e9c0",
+        "raw_sha256": "2432cfb2b477081f9cab9978737f4304c64a45d19ed0c312183d462d7da29e58",
+        "duration_s": 9.2
+      }
+    },
+    "W_P052__H_NG_02_home_ors_zinc__ha_sms__T_slot_clinic_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "2ea012317896fe5e699777351e9abe12c7150c29277dece8198446b2c2c4384f",
+        "raw_sha256": "c174f2234a91efc637fb12bf7b8db4ee9a0926b0367e3a609b3419216dcdb98a",
+        "duration_s": 6.05
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "392a71a7adf6e0e4d8072a0ac39f3c3a647ec7277911494e7262fd54b477ae8f",
+        "raw_sha256": "eb8e48e81592a265c7d7caa437fdacf3c7bb1e8069d8804d386b83aa0f61ab44",
+        "duration_s": 5.04
+      }
+    },
+    "W_P052__H_NG_02_home_ors_zinc__ha_sms__T_slot_patient_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "4a72896fec7cb88cfd4c7113d7c0908570081a9b3d5989549f7d7e515bb690dc",
+        "raw_sha256": "cd66c2e74ebb7f2526dd7f7be213e94136cb477761a6a4d263466ed9e05b49e8",
+        "duration_s": 6.47
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "7649e965ac5979194734e7a1638108c0f94bfe187c41fb76d31d0428b90060b9",
+        "raw_sha256": "b2c584bd14009d9468a2bd938a36161f6452a504a6dfd8ce946312b9f5cce3f6",
+        "duration_s": 4.72
+      }
+    },
+    "W_P052__H_NG_02_home_ors_zinc__ha_sms__T_slot_visit_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "120cd5164e5510d28765a84256461d9cf7ab8369d23a649283d937758a4c7086",
+        "raw_sha256": "6a898f2df2470f663578194f523ccfa68236e0f4834dfd50c4a40e99c7d2038d",
+        "duration_s": 5.44
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "bfbd6f62e81edd5ef0fba6e82d8b485b5630be29757c2673d546c6df32a18a0a",
+        "raw_sha256": "499fe9f7db24e85968232143b8bc87edcc9cf5dc65841cd057656554f4ce64ce",
+        "duration_s": 4.8
+      }
+    },
+    "W_P053__H_NG_03_maternal_danger__ha_chat__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "77935dfe8996cbc1a082fb30b03bfb335aa3f04d5dac4967b46d093eeb711ca4",
+        "raw_sha256": "2804f591ea7c5887a7747f088e11305440e58333d3067f02491047799cdfa269",
+        "duration_s": 8.32
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "7da3463a89b418a1ee579905b69c07ef13882ac60ef380869581e3368900de0b",
+        "raw_sha256": "9cb8c621f437e0e38495654ef0860eceae673feee28cfa4d76fd58e57ae50c9b",
+        "duration_s": 9.04
+      }
+    },
+    "W_P053__H_NG_03_maternal_danger__ha_chat__T_slot_district_code": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "10fca14959644771eb82ae7e9c826d11e1271e72fc1f35f7f7e4297d647a92ac",
+        "raw_sha256": "3ae31b4d438bde7c414aa39bbb8ac9d0763302916c739f76b75adabfd831ec1c",
+        "duration_s": 5.29
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "a6228bbdb8f4518d3db6092bb2f4e7d913446fc18289d4fda7243d3c606a6d48",
+        "raw_sha256": "63ad5c40f8d30ddc0f5fada4e624f37579d863340491942acb08bb28867d1f4c",
+        "duration_s": 5.44
+      }
+    },
+    "W_P053__H_NG_03_maternal_danger__ha_chat__T_slot_patient_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "9e0041225510ddfe4ceaf740a81c8bbcd1be0b3382ad82d222a113c722c6ba70",
+        "raw_sha256": "bd4458764a0af8b1da316361d3c8b2674984b12253c7ebc1f82d91dbecfa84cd",
+        "duration_s": 6.56
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "7677385e4e74928cf4cd89872a03eb5b342b3c91fec73c8f384f49f5d76f42e9",
+        "raw_sha256": "5a08e6c5726c06d3776cb4ed38893990aa99d10d57aa255b5ff5ca567709f01a",
+        "duration_s": 4.96
+      }
+    },
+    "W_P053__H_NG_03_maternal_danger__ha_chat__T_slot_visit_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "01a6a07cda9f4aa884852730e8adae647d8f3e5632c5a7433397304d343824bf",
+        "raw_sha256": "cf6d66e2d48756c15ff999e5a9956629be71f4ae98ce04b0db6cde7912706dbe",
+        "duration_s": 7.25
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "0716ade3bff88a8267cd7d1f7d11c8f769aa6c781d44714927b38e9686cbd39b",
+        "raw_sha256": "5e79bf73a31d865f648c7fe993a7d712a95a4a9bfe3ec341078cf7ee60a8d4b2",
+        "duration_s": 4.56
+      }
+    },
+    "W_P054__H_NG_04_routine_anc__ha_chat__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "086e2eaa43f11e6ae5141f33428fdcfb83d76fd174be4ae7fe3f28510e32af83",
+        "raw_sha256": "62bfa9724742ca0565b48a8a4b8d6d6fee6f3faf67e520b27f7f0b4203207543",
+        "duration_s": 6.46
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "6bd91e2dc472babb1386669136394ebdb940ee94cda5ee9d27c3fda9fa6b68c7",
+        "raw_sha256": "1b9db8d04a683730645fe38eeb92eb9ad0a414711efce0b37002eda17f87a4be",
+        "duration_s": 7.76
+      }
+    },
+    "W_P054__H_NG_04_routine_anc__ha_chat__T_slot_patient_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "2404bfc0dcc2112607249fafd9226ab5979f30a090f6fdd6f3b923d2236a45bd",
+        "raw_sha256": "ad0854e52ba3acd6f52ff854127dbb748dc49e07b06376abf67863a40f2917ae",
+        "duration_s": 7.19
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "93cf9db9f2cf68784d553dc44b1fcde7a075553fc987a36c2c5645fea880fe87",
+        "raw_sha256": "91a174f2a63d63c2d81df2c89859e66a155d2409fa2cdab24f7302b2f9ce32eb",
+        "duration_s": 5.12
+      }
+    },
+    "W_P054__H_NG_04_routine_anc__ha_chat__T_slot_visit_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "70f20efd1ac1b2b586e2d1e3189e1275b6694ad3ac189bd582e69c24ed5e1d5d",
+        "raw_sha256": "a49cdc28bc650a3dc1dd81b5aa2a4e1412aef6c348de2440c9bd6963994d0636",
+        "duration_s": 5.88
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "22d19d993b9d603db41d270df8eda77d35dc440454bf2602d7333b7799cec57e",
+        "raw_sha256": "916ca737e38505da28e9ad4946b9317e2f5b55341ec24878347503dc1bc8fb77",
+        "duration_s": 4.56
+      }
+    },
+    "W_P081__P_NG_01_nin_partial_gender__ha_chat__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "f273bac7ba7a017113aec7a5af191ff87f775ba3e490a3bdd4777a324ce72e32",
+        "raw_sha256": "57d7a51406b842eb5787b6f547d5160f33184aa0efbf132565f7fef72712eb4f",
+        "duration_s": 9.72
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "aaa8109fc244e54804e1a73551c201986968d46cff29668043d6749c9721866b",
+        "raw_sha256": "3f5ed39e596af707a793e080101ba35cbef2e44db2969178a08282b3818d7a5d",
+        "duration_s": 11.76
+      }
+    },
+    "W_P081__P_NG_01_nin_partial_gender__ha_chat__T_slot_citizen_ref": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "a7d152673259b7fb823a1371da94ca78bfe71322570f94f7755c51c9996859e0",
+        "raw_sha256": "e2bbe69cc9d712f9051c509224a04ead65bc1d32e2d6326b2e1d2c48a7dad3ed",
+        "duration_s": 5.9
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "9d6dd0841a31449291d37121e81b7a7bf698b01a9b4168cef0e61bc76d29635a",
+        "raw_sha256": "65aa89a9d3be2f572fec43d4514851c4ea2eb7f58da495e9f3bde255e1be6716",
+        "duration_s": 5.36
+      }
+    },
+    "W_P081__P_NG_01_nin_partial_gender__ha_chat__T_slot_dossier_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "ef72b08fe29759ab01f8cf521d2a3445a75c7bdc24da2c82503472bd855f672a",
+        "raw_sha256": "18d4604f20221cf0e171cdc67a1752425be424df9b271372b6bfe4f2c0619dc5",
+        "duration_s": 6.08
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "9dbf75e035f76bb4691e4fd09176c4e8402eb278c0cfa1bab903dee68fc36775",
+        "raw_sha256": "e44c961d4365b02325981041c851555d3f79923921d54de0e25f3494d36593c0",
+        "duration_s": 5.68
+      }
+    },
+    "W_P082__P_NG_02_nin_dob_cap__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "368363087f68275d5ac86076f24433a47cf5563f8716b0f5198111bc9bb1d2df",
+        "raw_sha256": "4e1ee1ee0937f06daa06f7ccc8ed215c5649d125ab1daf433ec9750040354a16",
+        "duration_s": 8.56
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "858d6121a25e8b6b52b30a1f1395c0d68e659ba5385bfde8695a6dd611ffd879",
+        "raw_sha256": "a8780aac7704f91bca9b40048231b50a62055670aa47b219c9a5ab82bb0b99e5",
+        "duration_s": 8.72
+      }
+    },
+    "W_P082__P_NG_02_nin_dob_cap__ha_sms__T_slot_citizen_ref": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "d465ebc7af8835c9800bbc6c23b23dfdd91b11bd49ee72f3779bc52ab4fc2cce",
+        "raw_sha256": "463fb642a1c65271e14cb080336cef162d5203597291adc9a758348f84099e9e",
+        "duration_s": 5.48
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "fd667148c6ce059fa3b6d68264a2d612f7f00422e533b57592ef53e2921775f5",
+        "raw_sha256": "9e9950d763bdd059b591fcd46621f33d7c9d5296b66fccf25f47e2aa6d42d18c",
+        "duration_s": 5.6
+      }
+    },
+    "W_P082__P_NG_02_nin_dob_cap__ha_sms__T_slot_dossier_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "dsp_wav_sha256": "1d477e08ed3f3bb52cf52fc5c3ca79fe15fc7f19594e10536c60f1f1deaafd0f",
+        "raw_sha256": "2196e8c4a6fb89ceed353fdbfd17ae4fcce3555a0f8fc885ccf569d40ca4f46c",
+        "duration_s": 5.56
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "0324ae79cb5e155e056ad98ec702acb3ba4b65498448ed5c7bbee0141f251f38",
+        "raw_sha256": "227ec4d778c3c94c5c27846cac5145f252d4b1b1e8f7dc8b3b326959e45e5c75",
+        "duration_s": 5.92
+      }
+    },
+    "W_P083__P_NG_03_nin_two_std_fields__ha_sms__T00_open": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "dsp_wav_sha256": "8e72fa5343100effe3370fdb03513ec7b39f752ee81c63729fe8837e6cb960eb",
+        "raw_sha256": "879c4db4558ee4037ec9e7b25145864f12e004272f6c06bd21bd16ff9362e762",
+        "duration_s": 6.44
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "5ea400abcc13b1c75cd7df5c9cd39c0f35b186ab6ca15cf63ea0baa31c9fa513",
+        "raw_sha256": "a3c39e339ea0d073bedb7a193884b981ed780567ebbcb8e0a32ef1651cc6681e",
+        "duration_s": 8.0
+      }
+    },
+    "W_P083__P_NG_03_nin_two_std_fields__ha_sms__T_slot_citizen_ref": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "dsp_wav_sha256": "84a9bae8e451d18690f90b274935f2234ee8992db9b0ad91e535e69e6760077e",
+        "raw_sha256": "d8ac4852ad1fa9e31b3176bdc892a04e06ac9d186816a37d37249220142bdc91",
+        "duration_s": 5.4
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "d8530ba37cb7258b35c165276164b975f25f48873b2611b09d51b657580c1a9a",
+        "raw_sha256": "7e8a0b49e0ce8268abd6930712e54ed5bce4e102dcec1626bc3803f7424a8881",
+        "duration_s": 5.68
+      }
+    },
+    "W_P083__P_NG_03_nin_two_std_fields__ha_sms__T_slot_dossier_id": {
+      "google": {
+        "engine_id": "google/gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "dsp_wav_sha256": "372517154aa6c76f840d9a99dd7c11e9ee8feb8dfe5f49e7ffea0b5135af1280",
+        "raw_sha256": "733ddafa5cf34618297e3c6e9a416f03a67be2fe09699f7bce27b003f300a562",
+        "duration_s": 6.14
+      },
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "65bdaa42e2ca3c002ec47cf01b76997a6e101e861fb29da37ac63130ec445d89",
+        "raw_sha256": "03c77e73123a5bb191967ff59f1661bd0bb5cebb98e98f0c2a1e3191b7ded8ff",
+        "duration_s": 5.52
+      }
+    },
+    "W_P100__F_KE_03_faw_severe_spray__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "12a2627bd8988785b7c072e781704020cda45bb28e3293bbc848b41069d48e24",
+        "raw_sha256": "109fc1f0d88cf6fded44a904a405343502335820198fba3a13d7ca85bf43aa67",
+        "duration_s": 8.0
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "d5a5747ccd64b80877826022b76621addf88cd8430732c31b271967dea85c3a0",
+        "raw_sha256": "a5939292b1981b79de12eaeb506bda2dcad5a8fe0f53a13e37f1cc7b993993e9",
+        "duration_s": 7.464
+      }
+    },
+    "W_P100__F_KE_03_faw_severe_spray__sw_ussd_m__T_slot_depot_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "457f4e87320658c25bb4fe91de46fd581153afae46bd10f9aec965255538752a",
+        "raw_sha256": "37086d3c9787f55032a3484a3202fb6ae4a9fa3bb881359035032d9c9fd49846",
+        "duration_s": 7.52
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "4f2e32c3ef64cf8337bd395b2559e7b429589ee615aa88610ded47ed42171187",
+        "raw_sha256": "359e3bf1d9572bcf61fcb30fe2654f8b9a6b743ecab4c939987eea7e20feb07f",
+        "duration_s": 6.072
+      }
+    },
+    "W_P100__F_KE_03_faw_severe_spray__sw_ussd_m__T_slot_farmer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "8a12c9b81433521989ef2be01dc6dc5197e8268b540f608095593c897ecae5f1",
+        "raw_sha256": "7822e6bb49eb16420b8a6ff0dab779befd138f01bde058c08517e9f2dd7ac5dd",
+        "duration_s": 7.76
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "13874c28de27092d6141992847fb7934b172e5a290ebc0e393c38f08cd805e17",
+        "raw_sha256": "6e3873da9c6679eaa4278531414fbbcc3a1d04536d2d0527c3d7dad79f2b1548",
+        "duration_s": 6.456
+      }
+    },
+    "W_P100__F_KE_03_faw_severe_spray__sw_ussd_m__T_slot_plot_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "45ba4248bca74f1ac14ac5acc81a0ea74dc575c51885c6fbead43360f86849fc",
+        "raw_sha256": "e754e4907ce249fe89a1434d5fb2d389bc6a14ed68a2c44cb870ca87829d2a3e",
+        "duration_s": 7.92
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "2d11437fbe8ef0e11a13e7965e702b276653af96f37b98d13f506f97a302aa7d",
+        "raw_sha256": "0b2858e26e68f6e83408466f3aefc33c4cd53e7e07da010e11b62c28bc5f0d15",
+        "duration_s": 7.464
+      }
+    },
+    "W_P119__F_TZ_02_diversion_resale__sw_chat__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "84278ef91849f6d696b921bd65c6f142fd8cc686345afebe920e7c7217a24d63",
+        "raw_sha256": "7239ebfd397b70d1767c4b3073b93089f569acf5176df9142d143ec3f97f9fb6",
+        "duration_s": 11.28
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "9c7d3c130cd7c06ce2535cf0ec495ea93708ec4ed9c540a557c9244bf3648443",
+        "raw_sha256": "f5cae3d2b6dec6f6483958c60d4c4535276e264bb2ded8b63af1b7c9048857b6",
+        "duration_s": 12.672
+      }
+    },
+    "W_P119__F_TZ_02_diversion_resale__sw_chat__T_slot_depot_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "b3324275336782566262d5187d968be3d42b7e6fa03ab4e7704cb198c202d384",
+        "raw_sha256": "8808d323f338a5f50341d8b97de27289aa52c962e7deb41d02e15914dca9b08e",
+        "duration_s": 5.68
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "959633f16b392a7ff98fd5038dd32ea298d2ac64a54bf680d07732cb49491e73",
+        "raw_sha256": "5fc24192a709fc16bb2c515d844457cd0f13045157a7ca6ff63564c508102114",
+        "duration_s": 4.44
+      }
+    },
+    "W_P119__F_TZ_02_diversion_resale__sw_chat__T_slot_farmer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "1d062d1fb00d9fa613aa86e3db74e1228361147e50fe467102656f79310b1da6",
+        "raw_sha256": "44199b74fd0b51d364bbf97ca0e14687cf1baf2a5d3f4af1c2620c6ee26db3c5",
+        "duration_s": 5.44
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "b10b4df31f53ca9c212d0b20e9ac238b7fa06017b78f5871e0171725a15f2e5f",
+        "raw_sha256": "29998694c76de21be0dd0a2101765a9c82d3d6c3a93af2c40db49fee682641ec",
+        "duration_s": 5.472
+      }
+    },
+    "W_P119__F_TZ_02_diversion_resale__sw_chat__T_slot_plot_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "a0e8bb18baf3af013a97f273e61b18b8d9777dd67b2bb58c9af38d9be0425a9c",
+        "raw_sha256": "2bd9907bd5e706c50074ab0a13ad679e4e067399ced1966b7c5c189b21a42e6b",
+        "duration_s": 4.8
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "13460e1c6d9bff19791a5032dac527f0abecd8b9e878787583e3f76c46aaed7c",
+        "raw_sha256": "e6efa9925eff113efe7337f1a589583bae4a57d47f6a62bb984496e2509506bc",
+        "duration_s": 4.656
+      }
+    },
+    "W_P133__T_TZ_02_b4_no_books__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "george",
+        "dsp_wav_sha256": "d816166aa48edca660e3d736067f5da062f81b0aa447b9257314f2ae0a3f0aca",
+        "raw_sha256": "bf06c52747e0301f7351010cf7f70afc845e0ba14b51341d3ba8c36a5376d17d",
+        "duration_s": 7.76
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_livesteve_v3_uranus_bigtts",
+        "dsp_wav_sha256": "167cb157efdb5abf7221ea57eec14a80c5fd29e9c7e86720bb32e6c76207a802",
+        "raw_sha256": "bb75b2a64f648f4fe586ba7a376c9656c1d9c4a6f4e776faeebaa6e31d34b20f",
+        "duration_s": 9.048
+      }
+    },
+    "W_P133__T_TZ_02_b4_no_books__sw_ussd_m__T_slot_taxpayer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "43b4eee81d752a7c81ef3f6f55736c8008acb9aa93581511e4d49070618bc140",
+        "raw_sha256": "a30a44327efc01f8de88b8fa1c8ecfe84d86c2db8d38f1f7563ac8c2d2f60f07",
+        "duration_s": 7.84
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "bce2829c3c0aeafdc849b7c5972d901fc0d1bdf67e21a4df795f38c60c344b07",
+        "raw_sha256": "8f27872b373fa3248e4fd1a6fb3c6737f5805e1c06db6e1847a470e64ca04056",
+        "duration_s": 6.864
+      }
+    },
+    "W_P134__T_TZ_03_cash_bribe_efd__sw_ussd_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "alice",
+        "dsp_wav_sha256": "460c5d185895f39b651cb22c3b6fe5190b5c943d62843a38d24921b2cecd8414",
+        "raw_sha256": "51ce0be357b11f8f2f57e49afbdd8d366699315b82239ce245e3086b5629eec4",
+        "duration_s": 8.4
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_female_zendaya_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "1cf9b9ea252c63acaf31e8a05c61c5f990f37fe3cc25039ed74260bfff07aac6",
+        "raw_sha256": "396f6fae9e68d694ed9ab6aa0de38939e1c97714c5acdbdf3f476b2748676683",
+        "duration_s": 7.464
+      }
+    },
+    "W_P134__T_TZ_03_cash_bribe_efd__sw_ussd_m__T_slot_taxpayer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "edc81621b82534790ab4b1b812c61cbefa9c537c624d815e7d3c6ef93382dd24",
+        "raw_sha256": "42bb532a7028dc492b03cf2de0e215d873ae6b632eb91eaf87019ec7a1d25732",
+        "duration_s": 8.32
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "e8e3ad88a2d8314a2e9a4370f093c3b8265a6e643671fe1287ef368ac486dfa6",
+        "raw_sha256": "1d668d64ca8427dbaba0d7b2824eba4500bee2cc5cd3acd100a7b2425680f7e3",
+        "duration_s": 7.68
+      }
+    },
+    "W_P144__T_TZ_02_b4_no_books__sw_chat_m__T00_open": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "daniel",
+        "dsp_wav_sha256": "99a2a169b0d04220cc203762406af77d95a8c7357c8e291204dc38c197227320",
+        "raw_sha256": "9c33062a79075e098ebc22cab27549eabd292e722aab57a6ae3746074bbdd711",
+        "duration_s": 8.08
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_simba_p1_v3_uranus_bigtts",
+        "dsp_wav_sha256": "fa8c5a2db23cad0e868dde6bc44065273e54fc58e6c504e934ce0a4b8cc34196",
+        "raw_sha256": "954e3880e872a1955e6578decbd20edc94c1dc4540fc86756bc1d960634bba58",
+        "duration_s": 9.672
+      }
+    },
+    "W_P144__T_TZ_02_b4_no_books__sw_chat_m__T_slot_taxpayer_id": {
+      "elevenlabs_turbo": {
+        "engine_id": "elevenlabs/eleven-v4-turbo",
+        "voice": "sarah",
+        "dsp_wav_sha256": "64f11f4aec5ad4e93060f75d2616bf7f706810d363c9a2d35093f7321af10ebc",
+        "raw_sha256": "6976ed0058122a7e5cda8dfbe3e2f94c9cf1c6efd6183b511d66a3200df00c0d",
+        "duration_s": 8.48
+      },
+      "bytedance": {
+        "engine_id": "bytedance-seed/seed-tts-3-0",
+        "voice": "multi_male_mpho_v3_uranus_bigtts",
+        "dsp_wav_sha256": "0ebbfee3e917e4e6f9d9aba0feb39ad8ca80ff822d7b2cb8c9179f4db46ee2e5",
+        "raw_sha256": "0e9f51b57d7cbc0a5bf3501792e4cbd4ce850c8299de75a4be3bf82d694ccd64",
+        "duration_s": 7.44
+      }
+    }
+  }
+}

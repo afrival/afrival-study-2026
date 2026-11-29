@@ -1,0 +1,1060 @@
+{
+  "schema_version": "afrival-v1-v2-channel-freeze-1.0",
+  "commit_of_pass_rule": "d53d502",
+  "languages": {
+    "sw": {
+      "lang": "sw",
+      "frozen_utc": "2026-11-27T06:20:30Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "grid_index": 12,
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 9.0,
+        "tag": "gsm_narrow_8k_babble_modulated_9.0",
+        "mean_wer_diff": -0.05431,
+        "mean_ner_diff": 0.0875,
+        "objective": 0.11716,
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=9.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)"
+      },
+      "grid_trace": [
+        {
+          "grid_index": 8,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 12.0,
+          "tag": "pstn_ulaw_8k_pink_ambient_12.0",
+          "mean_wer_diff": -0.11529,
+          "mean_ner_diff": -0.05,
+          "google_wer_diff": -0.09451,
+          "eleven_wer_diff": -0.13608,
+          "objective": 0.20833,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1294,
+              "google_wer": 0.1247,
+              "eleven_wer": 0.0902,
+              "diff_wer": -0.022,
+              "diff_ner": 0.025
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.5231,
+              "google_wer": 0.3388,
+              "eleven_wer": 0.2902,
+              "diff_wer": -0.2086,
+              "diff_ner": -0.125
+            }
+          }
+        },
+        {
+          "grid_index": 9,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 12.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+          "mean_wer_diff": -0.09843,
+          "mean_ner_diff": 0.025,
+          "google_wer_diff": -0.08078,
+          "eleven_wer_diff": -0.11608,
+          "objective": 0.16897,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1294,
+              "google_wer": 0.1341,
+              "eleven_wer": 0.1122,
+              "diff_wer": -0.0063,
+              "diff_ner": 0.075
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.5231,
+              "google_wer": 0.3569,
+              "eleven_wer": 0.3082,
+              "diff_wer": -0.1906,
+              "diff_ner": -0.025
+            }
+          }
+        },
+        {
+          "grid_index": 10,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 12.0,
+          "tag": "gsm_narrow_8k_pink_ambient_12.0",
+          "mean_wer_diff": -0.11882,
+          "mean_ner_diff": -0.05,
+          "google_wer_diff": -0.09608,
+          "eleven_wer_diff": -0.14157,
+          "objective": 0.21461,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1294,
+              "google_wer": 0.1239,
+              "eleven_wer": 0.0863,
+              "diff_wer": -0.0243,
+              "diff_ner": -0.025
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.5231,
+              "google_wer": 0.3365,
+              "eleven_wer": 0.2831,
+              "diff_wer": -0.2133,
+              "diff_ner": -0.075
+            }
+          }
+        }
+      ],
+      "attempt1_selected": {
+        "channel_profile": "pstn_ulaw_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 12.0,
+        "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=12.0, seed=20261127) -> ffmpeg(af='highpass=f=300,lowpass=f=3400', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": -0.09843,
+        "tuning_mean_ner_diff": 0.025,
+        "tuning_google_wer_diff": -0.08078,
+        "tuning_eleven_wer_diff": -0.11608,
+        "tuning_objective": 0.16897
+      },
+      "certified_voice_keys": [
+        "elevenlabs_turbo",
+        "bytedance"
+      ]
+    },
+    "am": {
+      "lang": "am",
+      "frozen_utc": "2026-11-27T07:51:00Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 9.0,
+        "tag": "gsm_narrow_8k_babble_modulated_9.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=9.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": -0.00021,
+        "tuning_mean_ner_diff": -0.03571,
+        "tuning_google_wer_diff": 0.04468,
+        "tuning_eleven_wer_diff": -0.04511,
+        "tuning_objective": 0.04062
+      },
+      "grid_trace": [
+        {
+          "grid_index": 12,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 9.0,
+          "tag": "gsm_narrow_8k_babble_modulated_9.0",
+          "mean_wer_diff": -0.00021,
+          "mean_ner_diff": -0.03571,
+          "google_wer_diff": 0.04468,
+          "eleven_wer_diff": -0.04511,
+          "objective": 0.04062,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.4213,
+              "google_wer": 0.5362,
+              "eleven_wer": 0.3566,
+              "diff_wer": 0.0251,
+              "diff_ner": -0.0714
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0255,
+              "google_wer": 1.0,
+              "eleven_wer": 1.0,
+              "diff_wer": -0.0255,
+              "diff_ner": 0.0
+            }
+          }
+        },
+        {
+          "grid_index": 13,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 6.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_6.0",
+          "mean_wer_diff": 0.04255,
+          "mean_ner_diff": 0.0119,
+          "google_wer_diff": 0.0817,
+          "eleven_wer_diff": 0.0034,
+          "objective": 0.08936,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.4213,
+              "google_wer": 0.6102,
+              "eleven_wer": 0.4536,
+              "diff_wer": 0.1106,
+              "diff_ner": 0.0238
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0255,
+              "google_wer": 1.0,
+              "eleven_wer": 1.0,
+              "diff_wer": -0.0255,
+              "diff_ner": 0.0
+            }
+          }
+        },
+        {
+          "grid_index": 14,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 6.0,
+          "tag": "gsm_narrow_8k_babble_modulated_6.0",
+          "mean_wer_diff": 0.05277,
+          "mean_ner_diff": 0.0119,
+          "google_wer_diff": 0.09489,
+          "eleven_wer_diff": 0.01064,
+          "objective": 0.10617,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.4213,
+              "google_wer": 0.6366,
+              "eleven_wer": 0.4681,
+              "diff_wer": 0.1311,
+              "diff_ner": 0.0238
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0255,
+              "google_wer": 1.0,
+              "eleven_wer": 1.0,
+              "diff_wer": -0.0255,
+              "diff_ner": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "ha": {
+      "lang": "ha",
+      "frozen_utc": "2026-11-27T08:17:24Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "channel_profile": "pstn_ulaw_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 12.0,
+        "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=12.0, seed=20261127) -> ffmpeg(af='highpass=f=300,lowpass=f=3400', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": -0.02191,
+        "tuning_mean_ner_diff": 0.21528,
+        "tuning_google_wer_diff": -0.00052,
+        "tuning_eleven_wer_diff": -0.0433,
+        "tuning_objective": 0.1512
+      },
+      "grid_trace": [
+        {
+          "grid_index": 9,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 12.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+          "mean_wer_diff": -0.02191,
+          "mean_ner_diff": 0.21528,
+          "google_wer_diff": -0.00052,
+          "eleven_wer_diff": -0.0433,
+          "objective": 0.1512,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1938,
+              "google_wer": 0.2649,
+              "eleven_wer": 0.2691,
+              "diff_wer": 0.0732,
+              "diff_ner": 0.3889
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0629,
+              "google_wer": 0.9907,
+              "eleven_wer": 0.901,
+              "diff_wer": -0.117,
+              "diff_ner": 0.0417
+            }
+          }
+        },
+        {
+          "grid_index": 12,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 9.0,
+          "tag": "gsm_narrow_8k_babble_modulated_9.0",
+          "mean_wer_diff": 0.04459,
+          "mean_ner_diff": 0.25694,
+          "google_wer_diff": 0.02577,
+          "eleven_wer_diff": 0.0634,
+          "objective": 0.20476,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1938,
+              "google_wer": 0.3361,
+              "eleven_wer": 0.3227,
+              "diff_wer": 0.1356,
+              "diff_ner": 0.4722
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0629,
+              "google_wer": 0.9722,
+              "eleven_wer": 1.0608,
+              "diff_wer": -0.0464,
+              "diff_ner": 0.0417
+            }
+          }
+        },
+        {
+          "grid_index": 13,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 6.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_6.0",
+          "mean_wer_diff": 0.11598,
+          "mean_ner_diff": 0.27778,
+          "google_wer_diff": 0.16546,
+          "eleven_wer_diff": 0.06649,
+          "objective": 0.3376,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1938,
+              "google_wer": 0.4052,
+              "eleven_wer": 0.3814,
+              "diff_wer": 0.1995,
+              "diff_ner": 0.4861
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0629,
+              "google_wer": 1.1825,
+              "eleven_wer": 1.0082,
+              "diff_wer": 0.0325,
+              "diff_ner": 0.0694
+            }
+          }
+        },
+        {
+          "grid_index": 14,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 6.0,
+          "tag": "gsm_narrow_8k_babble_modulated_6.0",
+          "mean_wer_diff": 0.15206,
+          "mean_ner_diff": 0.32639,
+          "google_wer_diff": 0.21701,
+          "eleven_wer_diff": 0.08711,
+          "objective": 0.42376,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1938,
+              "google_wer": 0.4155,
+              "eleven_wer": 0.4072,
+              "diff_wer": 0.2175,
+              "diff_ner": 0.5417
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 1.0629,
+              "google_wer": 1.2753,
+              "eleven_wer": 1.0237,
+              "diff_wer": 0.0866,
+              "diff_ner": 0.1111
+            }
+          }
+        }
+      ]
+    },
+    "ig": {
+      "lang": "ig",
+      "frozen_utc": "2026-11-27T08:36:40Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all"
+      ],
+      "selected": {
+        "channel_profile": "whatsapp_opus_12k",
+        "noise_type": "pink_ambient",
+        "snr_db": 20.0,
+        "tag": "whatsapp_opus_12k_pink_ambient_20.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=pink_ambient, snr_db=20.0, seed=20261127) -> ffmpeg(af='highpass=f=120,lowpass=f=7000', codec_roundtrip='libopus:12k', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": 0.00121,
+        "tuning_mean_ner_diff": 0.21154,
+        "tuning_google_wer_diff": 0.05797,
+        "tuning_eleven_wer_diff": -0.05556,
+        "tuning_objective": 0.13596
+      },
+      "grid_trace": [
+        {
+          "grid_index": 3,
+          "eval_n": 40,
+          "channel_profile": "whatsapp_opus_12k",
+          "noise_type": "pink_ambient",
+          "snr_db": 20.0,
+          "tag": "whatsapp_opus_12k_pink_ambient_20.0",
+          "mean_wer_diff": 0.00121,
+          "mean_ner_diff": 0.21154,
+          "google_wer_diff": 0.05797,
+          "eleven_wer_diff": -0.05556,
+          "objective": 0.13596,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.3539,
+              "google_wer": 0.4118,
+              "eleven_wer": 0.2983,
+              "diff_wer": 0.0012,
+              "diff_ner": 0.2115
+            }
+          }
+        },
+        {
+          "grid_index": 4,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 20.0,
+          "tag": "pstn_ulaw_8k_pink_ambient_20.0",
+          "mean_wer_diff": 0.0471,
+          "mean_ner_diff": 0.26923,
+          "google_wer_diff": 0.11715,
+          "eleven_wer_diff": -0.02295,
+          "objective": 0.24029,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.3539,
+              "google_wer": 0.471,
+              "eleven_wer": 0.3309,
+              "diff_wer": 0.0471,
+              "diff_ner": 0.2692
+            }
+          }
+        },
+        {
+          "grid_index": 6,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 15.0,
+          "tag": "pstn_ulaw_8k_pink_ambient_15.0",
+          "mean_wer_diff": 0.06401,
+          "mean_ner_diff": 0.30769,
+          "google_wer_diff": 0.12802,
+          "eleven_wer_diff": 0.0,
+          "objective": 0.28187,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.3539,
+              "google_wer": 0.4819,
+              "eleven_wer": 0.3539,
+              "diff_wer": 0.064,
+              "diff_ner": 0.3077
+            }
+          }
+        }
+      ]
+    },
+    "rw": {
+      "lang": "rw",
+      "frozen_utc": "2026-11-27T09:01:32Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all"
+      ],
+      "selected": {
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 9.0,
+        "tag": "gsm_narrow_8k_babble_modulated_9.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=9.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": 0.02198,
+        "tuning_mean_ner_diff": 0.0,
+        "tuning_google_wer_diff": 0.07509,
+        "tuning_eleven_wer_diff": -0.03114,
+        "tuning_objective": 0.05952
+      },
+      "grid_trace": [
+        {
+          "grid_index": 9,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 12.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+          "mean_wer_diff": -0.03663,
+          "mean_ner_diff": -0.02083,
+          "google_wer_diff": 0.02473,
+          "eleven_wer_diff": -0.09799,
+          "objective": 0.09604,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.261,
+              "google_wer": 0.2857,
+              "eleven_wer": 0.163,
+              "diff_wer": -0.0366,
+              "diff_ner": -0.0208
+            }
+          }
+        },
+        {
+          "grid_index": 10,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 12.0,
+          "tag": "gsm_narrow_8k_pink_ambient_12.0",
+          "mean_wer_diff": -0.06639,
+          "mean_ner_diff": -0.10417,
+          "google_wer_diff": -0.00641,
+          "eleven_wer_diff": -0.12637,
+          "objective": 0.18166,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.261,
+              "google_wer": 0.2546,
+              "eleven_wer": 0.1346,
+              "diff_wer": -0.0664,
+              "diff_ner": -0.1042
+            }
+          }
+        },
+        {
+          "grid_index": 12,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 9.0,
+          "tag": "gsm_narrow_8k_babble_modulated_9.0",
+          "mean_wer_diff": 0.02198,
+          "mean_ner_diff": 0.0,
+          "google_wer_diff": 0.07509,
+          "eleven_wer_diff": -0.03114,
+          "objective": 0.05952,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.261,
+              "google_wer": 0.3361,
+              "eleven_wer": 0.2299,
+              "diff_wer": 0.022,
+              "diff_ner": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "yo": {
+      "lang": "yo",
+      "frozen_utc": "2026-11-27T09:22:31Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "channel_profile": "whatsapp_opus_12k",
+        "noise_type": "pink_ambient",
+        "snr_db": 20.0,
+        "tag": "whatsapp_opus_12k_pink_ambient_20.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=pink_ambient, snr_db=20.0, seed=20261127) -> ffmpeg(af='highpass=f=120,lowpass=f=7000', codec_roundtrip='libopus:12k', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": -0.01301,
+        "tuning_mean_ner_diff": 0.0625,
+        "tuning_google_wer_diff": 0.01131,
+        "tuning_eleven_wer_diff": -0.03733,
+        "tuning_objective": 0.06292
+      },
+      "grid_trace": [
+        {
+          "grid_index": 3,
+          "eval_n": 40,
+          "channel_profile": "whatsapp_opus_12k",
+          "noise_type": "pink_ambient",
+          "snr_db": 20.0,
+          "tag": "whatsapp_opus_12k_pink_ambient_20.0",
+          "mean_wer_diff": -0.01301,
+          "mean_ner_diff": 0.0625,
+          "google_wer_diff": 0.01131,
+          "eleven_wer_diff": -0.03733,
+          "objective": 0.06292,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.2658,
+              "google_wer": 0.3597,
+              "eleven_wer": 0.3111,
+              "diff_wer": 0.0696,
+              "diff_ner": 0.0625
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.9706,
+              "google_wer": 0.8993,
+              "eleven_wer": 0.8507,
+              "diff_wer": -0.0956,
+              "diff_ner": 0.0625
+            }
+          }
+        }
+      ]
+    },
+    "zu": {
+      "lang": "zu",
+      "frozen_utc": "2026-11-27T09:40:04Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all"
+      ],
+      "selected": {
+        "channel_profile": "clean_16k",
+        "noise_type": "none",
+        "snr_db": null,
+        "tag": "clean_16k_none_clean",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=none, snr_db=None, seed=20261127) -> ffmpeg(af='anull', codec_roundtrip='none', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": 0.12906,
+        "tuning_mean_ner_diff": 0.51852,
+        "tuning_google_wer_diff": 0.12013,
+        "tuning_eleven_wer_diff": 0.13799,
+        "tuning_objective": 0.45731
+      },
+      "grid_trace": [
+        {
+          "grid_index": 0,
+          "eval_n": 40,
+          "channel_profile": "clean_16k",
+          "noise_type": "none",
+          "snr_db": null,
+          "tag": "clean_16k_none_clean",
+          "mean_wer_diff": 0.12906,
+          "mean_ner_diff": 0.51852,
+          "google_wer_diff": 0.12013,
+          "eleven_wer_diff": 0.13799,
+          "objective": 0.45731,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.1575,
+              "google_wer": 0.2776,
+              "eleven_wer": 0.2955,
+              "diff_wer": 0.1291,
+              "diff_ner": 0.5185
+            }
+          }
+        }
+      ]
+    },
+    "en": {
+      "lang": "en",
+      "frozen_utc": "2026-11-27T10:08:03Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "channel_profile": "pstn_ulaw_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 12.0,
+        "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=12.0, seed=20261127) -> ffmpeg(af='highpass=f=300,lowpass=f=3400', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": 0.00471,
+        "tuning_mean_ner_diff": -0.125,
+        "tuning_google_wer_diff": 0.07008,
+        "tuning_eleven_wer_diff": -0.06067,
+        "tuning_objective": 0.10225
+      },
+      "grid_trace": [
+        {
+          "grid_index": 6,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 15.0,
+          "tag": "pstn_ulaw_8k_pink_ambient_15.0",
+          "mean_wer_diff": -0.04341,
+          "mean_ner_diff": -0.16346,
+          "google_wer_diff": 0.00523,
+          "eleven_wer_diff": -0.09205,
+          "objective": 0.17117,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.2992,
+              "google_wer": 0.318,
+              "eleven_wer": 0.1381,
+              "diff_wer": -0.0711,
+              "diff_ner": -0.2115
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.0962,
+              "google_wer": 0.0879,
+              "eleven_wer": 0.0732,
+              "diff_wer": -0.0157,
+              "diff_ner": -0.1154
+            }
+          }
+        },
+        {
+          "grid_index": 7,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 15.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_15.0",
+          "mean_wer_diff": -0.01203,
+          "mean_ner_diff": -0.11538,
+          "google_wer_diff": 0.05649,
+          "eleven_wer_diff": -0.08054,
+          "objective": 0.10999,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.2992,
+              "google_wer": 0.4059,
+              "eleven_wer": 0.1548,
+              "diff_wer": -0.0188,
+              "diff_ner": -0.1154
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.0962,
+              "google_wer": 0.1025,
+              "eleven_wer": 0.0795,
+              "diff_wer": -0.0052,
+              "diff_ner": -0.1154
+            }
+          }
+        },
+        {
+          "grid_index": 9,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 12.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+          "mean_wer_diff": 0.00471,
+          "mean_ner_diff": -0.125,
+          "google_wer_diff": 0.07008,
+          "eleven_wer_diff": -0.06067,
+          "objective": 0.10225,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.2992,
+              "google_wer": 0.4163,
+              "eleven_wer": 0.1862,
+              "diff_wer": 0.0021,
+              "diff_ner": -0.1538
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.0962,
+              "google_wer": 0.1192,
+              "eleven_wer": 0.0879,
+              "diff_wer": 0.0073,
+              "diff_ner": -0.0962
+            }
+          }
+        }
+      ]
+    },
+    "fr": {
+      "lang": "fr",
+      "frozen_utc": "2026-11-27T10:29:13Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 6.0,
+        "tag": "gsm_narrow_8k_babble_modulated_6.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=6.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": -0.0077,
+        "tuning_mean_ner_diff": 0.0875,
+        "tuning_google_wer_diff": 0.04858,
+        "tuning_eleven_wer_diff": -0.06398,
+        "tuning_objective": 0.08344
+      },
+      "grid_trace": [
+        {
+          "grid_index": 14,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 6.0,
+          "tag": "gsm_narrow_8k_babble_modulated_6.0",
+          "mean_wer_diff": -0.0077,
+          "mean_ner_diff": 0.0875,
+          "google_wer_diff": 0.04858,
+          "eleven_wer_diff": -0.06398,
+          "objective": 0.08344,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.436,
+              "google_wer": 0.4597,
+              "eleven_wer": 0.327,
+              "diff_wer": -0.0427,
+              "diff_ner": 0.15
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.1682,
+              "google_wer": 0.2417,
+              "eleven_wer": 0.1493,
+              "diff_wer": 0.0273,
+              "diff_ner": 0.025
+            }
+          }
+        }
+      ]
+    },
+    "ar": {
+      "lang": "ar",
+      "frozen_utc": "2026-11-27T10:56:22Z",
+      "tuning_clip_count": 40,
+      "tuning_recognizers_usd_zero": [
+        "facebook/mms-1b-all",
+        "mlx-community/whisper-large-v3-turbo"
+      ],
+      "selected": {
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 9.0,
+        "tag": "gsm_narrow_8k_babble_modulated_9.0",
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=9.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)",
+        "tuning_mean_wer_diff": 0.01414,
+        "tuning_mean_ner_diff": -0.09677,
+        "tuning_google_wer_diff": 0.0707,
+        "tuning_eleven_wer_diff": -0.04242,
+        "tuning_objective": 0.09788
+      },
+      "grid_trace": [
+        {
+          "grid_index": 9,
+          "eval_n": 40,
+          "channel_profile": "pstn_ulaw_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 12.0,
+          "tag": "pstn_ulaw_8k_babble_modulated_12.0",
+          "mean_wer_diff": -0.02632,
+          "mean_ner_diff": -0.1129,
+          "google_wer_diff": 0.03279,
+          "eleven_wer_diff": -0.08544,
+          "objective": 0.12549,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.6961,
+              "google_wer": 0.7208,
+              "eleven_wer": 0.6336,
+              "diff_wer": -0.019,
+              "diff_ner": -0.1774
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.3267,
+              "google_wer": 0.3676,
+              "eleven_wer": 0.2184,
+              "diff_wer": -0.0337,
+              "diff_ner": -0.0484
+            }
+          }
+        },
+        {
+          "grid_index": 10,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "pink_ambient",
+          "snr_db": 12.0,
+          "tag": "gsm_narrow_8k_pink_ambient_12.0",
+          "mean_wer_diff": -0.05205,
+          "mean_ner_diff": -0.09677,
+          "google_wer_diff": 0.01775,
+          "eleven_wer_diff": -0.12184,
+          "objective": 0.16135,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.6961,
+              "google_wer": 0.7106,
+              "eleven_wer": 0.5884,
+              "diff_wer": -0.0466,
+              "diff_ner": -0.1452
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.3267,
+              "google_wer": 0.3478,
+              "eleven_wer": 0.1907,
+              "diff_wer": -0.0575,
+              "diff_ner": -0.0484
+            }
+          }
+        },
+        {
+          "grid_index": 12,
+          "eval_n": 40,
+          "channel_profile": "gsm_narrow_8k",
+          "noise_type": "babble_modulated",
+          "snr_db": 9.0,
+          "tag": "gsm_narrow_8k_babble_modulated_9.0",
+          "mean_wer_diff": 0.01414,
+          "mean_ner_diff": -0.09677,
+          "google_wer_diff": 0.0707,
+          "eleven_wer_diff": -0.04242,
+          "objective": 0.09788,
+          "by_local_engine": {
+            "facebook/mms-1b-all": {
+              "real_wer": 0.6961,
+              "google_wer": 0.7677,
+              "eleven_wer": 0.6781,
+              "diff_wer": 0.0268,
+              "diff_ner": -0.1935
+            },
+            "mlx-community/whisper-large-v3-turbo": {
+              "real_wer": 0.3267,
+              "google_wer": 0.3965,
+              "eleven_wer": 0.2599,
+              "diff_wer": 0.0015,
+              "diff_ner": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "updated_utc": "2026-11-27T10:56:22Z",
+  "attempt2_languages": {
+    "sw": {
+      "attempt": 2,
+      "frozen_at": "2026-11-27T11:35:13Z",
+      "channel_profile": "gsm_narrow_8k",
+      "noise_type": "babble_modulated",
+      "snr_db": 9.0,
+      "setting_id": "gsm_narrow_8k_babble_modulated_9.0",
+      "ffmpeg_spec": {
+        "ffmpeg_filter": "highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100",
+        "codec_roundtrip": "8kHz:pcm_mulaw"
+      },
+      "reason": "Pre-declared single retry per v2_pass_rule.md §1: Attempt 1 froze 12 dB before tuning bracket fix (-6.1pp WER, -0.8pp NER); Attempt 1 tuning-half recheck verified gsm_narrow_8k_babble_modulated_9.0 adds +4.4pp symmetrically across Google and ElevenLabs.",
+      "speaker_overlap_with_attempt1": 0,
+      "judging_clips": 86,
+      "judging_numbers": 36
+    }
+  },
+  "v21_recovery": {
+    "sw": {
+      "lang": "sw",
+      "voice_keys": [
+        "elevenlabs_turbo",
+        "bytedance"
+      ],
+      "voice_models": [
+        "elevenlabs/eleven-v4-turbo",
+        "bytedance-seed/seed-tts-3-0"
+      ],
+      "frozen_utc": "2026-11-27T12:47:32Z",
+      "selected": {
+        "grid_index": 12,
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "babble_modulated",
+        "snr_db": 9.0,
+        "tag": "gsm_narrow_8k_babble_modulated_9.0",
+        "mean_wer_diff": -0.05431,
+        "mean_ner_diff": 0.0875,
+        "objective": 0.11716,
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=babble_modulated, snr_db=9.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)"
+      }
+    },
+    "yo": {
+      "lang": "yo",
+      "voice_keys": [
+        "google",
+        "elevenlabs_v4"
+      ],
+      "voice_models": [
+        "google/gemini-3.8-flash-tts",
+        "elevenlabs/eleven-v4"
+      ],
+      "frozen_utc": "2026-11-27T13:35:58Z",
+      "selected": {
+        "grid_index": 10,
+        "channel_profile": "gsm_narrow_8k",
+        "noise_type": "pink_ambient",
+        "snr_db": 12.0,
+        "tag": "gsm_narrow_8k_pink_ambient_12.0",
+        "mean_wer_diff": 0.00792,
+        "mean_ner_diff": -0.05952,
+        "objective": 0.0569,
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=pink_ambient, snr_db=12.0, seed=20261127) -> ffmpeg(af='highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)"
+      }
+    },
+    "rw": {
+      "lang": "rw",
+      "voice_keys": [
+        "google",
+        "bytedance"
+      ],
+      "voice_models": [
+        "google/gemini-3.8-flash-tts",
+        "bytedance-seed/seed-tts-3-0"
+      ],
+      "frozen_utc": "2026-11-27T14:19:04Z",
+      "selected": {
+        "grid_index": 1,
+        "channel_profile": "whatsapp_opus_12k",
+        "noise_type": "none",
+        "snr_db": null,
+        "tag": "whatsapp_opus_12k_none_clean",
+        "mean_wer_diff": 0.00412,
+        "mean_ner_diff": 0.02083,
+        "objective": 0.02161,
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=none, snr_db=None, seed=20261127) -> ffmpeg(af='highpass=f=120,lowpass=f=7000', codec_roundtrip='libopus:12k', out=16kHz_mono_s16le)"
+      }
+    },
+    "zu": {
+      "lang": "zu",
+      "voice_keys": [
+        "google",
+        "elevenlabs_v4"
+      ],
+      "voice_models": [
+        "google/gemini-3.8-flash-tts",
+        "elevenlabs/eleven-v4"
+      ],
+      "frozen_utc": "2026-11-27T15:00:11Z",
+      "selected": {
+        "grid_index": 2,
+        "channel_profile": "pstn_ulaw_8k",
+        "noise_type": "none",
+        "snr_db": null,
+        "tag": "pstn_ulaw_8k_none_clean",
+        "mean_wer_diff": 0.08604,
+        "mean_ner_diff": 0.09615,
+        "objective": 0.17239,
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=none, snr_db=None, seed=20261127) -> ffmpeg(af='highpass=f=300,lowpass=f=3400', codec_roundtrip='8kHz:pcm_mulaw', out=16kHz_mono_s16le)"
+      }
+    },
+    "ig": {
+      "lang": "ig",
+      "voice_keys": [
+        "google",
+        "elevenlabs_v4"
+      ],
+      "voice_models": [
+        "google/gemini-3.8-flash-tts",
+        "elevenlabs/eleven-v4"
+      ],
+      "frozen_utc": "2026-11-27T15:36:51Z",
+      "selected": {
+        "grid_index": 5,
+        "channel_profile": "whatsapp_opus_12k",
+        "noise_type": "pink_ambient",
+        "snr_db": 15.0,
+        "tag": "whatsapp_opus_12k_pink_ambient_15.0",
+        "mean_wer_diff": 0.032,
+        "mean_ner_diff": 0.21154,
+        "objective": 0.15708,
+        "ffmpeg_pipeline": "normalize_active_rms(-20dBFS) -> add_noise(type=pink_ambient, snr_db=15.0, seed=20261127) -> ffmpeg(af='highpass=f=120,lowpass=f=7000', codec_roundtrip='libopus:12k', out=16kHz_mono_s16le)"
+      }
+    }
+  }
+}

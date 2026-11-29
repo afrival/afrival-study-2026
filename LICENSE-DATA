@@ -1,0 +1,20 @@
+AfriVal tasks, replies, grades, results and documentation
+Copyright (c) 2026 Njenga Kariuki
+
+Everything in this repository that is not code (the tasks in cases/, the replies and readings in runs/, the results in
+results/, the files in data/, SPEC.md and README.md) is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0).
+
+You may share and adapt the material for any purpose, including commercially, provided you give appropriate credit, link
+to the license, and say if you changed anything.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:   https://creativecommons.org/licenses/by/4.0/
+
+Suggested credit: Njenga Kariuki, AfriVal v0.1 (pilot), 24 November 2026, https://afrival.ai
+
+Two notes on what is inside:
+- The replies in runs/ were written by the AI models named beside them. They are published here so that every result can
+  be checked.
+- The public rules and protocols that tasks mirror belong to their publishers and are cited in data/grounding_sources.json.
+  Organizations and records in the tasks are fictional.

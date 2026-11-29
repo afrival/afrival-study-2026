@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this working paper, evaluation code, or open dataset, please cite it as below."
+title: "Where Automated Evaluations Mislead and Cheap Adaptation Stops: A multi-channel study of 28 AI models on African frontline service work"
+version: "1.0.0"
+date-released: "2026-11-29"
+authors:
+  - family-names: "Kariuki"
+    given-names: "Njenga"
+    orcid: "https://orcid.org/0009-0003-8191-2625"
+    website: "https://njenga.ai/"
+url: "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/"
+repository-code: "https://github.com/afrival/afrival-study-2026"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - "Africa AI"
+  - "AI evaluation"
+  - "African AI benchmarks"
+  - "AfriVal"
+  - "Multilingual LLM"
+  - "African speech recognition"
+  - "Swahili"
+  - "Hausa"
+  - "Yoruba"
+  - "Igbo"
+  - "isiZulu"
+  - "Kinyarwanda"
+  - "Amharic"
+  - "USSD"
+  - "SMS"
+  - "RLVR"
+  - "post-training"
+abstract: "A multi-channel empirical study of 28 AI models (16 closed, 12 open-weight) across 6 African economic sectors, 10 countries, 10 languages, and 4 channels (chat, SMS, USSD, and noisy phone calls), paired with a 7-maker calibrated local-language fluency audit, 10-language speech recognition evaluation on 956 native recordings, and a low-cost RLVR/GEPA open-model adaptation study."

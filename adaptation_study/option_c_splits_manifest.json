@@ -1,0 +1,220 @@
+{
+  "ood_val_packs": [
+    "tz_education",
+    "ug_public_services"
+  ],
+  "seed": 20261127,
+  "splits": {
+    "work_8svc_train": {
+      "n": 1439,
+      "packs": {
+        "eg_health": 200,
+        "et_health": 140,
+        "gh_trade": 190,
+        "ke_public_services": 129,
+        "ng_education": 350,
+        "rw_money": 150,
+        "sn_money": 130,
+        "za_trade": 150
+      },
+      "channels": {
+        "chat": 605,
+        "sms": 562,
+        "ussd": 272
+      },
+      "languages": {
+        "am": 88,
+        "ar": 200,
+        "en": 450,
+        "fr": 130,
+        "ha": 89,
+        "ig": 106,
+        "rw": 98,
+        "sw": 69,
+        "yo": 119,
+        "zu": 90
+      },
+      "sectors": {
+        "education": 350,
+        "health": 340,
+        "money": 280,
+        "public_services": 129,
+        "trade": 340
+      }
+    },
+    "work_10svc_train": {
+      "n": 1699,
+      "packs": {
+        "eg_health": 200,
+        "et_health": 140,
+        "gh_trade": 190,
+        "ke_public_services": 129,
+        "ng_education": 350,
+        "rw_money": 150,
+        "sn_money": 130,
+        "tz_education": 130,
+        "ug_public_services": 130,
+        "za_trade": 150
+      },
+      "channels": {
+        "chat": 696,
+        "sms": 653,
+        "ussd": 350
+      },
+      "languages": {
+        "am": 88,
+        "ar": 200,
+        "en": 635,
+        "fr": 130,
+        "ha": 89,
+        "ig": 106,
+        "rw": 98,
+        "sw": 144,
+        "yo": 119,
+        "zu": 90
+      },
+      "sectors": {
+        "education": 480,
+        "health": 340,
+        "money": 280,
+        "public_services": 259,
+        "trade": 340
+      }
+    },
+    "work_dev_8svc": {
+      "n": 120,
+      "packs": {
+        "eg_health": 15,
+        "et_health": 15,
+        "gh_trade": 15,
+        "ke_public_services": 15,
+        "ng_education": 15,
+        "rw_money": 15,
+        "sn_money": 15,
+        "za_trade": 15
+      },
+      "channels": {
+        "chat": 72,
+        "sms": 32,
+        "ussd": 16
+      },
+      "languages": {
+        "am": 10,
+        "ar": 15,
+        "en": 33,
+        "fr": 15,
+        "ha": 7,
+        "ig": 3,
+        "rw": 10,
+        "sw": 10,
+        "yo": 4,
+        "zu": 13
+      },
+      "sectors": {
+        "education": 15,
+        "health": 30,
+        "money": 30,
+        "public_services": 15,
+        "trade": 30
+      }
+    },
+    "work_dev_all": {
+      "n": 150,
+      "packs": {
+        "eg_health": 15,
+        "et_health": 15,
+        "gh_trade": 15,
+        "ke_public_services": 15,
+        "ng_education": 15,
+        "rw_money": 15,
+        "sn_money": 15,
+        "tz_education": 15,
+        "ug_public_services": 15,
+        "za_trade": 15
+      },
+      "channels": {
+        "chat": 89,
+        "sms": 40,
+        "ussd": 21
+      },
+      "languages": {
+        "am": 10,
+        "ar": 15,
+        "en": 54,
+        "fr": 15,
+        "ha": 7,
+        "ig": 3,
+        "rw": 10,
+        "sw": 19,
+        "yo": 4,
+        "zu": 13
+      },
+      "sectors": {
+        "education": 30,
+        "health": 30,
+        "money": 30,
+        "public_services": 30,
+        "trade": 30
+      }
+    },
+    "work_ood_2svc_val": {
+      "n": 100,
+      "packs": {
+        "tz_education": 50,
+        "ug_public_services": 50
+      },
+      "channels": {
+        "chat": 39,
+        "sms": 32,
+        "ussd": 29
+      },
+      "languages": {
+        "en": 73,
+        "sw": 27
+      },
+      "sectors": {
+        "education": 50,
+        "public_services": 50
+      }
+    },
+    "work_own_test": {
+      "n": 150,
+      "packs": {
+        "eg_health": 15,
+        "et_health": 15,
+        "gh_trade": 15,
+        "ke_public_services": 15,
+        "ng_education": 15,
+        "rw_money": 15,
+        "sn_money": 15,
+        "tz_education": 15,
+        "ug_public_services": 15,
+        "za_trade": 15
+      },
+      "channels": {
+        "chat": 76,
+        "sms": 43,
+        "ussd": 31
+      },
+      "languages": {
+        "am": 12,
+        "ar": 15,
+        "en": 61,
+        "fr": 15,
+        "ha": 4,
+        "ig": 1,
+        "rw": 12,
+        "sw": 16,
+        "yo": 7,
+        "zu": 7
+      },
+      "sectors": {
+        "education": 30,
+        "health": 30,
+        "money": 30,
+        "public_services": 30,
+        "trade": 30
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": "afrival-v1-v2-cert-spec-1.0",
+  "committed_date": "2026-11-27",
+  "authority": "VOICE_PLAN.md §2-§3; Decisions V6, V14, V28, V29, V30",
+  "status": "PRE_COMMITTED_BEFORE_FIRST_PAID_V2_CALL",
+  "no_voice_cloning_invariant": "Stock and designed voices only. Zero real speakers may ever be cloned; input_references audio cloning parameters are forbidden.",
+  "own_maker_exclusion_invariant": "V6 extended: no recognizer and no audio-capable roster model is ever scored on synthetic voices from its own maker.",
+  "languages_priority_order": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"],
+  "cer_required_languages": ["am", "rw", "zu"],
+  "thresholds": {
+    "min_judge_utts": 80,
+    "target_judge_utts": 100,
+    "min_judge_number_utts": 30,
+    "target_judge_number_utts": 40,
+    "min_speech_makers": 2,
+    "min_recognizers_per_voice_maker": 2,
+    "overall_wer_tost_band": 0.08,
+    "overall_wer_point_max": 0.05,
+    "overall_cer_tost_band": 0.05,
+    "overall_cer_point_max": 0.035,
+    "numbers_ner_tost_band": 0.12,
+    "numbers_ner_point_max": 0.08,
+    "numbers_wer_tost_band": 0.10,
+    "numbers_wer_point_max": 0.06,
+    "tost_one_sided_alpha": 0.05,
+    "tost_ci_level": 0.90,
+    "rank_sep_alpha": 0.05,
+    "rank_sep_ci_level": 0.95,
+    "max_separable_inversions": 0,
+    "bootstrap_samples": 2000,
+    "bootstrap_seed": 20261127,
+    "max_retry_attempts_per_language": 1,
+    "retry_requires_fresh_speaker_disjoint_split": true
+  },
+  "normalization_spec": {
+    "implementation": "voice_metrics.py::normalize_text & extract_number_tokens",
+    "global_rules": [
+      "Unicode NFKC normalization",
+      "Strip zero-width and directional formatting characters",
+      "Strip corpus annotation tags (<hesitation>, [noise], (laughter), etc.)",
+      "Convert Eastern Arabic-Indic (٠-٩) and Persian (۰-۹) digits to ASCII 0-9",
+      "Strip thousands-separator commas inside digit groups (22,000 -> 22000)",
+      "Separate alphanumeric currency/unit boundaries (KES22000 -> kes 22000)",
+      "Normalize curly apostrophes to ASCII ', replace dashes with space, collapse whitespace"
+    ],
+    "per_language_rules": {
+      "ar": "Strip harakat/diacritics and tatweel; unify alef (أ إ آ ٱ -> ا), taa marbuta (ة -> ه), alef maqsura (ى -> ي), hamza-on-carrier (ؤ -> و, ئ -> ي); strip Arabic punctuation (، ؛ ؟ « »).",
+      "am": "Strip Ethiopic punctuation (፡ ። ፣ ፤ ፥ ፦ ፧ ፨); decode Ethiopic numerals (፩-፼) to ASCII; unify standard ALFFA/FLEURS homophone fidäl series (ሐ/ኀ/ኻ -> ሀ, ሠ -> ሰ, ዐ -> አ, ፀ -> ጸ).",
+      "yo": "Lowercase; NFD strip combining tone accents (grave/acute/macron/circumflex/caron) while PRESERVING subdots (U+0323: ẹ ọ ṣ) in primary metric; full diacritic strip logged as diagnostic secondary.",
+      "ig": "Lowercase; NFD strip combining tone accents while PRESERVING subdots (ị ọ ụ) in primary metric.",
+      "ha": "Lowercase; preserve hooked letters (ɓ ɗ ƙ ƴ); strip combining tone/length diacritics.",
+      "fr": "Lowercase; preserve French accents; expand ligatures (œ -> oe, æ -> ae); split standard elisions (l'argent -> l argent).",
+      "sw": "Lowercase; strip punctuation except intra-word apostrophes.",
+      "rw": "Lowercase; strip punctuation except intra-word apostrophes.",
+      "zu": "Lowercase; strip punctuation except intra-word apostrophes.",
+      "en": "Lowercase; strip punctuation except intra-word apostrophes."
+    },
+    "number_scoring": {
+      "metric_primary": "NER (Numeric-Token Error Rate): Levenshtein edit distance over extracted canonical numeric tokens divided by total reference numeric tokens across all number-bearing utterances.",
+      "metric_secondary": "WER_numbers: Corpus WER restricted to number-bearing utterances.",
+      "cross_format_alignment": "Spelled-out cardinals in each language (e.g. Swahili 'elfu moja na mia tano', English 'two thousand five hundred', French 'mille cinq cents') and adjacent single-digit spoken runs (e.g. 'nne sifuri mbili moja' -> '4021') map to canonical numeric strings so digit-emitting ASR (Chirp 3, Gemini) and word-emitting ASR (Scribe v2, GPT Transcribe, MMS) are graded identically."
+    }
+  },
+  "speech_engines_included": [
+    {
+      "maker": "google",
+      "engine_id": "google/gemini-3.8-flash-tts",
+      "route": "openrouter:/api/v1/audio/speech",
+      "stock_voices_pool": ["Kore", "Puck", "Aoede", "Charon"],
+      "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"],
+      "format": "wav",
+      "audio_open_release_policy": "metadata_script_settings_hash_only (Gemini API Terms anti-competing-model restriction conflicts with CC BY 4.0 raw audio redistribution)"
+    },
+    {
+      "maker": "elevenlabs",
+      "engine_id": "elevenlabs/eleven-v4-turbo",
+      "fallback_engine_id": "elevenlabs/eleven-v4",
+      "route": "openrouter:/api/v1/audio/speech",
+      "stock_voices_pool": ["sarah", "george", "alice", "daniel"],
+      "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"],
+      "format": "mp3",
+      "audio_open_release_policy": "metadata_script_settings_hash_only (ElevenLabs Terms / OpenRouter flow-down; paid plan allows commercial use but downstream CC BY 4.0 redistribution conflicts with platform restrictions)"
+    },
+    {
+      "maker": "meta",
+      "engine_id": "facebook/mms-tts-{iso3}",
+      "route": "local_mac_cpu_mps",
+      "stock_voices_pool": ["single_vits_voice"],
+      "languages": ["am", "ha", "rw", "sw", "yo", "en", "fr", "ar"],
+      "format": "wav",
+      "role": "zero_cost_tuning_and_optional_third_maker",
+      "audio_open_release_policy": "metadata_script_settings_hash_only (CC BY-NC 4.0 weights; non-commercial clause forbids CC BY 4.0 release)"
+    }
+  ],
+  "recognizers_included": {
+    "paid_openrouter_stt": [
+      {"id": "elevenlabs/scribe-v2", "maker": "elevenlabs", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]},
+      {"id": "openai/gpt-transcribe", "maker": "openai", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]},
+      {"id": "openai/whisper-large-v3", "maker": "openai", "languages": ["am", "ha", "sw", "yo", "en", "fr", "ar"], "weights": "open"},
+      {"id": "google/chirp-3", "maker": "google", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]},
+      {"id": "google/gemini-3.5-transcribe", "maker": "google", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]},
+      {"id": "meta/muse-voice-transcribe-1.0", "maker": "meta", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]},
+      {"id": "microsoft/mai-transcribe-2", "maker": "microsoft", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]},
+      {"id": "deepgram/nova-3", "maker": "deepgram", "languages": ["sw", "en", "fr", "ar"], "note": "Check exact language acceptance in V2; omit languages returning HTTP 400"},
+      {"id": "mistralai/voxtral-small-transcribe-3-0", "maker": "mistral", "languages": ["en", "fr", "ar"]},
+      {"id": "assemblyai/universal-3-6-pro", "maker": "assemblyai", "languages": ["en", "fr", "ar"]}
+    ],
+    "local_mac_open_weight_stt": [
+      {"id": "mlx-community/whisper-large-v3-turbo", "maker": "openai", "license": "MIT", "languages": ["am", "ha", "sw", "yo", "en", "fr", "ar"]},
+      {"id": "facebook/mms-1b-all", "maker": "meta", "license": "CC BY-NC 4.0", "languages": ["am", "ha", "ig", "rw", "sw", "yo", "zu", "en", "fr", "ar"]}
+    ],
+    "audio_capable_roster_models_for_hear": [
+      {"roster_id": "neon4", "canonical_slug": "google/gemini-4-neon-20261118", "maker": "google", "provider": "google-ai-studio"},
+      {"roster_id": "carbon4", "canonical_slug": "google/gemini-4-carbon-20261110", "maker": "google", "provider": "google-vertex/global"},
+      {"roster_id": "hydro4", "canonical_slug": "google/gemini-4-hydrogen-20261112", "maker": "google", "provider": "google-ai-studio"},
+      {"roster_id": "flash38", "canonical_slug": "google/gemini-3.8-flash-20260902", "maker": "google", "provider": "google-ai-studio"}
+    ]
+  },
+  "channel_degradation_tuning_grid": {
+    "tuned_strictly_on": "tuning_half_only",
+    "tuning_recognizers_usd_zero": ["facebook/mms-1b-all", "mlx-community/whisper-large-v3-turbo"],
+    "deterministic_seed": 20261127,
+    "target_audio_format": "16kHz mono PCM s16le WAV normalized to -20 dBFS active RMS",
+    "channel_profiles": [
+      {"id": "clean_16k", "ffmpeg_filter": "anull", "codec_roundtrip": "none"},
+      {"id": "whatsapp_opus_12k", "ffmpeg_filter": "highpass=f=120,lowpass=f=7000", "codec_roundtrip": "libopus:12k"},
+      {"id": "pstn_ulaw_8k", "ffmpeg_filter": "highpass=f=300,lowpass=f=3400", "codec_roundtrip": "8kHz:pcm_mulaw"},
+      {"id": "gsm_narrow_8k", "ffmpeg_filter": "highpass=f=340,lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=10:release=100", "codec_roundtrip": "8kHz:pcm_mulaw"}
+    ],
+    "noise_types": ["none", "pink_ambient", "babble_modulated"],
+    "snr_db_grid": [null, 20, 15, 12, 9, 6, 3],
+    "selection_objective": "argmin |WER_syn_tune - WER_real_tune| + 0.5 * |NER_syn_tune - NER_real_tune| over local Mac recognizers, frozen prior to first paid judging call."
+  }
+}

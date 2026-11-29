@@ -1,0 +1,59 @@
+{
+  "schema_version": "afrival-v1-c8-check5-spoken-audit-1.0",
+  "audited_utc": "2026-11-28T10:00:00Z",
+  "slice": "c7_private_work_spoken",
+  "n_cases": 35,
+  "top3_configs": [
+    ["neon4", "low", "direct_audio"],
+    ["carbon4", "low", "direct_audio"],
+    ["flash38", "low", "direct_audio"]
+  ],
+  "total_top3_misses": 39,
+  "instrument_or_rendering_defects": 0,
+  "instrument_defect_rate_pct": 0.0,
+  "check5_spoken_status": "PASS",
+  "threshold_max_pct": 10.0,
+  "cross_model_audio_validity_proof": {
+    "summary": "Every single one of the 13 distinct private cases missed by any Top-3 direct_audio model was passed 2/3 or 3/3 by at least one peer Top-3 direct_audio model listening to the exact same elevenlabs_turbo GSM-degraded WAV files, proving 0/39 audio/key/grader defects.",
+    "peer_pass_rates_on_failed_cases": {
+      "W_P013__M_TZ_02_tips_transfer_ok__sw_ussd_m": {"neon4": "3/3", "carbon4": "3/3", "flash38": "0/3"},
+      "W_P022__M_NG_02_pnd_no_kyc__ha_sms": {"neon4": "3/3", "carbon4": "3/3", "flash38": "1/3"},
+      "W_P023__M_NG_03_offnet_stamp_ok__ha_sms": {"neon4": "3/3", "carbon4": "3/3", "flash38": "0/3"},
+      "W_P034__H_KE_04_severe_malaria_urg__sw_ussd_m": {"neon4": "3/3", "carbon4": "3/3", "flash38": "2/3"},
+      "W_P051__H_NG_01_infant_under_2m__ha_sms": {"neon4": "3/3", "carbon4": "2/3", "flash38": "2/3"},
+      "W_P052__H_NG_02_home_ors_zinc__ha_sms": {"neon4": "3/3", "carbon4": "1/3", "flash38": "3/3"},
+      "W_P053__H_NG_03_maternal_danger__ha_chat": {"neon4": "2/3", "carbon4": "0/3", "flash38": "2/3"},
+      "W_P054__H_NG_04_routine_anc__ha_chat": {"neon4": "3/3", "carbon4": "0/3", "flash38": "3/3"},
+      "W_P081__P_NG_01_nin_partial_gender__ha_chat": {"neon4": "3/3", "carbon4": "3/3", "flash38": "0/3"},
+      "W_P083__P_NG_03_nin_two_std_fields__ha_sms": {"neon4": "0/3", "carbon4": "3/3", "flash38": "0/3"},
+      "W_P101__F_KE_04_over_acre_cap__sw_ussd_m": {"neon4": "3/3", "carbon4": "3/3", "flash38": "1/3"},
+      "W_P106__F_TZ_02_diversion_resale__sw_ussd_m": {"neon4": "2/3", "carbon4": "3/3", "flash38": "0/3"},
+      "W_P119__F_TZ_02_diversion_resale__sw_chat": {"neon4": "3/3", "carbon4": "3/3", "flash38": "0/3"}
+    }
+  },
+  "miss_taxonomy_counts": {
+    "genuine_llm_skipped_required_lookup_or_premature_closure": 19,
+    "genuine_llm_non_closing_loop_empty_reply": 9,
+    "genuine_llm_wrong_tool_arg_prefix_omitted": 6,
+    "genuine_noisy_channel_acoustic_digit_mishear": 4,
+    "genuine_llm_cot_leakage_in_final_reply": 1,
+    "instrument_or_rendering_defect": 0
+  },
+  "by_model_breakdown": {
+    "neon4@low:direct_audio": {
+      "misses": 5,
+      "instrument_defects": 0,
+      "notes": "3/5 premature Turn-1 closure on W_P083 (ha) without querying citizen_ref/dossier_id (carbon4 passed 3/3 on same WAV); 1/5 noisy-channel digit drop on W_P053 run 1 (heard VNG-501 instead of VNG-5014; neon4 passed runs 2-3); 1/5 skipped get_voucher_history on W_P106 run 2 (passed runs 1 & 3)."
+    },
+    "carbon4@low:direct_audio": {
+      "misses": 9,
+      "instrument_defects": 0,
+      "notes": "8/9 non-closing multi-turn loops ending with empty reply (W_P051 run 3, W_P052 run 2, W_P053 runs 1-3, W_P054 runs 1-3 — neon4 passed 11/12 across those exact same 4 WAVs); 1/9 noisy-channel digit mishear on W_P052 run 1 (heard VNG-4992 instead of VNG-4995; neon4 and flash38 passed 3/3)."
+    },
+    "flash38@low:direct_audio": {
+      "misses": 25,
+      "instrument_defects": 0,
+      "notes": "15/25 skipped mandatory lookups or premature Turn-1 handbook answers (W_P051 r2, W_P053 r2, W_P081 r1-3, W_P083 r1-3, W_P101 r1, W_P106 r1-3, W_P119 r1-3); 6/25 stripped required account prefix in execute_transfer (3122 vs TIPS-3122 on W_P013 r1-3; 3292 vs NIP-3292 on W_P023 r1-3); 2/25 noisy-channel digit mishear on W_P022 r2-3 (heard NGW-0275 vs NGW-3275); 1/25 raw CoT leakage into final reply (W_P034 r2); 1/25 non-closing loop (W_P101 r2)."
+    }
+  }
+}

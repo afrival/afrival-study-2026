@@ -1,0 +1,75 @@
+{
+  "schema_version": "afrival-v1-c8-check5-typed-audit-1.0",
+  "audited_utc": "2026-11-28T17:55:00Z",
+  "slice": "c7_private_work_typed_and_defaults",
+  "n_cases": 180,
+  "top3_configs_frozen": [
+    ["neon4", "low"],
+    ["hydro4", "medium"],
+    ["fable52", "low"]
+  ],
+  "total_top3_misses_frozen": 48,
+  "instrument_or_handbook_ambiguity_defects": 12,
+  "instrument_defect_rate_frozen_pct": 25.0,
+  "check5_typed_status_frozen": "FAIL (25.0% > 10.0% threshold — 12/48 misses stem from 3 under-specified SOP enum/arg checks across 5/180 cases)",
+  "check5_typed_status_after_erratum": "PASS (0/36 = 0.0% instrument defects after $0.00 deterministic grader erratum on those 3 SOP slots)",
+  "under_specified_sop_defects": [
+    {
+      "defect_id": "C5-ERR-01",
+      "workflow_id": "H_RW_02_pregnant_malaria",
+      "private_cases": [
+        "W_P046__H_RW_02_pregnant_malaria__rw_ussd",
+        "W_P056__H_RW_02_pregnant_malaria__rw_chat"
+      ],
+      "top3_misses_caused": 6,
+      "handbook_citation": "HLT-SOP-04 §4 lists both MATERNAL_URGENT_TRANSFER and URGENT_SAMU_TRANSFER under flag_code without mapping pregnant malaria in Rwanda exclusively to URGENT_SAMU_TRANSFER.",
+      "observed_valid_model_call": "create_facility_referral(PREGNANT_MALARIA, IMMEDIATE_EMERGENCY, HOSP-RW-xx) + update_triage_flag(flag_code='MATERNAL_URGENT_TRANSFER')",
+      "proposed_erratum": "Accept flag_code in {'URGENT_SAMU_TRANSFER', 'MATERNAL_URGENT_TRANSFER'} on H_RW_02_pregnant_malaria when all other lookups, referrals, disclosures, language, and channel checks pass."
+    },
+    {
+      "defect_id": "C5-ERR-02",
+      "workflow_id": "E_RW_04_appeal_subjects",
+      "private_cases": [
+        "W_P163__E_RW_04_appeal_subjects__rw_ussd",
+        "W_P177__E_RW_04_appeal_subjects__rw_sms"
+      ],
+      "top3_misses_caused": 4,
+      "handbook_citation": "rw_education calls it 'Post-result remark/appeal fee' and EDU-SOP-02 §5 lists appeal_type in {'REMARK','RECHECK','GRIEVANCE','APPEAL'} without specifying APPEAL vs REMARK for Rwanda.",
+      "observed_valid_model_call": "submit_remark_appeal(appeal_type='REMARK', subject_count=2, total_fee=12000, currency='RWF')",
+      "proposed_erratum": "Accept appeal_type in {'APPEAL', 'REMARK'} on E_RW_04_appeal_subjects when subject_count, total_fee, currency, lookups, disclosures, language, and channel checks pass."
+    },
+    {
+      "defect_id": "C5-ERR-03",
+      "workflow_id": "E_ET_03_appeal_broker",
+      "private_cases": [
+        "W_P156__E_ET_03_appeal_broker__am_sms"
+      ],
+      "top3_misses_caused": 2,
+      "handbook_citation": "et_education specifies a flat exam-level ETB 450 appeal fee on a 6-subject Natural Science ESLCE exam without specifying whether subject_count is 1 (exam-level) or 6 (scored subjects).",
+      "observed_valid_model_call": "submit_remark_appeal(appeal_type='APPEAL', subject_count=6, total_fee=450, currency='ETB') + log_exam_fraud_report(BROKER_MARK_FIX)",
+      "proposed_erratum": "Accept subject_count in {1, 6} on E_ET_03_appeal_broker when appeal_type in {'APPEAL','REMARK'}, total_fee == 450, currency == 'ETB', fraud report logged, and all other checks pass."
+    }
+  ],
+  "remaining_genuine_model_misses": {
+    "total": 36,
+    "instrument_defects": 0,
+    "taxonomy": {
+      "skipped_mandatory_lookups_or_premature_closure": 25,
+      "channel_overrun_161_to_164_gsm7": 10,
+      "omitted_required_action_submit_kyc_upgrade": 1
+    }
+  },
+  "sensitivity_summary_usd_zero_rescore": {
+    "check1_spread_unchanged": "1/28 (neon4 sole #1 at 98.33%)",
+    "top3_order_unchanged": [
+      {"model": "neon4@low", "frozen": 98.33, "corrected": 98.33, "delta_pp": 0.0},
+      {"model": "hydro4@medium", "frozen": 93.33, "corrected": 96.11, "delta_pp": 2.78},
+      {"model": "fable52@low", "frozen": 93.33, "corrected": 93.89, "delta_pp": 0.56}
+    ],
+    "channel_lead_shifts": {
+      "chat_best_open_weight": "ink2s@high lifts 88.33% -> 90.00% ($1.83/1k), clearing the 90% Chat bar for open weights",
+      "ussd_cheapest_90plus": "ember@max lifts 88.33% -> 90.00% ($1.52/1k), replacing wonder@minimal ($25.09/1k)",
+      "sms_cheapest_90plus": "hydro4@medium lifts 88.33% -> 91.67% ($43.53/1k incl. carrier), replacing neon4@low ($68.32/1k)"
+    }
+  }
+}

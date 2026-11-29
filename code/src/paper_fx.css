@@ -1,0 +1,7 @@
+/* Figures in the paper: same plates as the essay, numbered caption beneath. */
+.fx { font-family: var(--sans); }
+.fx-paper { margin: 26px 0 28px; border-top: 0; padding-top: 0; }
+.fx-paper .fx-plate { margin-top: 0; padding: 14px 0 12px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
+.fx-paper .fx-cap { margin-top: 9px; max-width: 86ch; font-size: 13.5px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.fx-paper .fx-cap b { font-weight: 600; }
+.fx-paper .fx-data { margin-top: 6px; }
