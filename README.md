@@ -1,5 +1,6 @@
 # Stress-Testing Frontier AI for Africa (2026) — Open Replication Kit
 
+[![AfriVal](https://img.shields.io/badge/Site-afrival.ai-A85600)](https://afrival.ai)
 [![Essay](https://img.shields.io/badge/Essay-njenga.ai-265363)](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/)
 [![Working Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(19%20pp.)-1b3d4a)](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/afrival-working-paper-2026.pdf)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24658654-blue)](https://doi.org/10.5281/zenodo.24658654)
@@ -9,6 +10,7 @@
 
 Open replication kit, evaluation harnesses, open-split tasks/transcripts/grades, fluency audit panel ratings, 10-language speech recognition results, adaptation scripts, and technical working paper for:
 
+- **Site:** [afrival.ai](https://afrival.ai)
 - **Flagship Essay:** [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/) (Njenga Kariuki, 29 November 2026 — Part 2 of [*Africa’s Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/))
 - **Technical Working Paper:** [*Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/) ([Download 19-page PDF](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/afrival-working-paper-2026.pdf) · [DOI `10.5281/zenodo.24658654`](https://doi.org/10.5281/zenodo.24658654))
 - **Mirrored Dataset:** [Hugging Face (`AfriVal/afrival-study-2026`)](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
