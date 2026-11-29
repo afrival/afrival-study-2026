@@ -41,7 +41,8 @@ Across **28 language models** (16 closed, 12 open-weight), **6 African economic 
 ├── paper/                     # Working paper (afrival-working-paper-2026.pdf, .html, .md)
 ├── data/                      # Canonical facts_part2.json, afrival_v1_results.json,
 │                              #   study1_final_analysis.json, grounding_provenance.json (460 rules + errata),
-│                              #   frozen manifests (SHA-256) & Check 5 audit ledgers
+│                              #   frozen manifests (SHA-256), pre-run measure spec (LIST_OF_MEASURES_V1.md,
+│                              #   archived verbatim as hashed before execution), & Check 5 audit ledgers
 ├── open_tasks/                # 54 open Work tasks, 45 open Localize notices, and all open-split
 │                              #   model replies, trajectories, and jury ratings
 ├── fluency_audit/             # V34 7-maker calibrated fluency audit harness, 18-item sanity check,
