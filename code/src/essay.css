@@ -36,9 +36,9 @@ h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
 .es-toc { position: sticky; top: calc(var(--head) + 28px); align-self: start; }
 .es-toc-k { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 500; color: var(--gray); }
 .es-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 1px solid var(--rule); }
-.es-toc a { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 7px 0 7px 14px; font-size: 13px; line-height: 1.38; color: var(--gray); text-decoration: none; }
-.es-toc a:hover { color: var(--ink); }
-.es-toc a .tn { font-size: 12px; color: var(--line); font-variant-numeric: lining-nums tabular-nums; }
+.es-toc ol a { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 7px 0 7px 14px; font-size: 13px; line-height: 1.38; color: var(--gray); text-decoration: none; }
+.es-toc ol a:hover { color: var(--ink); }
+.es-toc ol a .tn { font-size: 12px; color: var(--line); font-variant-numeric: lining-nums tabular-nums; }
 .es-toc-meta { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; color: var(--gray); }
 @media (max-width: 959px) { .es-layout { grid-template-columns: minmax(0, 1fr); gap: 0; } .es-toc { display: none; } }
 
