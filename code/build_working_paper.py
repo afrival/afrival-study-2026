@@ -34,6 +34,9 @@ ESSAY_URL = "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
 PAPER_URL = f"{ESSAY_URL}working-paper/"
 PDF_URL = f"{ESSAY_URL}afrival-working-paper-2026.pdf"
 REPO_URL = "https://github.com/afrival/afrival-study-2026"
+HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
+DOI_ID = "10.5281/zenodo.24658655"
+DOI_URL = f"https://doi.org/{DOI_ID}"
 OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png"
 DATE_ISO = "2026-11-29"
 DATE_LONG = "29 November 2026"
@@ -672,10 +675,13 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
                 "publisher": {"@id": "https://njenga.ai/#person"},
                 "mainEntityOfPage": PAPER_URL,
                 "isBasedOn": ESSAY_URL,
+                "sameAs": DOI_URL,
+                "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "encoding": {
                     "@type": "MediaObject",
                     "encodingFormat": "application/pdf",
                     "contentUrl": PDF_URL,
+                    "url": DOI_URL,
                 },
                 "keywords": paper_keywords,
                 "spatialCoverage": [
@@ -695,6 +701,8 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
                 "description": "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 fluency audit jury ratings, 10-language speech recognition WER/NER tables on 956 recordings, and RLVR/GEPA adaptation scripts.",
                 "url": REPO_URL,
+                "sameAs": [HF_URL, DOI_URL],
+                "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
                 "datePublished": DATE_ISO,
@@ -749,6 +757,7 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 <meta name="citation_author" content="Kariuki, Njenga">
 <meta name="citation_publication_date" content="{DATE_ISO.replace('-', '/')}">
 <meta name="citation_online_date" content="{DATE_ISO.replace('-', '/')}">
+<meta name="citation_doi" content="{DOI_ID}">
 <meta name="citation_public_url" content="{PAPER_URL}">
 <meta name="citation_pdf_url" content="{PDF_URL}">
 <meta name="citation_language" content="en">
@@ -769,17 +778,18 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
   <a href="{ESSAY_URL}">← Read the essay: <i>{E(ESSAY_TITLE)}</i></a>
   <div class="pp-bar-links">
     <a class="pp-bar-dl" href="{PDF_URL}">Download PDF (19 pp.)</a>
-    <a href="{REPO_URL}" rel="noopener">Replication kit (GitHub)</a>
-    <a href="https://njenga.ai/writing/">All writing</a>
+    <a href="{DOI_URL}" rel="noopener">DOI {DOI_ID}</a>
+    <a href="{REPO_URL}" rel="noopener">GitHub</a>
+    <a href="{HF_URL}" rel="noopener">Hugging Face</a>
   </div>
 </nav>
 <header class="pp-head">
-<p class="pp-kind">Working paper <span>·</span> {DATE_LONG}</p>
+<p class="pp-kind">Working paper <span>·</span> {DATE_LONG} <span>·</span> <a href="{DOI_URL}" style="color:inherit">DOI {DOI_ID}</a></p>
 <h1 class="pp-title">{E(TITLE)}</h1>
 <p class="pp-sub">{E(SUBTITLE)}</p>
 <p class="pp-author"><b>Njenga Kariuki</b></p>
 <p class="pp-aff">Independent <span>·</span> <a href="https://njenga.ai/">njenga.ai</a> <span>·</span> ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> <span>·</span> <span class="sel">hello@afrival.ai</span></p>
-<p class="pp-meta">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/"><i>Africa’s Hidden AI Bottleneck</i></a>, njenga.ai. Replication kit: <a href="{REPO_URL}">github.com/afrival/afrival-study-2026</a>. Code: MIT license. Open tasks, transcripts, grades, results and text: CC BY 4.0.</p>
+<p class="pp-meta">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/"><i>Africa’s Hidden AI Bottleneck</i></a>, njenga.ai. Archive: <a href="{DOI_URL}">doi.org/{DOI_ID}</a> · <a href="{REPO_URL}">GitHub</a> · <a href="{HF_URL}">Hugging Face</a>. Code: MIT. Open data &amp; text: CC BY 4.0.</p>
 </header>
 <section class="pp-abs" aria-labelledby="abs-h"><h2 id="abs-h">Abstract</h2>{abstract}</section>
 <nav class="pp-toc" aria-label="Contents"><span class="pp-toc-k">Contents</span><ol>{toc_html}</ol></nav>
@@ -815,14 +825,17 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
         f'date: "{DATE_ISO}"\n'
         f'url: "{PAPER_URL}"\n'
         f'pdf_url: "{PDF_URL}"\n'
+        f'doi: "{DOI_ID}"\n'
+        f'doi_url: "{DOI_URL}"\n'
         f'companion_essay: "{ESSAY_URL}"\n'
         f'replication_kit: "{REPO_URL}"\n'
+        f'huggingface_dataset: "{HF_URL}"\n'
         f'license: "CC-BY-4.0 (text & open data); MIT (code)"\n'
         f"---\n\n"
         f"# {TITLE}\n\n"
         f"*{SUBTITLE}*\n\n"
         f"**Njenga Kariuki** · Independent · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · hello@afrival.ai  \n"
-        f"Working paper · {DATE_LONG} · Companion essay: [*{ESSAY_TITLE}*]({ESSAY_URL}), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · Replication kit: [github.com/afrival/afrival-study-2026]({REPO_URL})\n\n---\n\n"
+        f"Working paper · {DATE_LONG} · [DOI {DOI_ID}]({DOI_URL}) · Companion essay: [*{ESSAY_TITLE}*]({ESSAY_URL}), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub]({REPO_URL}) · [Hugging Face]({HF_URL})\n\n---\n\n"
     )
     words = md_render.count_words(md)
     return full_html, md_header + md_out.strip() + "\n", words, order

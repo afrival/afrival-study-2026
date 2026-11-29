@@ -5,8 +5,11 @@ orcid: "0009-0003-8191-2625"
 date: "2026-11-29"
 url: "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/"
 pdf_url: "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/afrival-working-paper-2026.pdf"
+doi: "10.5281/zenodo.24658655"
+doi_url: "https://doi.org/10.5281/zenodo.24658655"
 companion_essay: "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
 replication_kit: "https://github.com/afrival/afrival-study-2026"
+huggingface_dataset: "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 license: "CC-BY-4.0 (text & open data); MIT (code)"
 ---
 
@@ -15,7 +18,7 @@ license: "CC-BY-4.0 (text & open data); MIT (code)"
 *A multi-channel study of 28 AI models on African frontline service work*
 
 **Njenga Kariuki** · Independent · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · hello@afrival.ai  
-Working paper · 29 November 2026 · Companion essay: [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · Replication kit: [github.com/afrival/afrival-study-2026](https://github.com/afrival/afrival-study-2026)
+Working paper · 29 November 2026 · [DOI 10.5281/zenodo.24658655](https://doi.org/10.5281/zenodo.24658655) · Companion essay: [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub](https://github.com/afrival/afrival-study-2026) · [Hugging Face](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
 
 ---
 
@@ -482,7 +485,7 @@ Table C1 lists all metered spend at public list prices. No model maker or operat
 
 **AI assistance.** Njenga Kariuki designed and directed this study using AI coding and language models from multiple makers for software, task construction, verification, synthetic prompts, grading, and editorial drafting. No AI model is an author. Credibility rests on symmetric rules applied identically to every maker: dual verification engines, own-maker-excluded reader panels adjusted for strictness, pre-run hashed manifests, and open release of code and data.
 
-**Reproducibility.** Every number in this paper is generated from stored transcripts by the released code at [github.com/afrival/afrival-study-2026](https://github.com/afrival/afrival-study-2026). Code is released under the MIT license; the open tasks, with their transcripts, grades and results, under CC BY 4.0, with Croissant metadata [26]. The private tasks are withheld to keep the test uncontaminated. Canary string: `AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04`.
+**Reproducibility.** Every number in this paper is generated from stored transcripts by the released code at [github.com/afrival/afrival-study-2026](https://github.com/afrival/afrival-study-2026), archived on Zenodo ([DOI 10.5281/zenodo.24658655](https://doi.org/10.5281/zenodo.24658655)) and mirrored on Hugging Face ([AfriVal/afrival-study-2026](https://huggingface.co/datasets/AfriVal/afrival-study-2026)). Code is released under the MIT license; the open tasks, with their transcripts, grades and results, under CC BY 4.0, with Croissant metadata [26]. The private tasks are withheld to keep the test uncontaminated. Canary string: `AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04`.
 
 # References
 

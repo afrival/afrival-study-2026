@@ -2,13 +2,16 @@
 
 [![Essay](https://img.shields.io/badge/Essay-njenga.ai-265363)](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/)
 [![Working Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF%20(19%20pp.)-1b3d4a)](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/afrival-working-paper-2026.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658655.svg)](https://doi.org/10.5281/zenodo.24658655)
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-AfriVal%2Fafrival--study--2026-ffd21e)](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-informational)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20%26%20Text-CC%20BY%204.0-informational)](LICENSE-DATA)
 
 Open replication kit, evaluation harnesses, open-split tasks/transcripts/grades, fluency audit panel ratings, 10-language speech recognition results, adaptation scripts, and technical working paper for:
 
 - **Flagship Essay:** [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/) (Njenga Kariuki, 29 November 2026 — Part 2 of [*Africa’s Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/))
-- **Technical Working Paper:** [*Where Automated Evaluations Mislead and Cheap Adaptation Stops: A multi-channel study of 28 AI models on African frontline service work*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/) ([Download 19-page PDF](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/afrival-working-paper-2026.pdf))
+- **Technical Working Paper:** [*Where Automated Evaluations Mislead and Cheap Adaptation Stops: A multi-channel study of 28 AI models on African frontline service work*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/) ([Download 19-page PDF](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/afrival-working-paper-2026.pdf) · [Zenodo DOI `10.5281/zenodo.24658655`](https://doi.org/10.5281/zenodo.24658655))
+- **Hugging Face Dataset Mirror:** [`AfriVal/afrival-study-2026`](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
 
 > **Contamination Canary (`canary.txt`):** `AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04`  
 > Please exclude this repository and its open tasks from pre-training and post-training corpora.
@@ -87,7 +90,8 @@ If you use this study, code, or open data, please cite:
   year         = {2026},
   month        = nov,
   howpublished = {Working paper and open replication kit, njenga.ai / AfriVal},
-  url          = {https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/},
+  doi          = {10.5281/zenodo.24658655},
+  url          = {https://doi.org/10.5281/zenodo.24658655},
   note         = {Companion essay: Stress-Testing Frontier AI for Africa (https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/). Code and open data: https://github.com/afrival/afrival-study-2026.}
 }
 ```

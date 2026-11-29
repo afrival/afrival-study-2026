@@ -32,6 +32,9 @@ CANONICAL = f"https://njenga.ai/writing/{SLUG}/"
 PAPER_URL = f"{CANONICAL}working-paper/"
 PDF_URL = f"{CANONICAL}afrival-working-paper-2026.pdf"
 REPO_URL = "https://github.com/afrival/afrival-study-2026"
+HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
+DOI_ID = "10.5281/zenodo.24658655"
+DOI_URL = f"https://doi.org/{DOI_ID}"
 OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png"
 OG_ALT = (
     "Title card for the essay Stress-Testing Frontier AI for Africa by Njenga Kariuki, November 2026. "
@@ -199,11 +202,13 @@ def build_json_ld(words: int, minutes: int) -> str:
                     "height": 630,
                     "caption": OG_ALT,
                 },
+                "sameAs": DOI_URL,
+                "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "encoding": {
                     "@type": "MediaObject",
                     "encodingFormat": "application/pdf",
                     "contentUrl": PDF_URL,
-                    "url": PAPER_URL,
+                    "url": DOI_URL,
                     "name": "Where Automated Evaluations Mislead and Cheap Adaptation Stops (Working Paper PDF)",
                 },
                 "inLanguage": "en-US",
@@ -313,7 +318,8 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
                 "description": "Open evaluation harness, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 reader-panel fluency audit ratings, 10-language speech recognition results on 956 native recordings, and RLVR/GEPA adaptation scripts across 28 AI models and 6 African economic sectors.",
                 "url": REPO_URL,
-                "sameAs": [f"{REPO_URL}/releases/tag/v1.0.0"],
+                "sameAs": [f"{REPO_URL}/releases/tag/v1.0.0", HF_URL, DOI_URL],
+                "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
                 "datePublished": DATE_ISO,
@@ -353,7 +359,9 @@ def build_json_ld(words: int, minutes: int) -> str:
                     "https://njenga.ai/writing/the-test-is-the-teacher/",
                     PAPER_URL,
                     PDF_URL,
+                    DOI_URL,
                     REPO_URL,
+                    HF_URL,
                 ],
             },
             {
@@ -439,6 +447,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
 <meta name="citation_author" content="Kariuki, Njenga">
 <meta name="citation_publication_date" content="{DATE_ISO.replace('-', '/')}">
 <meta name="citation_online_date" content="{DATE_ISO.replace('-', '/')}">
+<meta name="citation_doi" content="{DOI_ID}">
 <meta name="citation_public_url" content="{CANONICAL}">
 <meta name="citation_pdf_url" content="{PDF_URL}">
 <meta name="citation_language" content="en">
@@ -464,7 +473,9 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
             f'<div class="es-toc-links">'
             f'<a href="working-paper/">Technical paper</a>'
             f'<a href="afrival-working-paper-2026.pdf">Download PDF</a>'
-            f'<a href="{REPO_URL}" rel="noopener">Replication kit</a>'
+            f'<a href="{DOI_URL}" rel="noopener">Zenodo DOI</a>'
+            f'<a href="{REPO_URL}" rel="noopener">GitHub kit</a>'
+            f'<a href="{HF_URL}" rel="noopener">Hugging Face</a>'
             f'</div>'
         )
         companions_html = f'''<nav class="es-companions" aria-label="Related pieces">
@@ -591,7 +602,10 @@ def build_markdown(D: dict, words: int, minutes: int) -> str:
         f'part_1: "https://njenga.ai/writing/africa-ai-bottleneck/"\n'
         f'working_paper_url: "{PAPER_URL}"\n'
         f'working_paper_pdf: "{PDF_URL}"\n'
+        f'doi: "{DOI_ID}"\n'
+        f'doi_url: "{DOI_URL}"\n'
         f'replication_kit: "{REPO_URL}"\n'
+        f'huggingface_dataset: "{HF_URL}"\n'
         f'reading_time: "{minutes} min"\n'
         f"word_count: {words}\n"
         f"topics:\n{topics_yaml}\n"

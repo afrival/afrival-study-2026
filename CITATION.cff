@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this working paper, evaluation code, or open dataset, please cite it as below."
 title: "Where Automated Evaluations Mislead and Cheap Adaptation Stops: A multi-channel study of 28 AI models on African frontline service work"
 version: "1.0.0"
+doi: "10.5281/zenodo.24658655"
 date-released: "2026-11-29"
 authors:
   - family-names: "Kariuki"

@@ -51,7 +51,7 @@
     "RLVR",
     "post-training"
   ],
-  "citeAs": "Kariuki, Njenga (2026). Where Automated Evaluations Mislead and Cheap Adaptation Stops. https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/",
+  "citeAs": "Kariuki, Njenga (2026). Where Automated Evaluations Mislead and Cheap Adaptation Stops. Zenodo. https://doi.org/10.5281/zenodo.24658655",
   "identifier": "AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04",
   "distribution": [
     {
@@ -189,5 +189,9 @@
       "contentSize": "1861554 B",
       "sha256": "0287baf7d6e5359afbe2f1e3e737e3368ba624164b6b733b51a18f31a1b9b92e"
     }
+  ],
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.24658655",
+    "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
   ]
 }
