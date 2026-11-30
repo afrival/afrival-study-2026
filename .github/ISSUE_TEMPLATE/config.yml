@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Model Evaluation & AfriVal 1.0 Inquiries
+    url: mailto:evals@afrival.ai
+    about: Private model submission questions, lab collaboration, or methodology correspondence
+  - name: General & Partnership Inquiries
+    url: mailto:hello@afrival.ai
+    about: Operator, ministry, NGO, research, or media correspondence
+  - name: GitHub Discussions
+    url: https://github.com/afrival/afrival-study-2026/discussions
+    about: Open methodology review, community Q&A, and AfriVal 1.0 roadmap discussion

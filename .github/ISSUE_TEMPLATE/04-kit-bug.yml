@@ -1,0 +1,20 @@
+name: "Replication Kit Bug"
+description: "Report a bug in verify.py, eval_open.py, inspect_open.py, or offline paper builders"
+title: "[Bug] "
+labels: ["reproduction"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: "Python version & OS"
+      placeholder: "e.g. Python 3.12.4 on macOS 15 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Exact command and output"
+      description: "Paste the command you ran and the full traceback or unexpected output."
+      render: shell
+    validations:
+      required: true

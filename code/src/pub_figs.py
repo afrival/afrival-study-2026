@@ -93,10 +93,10 @@ def tiles(D: dict) -> str:
     hi_drop = r0(max(-m["sp_minus_typed"] for m in tr_top10))
     items = [
         (
-            "hold",
-            "Text tasks",
-            pct(by["neon4"]["typed"]),
-            f'passed by the best model, Gemini 4 Neon, across 180 chat, SMS and USSD scenarios. {f["headline_counts"]["work_ge_90"]} of {f["headline_counts"]["n_models"]} models passed at least 90%.',
+            "brk",
+            "Weakest link",
+            f'{f["headline_counts"]["weakest_link_ge_80_cal"]}<small>of {f["headline_counts"]["n_models"]}</small>',
+            f'models cleared 80% across text, local languages, and phone calls. {f["headline_counts"]["weakest_link_lt_50_cal"]} fell below 50%.',
         ),
         (
             "brk",
@@ -105,10 +105,10 @@ def tiles(D: dict) -> str:
             "tasks, of 45, that Muse Ember (a low-cost model) still passed once a reader panel graded its Amharic, Yoruba and Kinyarwanda.",
         ),
         (
-            "brk",
-            "Weakest link",
-            f'{f["headline_counts"]["weakest_link_ge_80_cal"]}<small>of {f["headline_counts"]["n_models"]}</small>',
-            "models passed at least 80% on all three: text tasks, outbound notices and phone calls.",
+            "hold",
+            "Text tasks",
+            pct(by["neon4"]["typed"]),
+            f'passed by the best model, Gemini 4 Neon, on automated text checks (chat, SMS and USSD). {f["headline_counts"]["work_ge_90"]} of {f["headline_counts"]["n_models"]} models passed 90% before language grading.',
         ),
         (
             "brk",
@@ -124,9 +124,9 @@ def tiles(D: dict) -> str:
         ),
         (
             "hold",
-            "Training",
+            "Post-training",
             f'{pct(s["base"])}<span class="ar">→</span>{pct(s["trained"])}',
-            f'text tasks passed by a small open model before and after one US${s["seed_cost"]:.2f} training run. Its language did not improve.',
+            f'text workflows passed by a 3.4B-active open model after targeted post-training (3-seed mean, US${s["seed_cost"]:.2f}/run), beating an untuned 27B model ({pct(by["qwen27"]["typed"])}). Language did not move.',
         ),
     ]
     out = ['<section class="fx-tiles" aria-label="Findings in brief">']

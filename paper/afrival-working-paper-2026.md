@@ -370,7 +370,7 @@ On one H100 rented at US$4.39 per hour, the adapted Inkling-2-Mini costs US$2.54
 
 # Limitations
 
-**No human graders.** Text tasks are graded by deterministic checks. Notices and the language audit are graded by a reader panel that is validated against human scores in three languages, on news translation and not on service replies. Only the quoted excerpts in Table 2 were confirmed by native speakers; the 961 audited tasks and 90 notices were not human-graded.
+**No human graders.** Text tasks are graded by deterministic checks. Notices and the language audit are graded by a reader panel that is validated against human scores in three languages, on news translation and not on service replies. Only the quoted excerpts in Table 2 were confirmed by native speakers; the 961 passing results and 90 notices were not human-graded.
 
 **Constructed tasks.** The tasks are built from public rules and constructed provider details. They are not sampled from real operations.
 

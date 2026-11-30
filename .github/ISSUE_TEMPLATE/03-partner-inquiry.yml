@@ -1,0 +1,37 @@
+name: "AfriVal 1.0 Partnership, Lab, or Builder Inquiry"
+description: "Propose a model evaluation, native-speaker grading collaboration, sector task contribution, or institutional partnership"
+title: "[Partner] "
+labels: ["partner-inquiry", "afrival-1.0"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All models and partners operate under AfriVal's public equal-rules and non-influence policy. For private correspondence, email **evals@afrival.ai** or **hello@afrival.ai**.
+  - type: dropdown
+    id: org_type
+    attributes:
+      label: "Organization type"
+      options:
+        - "Frontier AI lab"
+        - "African AI model builder / startup"
+        - "Research lab / university"
+        - "Telecom / mobile money / fintech operator"
+        - "Health, agriculture, education, or civic NGO / ministry"
+        - "Funder / philanthropy"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: org_name
+    attributes:
+      label: "Organization & contact (optional if sharing publicly)"
+      placeholder: "Organization name and website"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "How would you like to collaborate?"
+      description: "Languages, channels, models, datasets, or sectors of interest."
+    validations:
+      required: true

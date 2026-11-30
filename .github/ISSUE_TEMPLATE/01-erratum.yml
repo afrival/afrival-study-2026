@@ -1,0 +1,41 @@
+name: "Erratum: Task, Key, or Grading Error"
+description: "Report a factual handbook defect, grading mismatch, language error, or table erratum"
+title: "[Erratum] "
+labels: ["erratum"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for auditing AfriVal. Confirmed errors are logged publicly in `CHANGELOG.md` and never edited silently.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: "Affected surface"
+      options:
+        - "Open Work task (`open_tasks/work_open_54.json`)"
+        - "Open Localize notice (`open_tasks/localize_open_45.json`)"
+        - "Deterministic grader or channel check (`code/work_protocol.py` / `channels.py`)"
+        - "Fluency audit (`fluency_audit/`)"
+        - "Speech recognition (`hear_voice/`)"
+        - "Adaptation study (`adaptation_study/`)"
+        - "Working paper table, figure, or number (`paper/` / `data/facts_part2.json`)"
+    validations:
+      required: true
+  - type: input
+    id: identifier
+    attributes:
+      label: "Case ID, Model, or Paper Section"
+      placeholder: "e.g. W_O001, neon4, Table 2, Section 4.3"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "What is wrong and what is the evidence?"
+      description: "Include exact quotes, tool calls, statutory/clinical sources, or reproduction output."
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_fix
+    attributes:
+      label: "Suggested correction (optional)"

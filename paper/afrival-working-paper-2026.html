@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation</title>
-<meta name="description" content="Automated evaluations report high scores for AI models on everyday service work. It is unclear whether those scores hold under the conditions of African frontline services: local languages, short-message channels and phone calls. We test 28 language models (16 closed, 12 open-weight) on 180 private ">
+<meta name="description" content="Empirical study of 28 frontier and open AI models across Africa: only 1 cleared 80% across text, local languages, and phone calls; 23 fell below 50%.">
 <meta name="author" content="Njenga Kariuki">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/">
@@ -19,8 +19,8 @@
 <meta property="og:url" content="https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/">
 <meta property="og:site_name" content="Njenga Kariuki">
 <meta property="og:title" content="Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation">
-<meta property="og:description" content="Automated evaluations report high scores for AI models on everyday service work. It is unclear whether those scores hold under the conditions of African frontline services: local languages, short-message channels and phone calls. We test 28 language models (16 closed, 12 open-weight) on 180 private ">
-<meta property="og:image" content="https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png">
+<meta property="og:description" content="Empirical study of 28 frontier and open AI models across Africa: only 1 cleared 80% across text, local languages, and phone calls; 23 fell below 50%.">
+<meta property="og:image" content="https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -543,7 +543,7 @@ figure { scroll-margin-top: 16px; }
 <h3 id="a-cost"><span class="header-section-number">5.5</span> Cost of self-hosting</h3>
 <p>On one H100 rented at US$4.39 per hour, the adapted Inkling-2-Mini costs US$2.54 to US$2.59 per 1,000 successful conversations at full load. That is 6 to 23 times cheaper than Qwen3.8 27B, Kimi K3.1 Pro and Gemini 4 Neon, with break-even volumes of about 6,500, 2,600 and 1,800 successful conversations a day. It is never cheaper than DeepSeek V4.1 Flash (US$1.23) or Muse Ember (US$1.72). Self-hosting is justified by data residency, offline operation and control of the weights, and not by price.</p>
 <h2 id="limitations"><span class="header-section-number">6</span> Limitations</h2>
-<p><strong>No human graders.</strong> Text tasks are graded by deterministic checks. Notices and the language audit are graded by a reader panel that is validated against human scores in three languages, on news translation and not on service replies. Only the quoted excerpts in <a class="xr" href="#table-2">Table 2</a> were confirmed by native speakers; the 961 audited tasks and 90 notices were not human-graded.</p>
+<p><strong>No human graders.</strong> Text tasks are graded by deterministic checks. Notices and the language audit are graded by a reader panel that is validated against human scores in three languages, on news translation and not on service replies. Only the quoted excerpts in <a class="xr" href="#table-2">Table 2</a> were confirmed by native speakers; the 961 passing results and 90 notices were not human-graded.</p>
 <p><strong>Constructed tasks.</strong> The tasks are built from public rules and constructed provider details. They are not sampled from real operations.</p>
 <p><strong>Rules in the prompt.</strong> Each handbook is about 5.5 KB and sits in the system prompt. This explains part of the ceiling on text tasks; real services spread their rules over many documents.</p>
 <p><strong>A small phone-call measure.</strong> It has 35 tasks in two languages, with synthetic callers, text replies, a caller that does not repeat details, and direct audio from one maker’s models only. Ten models ran it at a lower reasoning setting than their text tasks.</p>

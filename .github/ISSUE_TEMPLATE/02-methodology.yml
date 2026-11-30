@@ -1,0 +1,25 @@
+name: "Methodology or Statistical Review"
+description: "Ask a technical question or raise a methodological critique on evaluation design, statistics, or reader calibration"
+title: "[Methodology] "
+labels: ["methodology"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Area"
+      options:
+        - "Multi-turn Work protocol & pass^3 scoring"
+        - "7-maker reader calibration & fluency audit"
+        - "Speech recognition (`Hear`) & noisy phone-call evaluation"
+        - "SMS / USSD economics & latency measurement"
+        - "Open-model post-training (GEPA / RLVR / CISPO)"
+        - "Statistical intervals & sample design"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "Question, critique, or suggestion"
+      description: "Reference specific sections, tables, or data files where helpful."
+    validations:
+      required: true

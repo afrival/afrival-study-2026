@@ -1,0 +1,16 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local build outputs from code/build_*.py and eval_open.py
+code/out/
+results/
+
+# Secrets & OS metadata
+.env
+.env.*
+*.key
+.DS_Store
+Thumbs.db

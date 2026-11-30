@@ -37,7 +37,11 @@ REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png"
+OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=3"
+PAPER_META_DESC = (
+    "Empirical study of 28 frontier and open AI models across Africa: "
+    "only 1 cleared 80% across text, local languages, and phone calls; 23 fell below 50%."
+)
 DATE_ISO = "2026-11-29"
 DATE_LONG = "29 November 2026"
 OUT_STEM = "afrival-working-paper-2026"
@@ -733,7 +737,7 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(TITLE)}: {E(SUBTITLE)}</title>
-<meta name="description" content="{E(abs_plain[:300])}">
+<meta name="description" content="{E(PAPER_META_DESC)}">
 <meta name="author" content="Njenga Kariuki">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{PAPER_URL}">
@@ -748,7 +752,7 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 <meta property="og:url" content="{PAPER_URL}">
 <meta property="og:site_name" content="Njenga Kariuki">
 <meta property="og:title" content="{E(TITLE)}: {E(SUBTITLE)}">
-<meta property="og:description" content="{E(abs_plain[:300])}">
+<meta property="og:description" content="{E(PAPER_META_DESC)}">
 <meta property="og:image" content="{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

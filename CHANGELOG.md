@@ -1,0 +1,50 @@
+# Changelog & Public Errata
+
+All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
+
+## [1.1.0] — 2026-11-30
+
+### Added
+- **One-command offline verification (`verify.py`):** Verifies all 9 pre-run SHA-256 freeze artifacts (`FREEZE_MANIFEST_V1.json` / `FREEZE_MANIFEST_V1_1.json`), all `croissant.json` checksums, deterministic re-grading of all **8,376 / 8,376** completed open-split episodes (typed, default-effort, and spoken), summary re-aggregation and zero own-maker-grading checks across **14,849** published jury votes, and byte-identical offline working paper rebuild (HTML + Markdown).
+- **Open-set model evaluator (`eval_open.py`):** Stdlib-only OpenAI-compatible CLI (OpenAI, OpenRouter, vLLM, Ollama) running the unmodified frozen protocol, customer state machine, and deterministic grader on the 54 open multi-turn tasks, including an offline `--mock` mode verifying 54/54 reference trajectories.
+- **Transcript & fluency inspector (`inspect_open.py`):** Lightweight CLI to browse the 28-model table, open tasks, side-by-side model trajectories, and audited fluency failures.
+- **Clean-room runtime support (`code/runtime.py`, `code/channels.py`, `code/desks.py`, `code/data/langid_profiles_v1.json`):** Makes the frozen protocol (`code/work_protocol.py`) and language-ID checker (`code/langid.py`) directly runnable outside the original build workspace without altering any SHA-256-frozen file.
+- **Documentation & GitHub intake:** `DATA_DICTIONARY.md`, folder READMEs (`code/`, `data/`, `open_tasks/`, `fluency_audit/`, `hear_voice/`, `adaptation_study/`), `CONTRIBUTING.md`, `.gitignore`, GitHub Actions CI (`.github/workflows/verify.yml`), structured Issue Forms, and `CHANGELOG.md`.
+
+### Fixed
+- **Speech-corpus attribution (`README.md`):** Corrected upstream `Hear` speech credits to match the 5 corpora actually evaluated in `hear_voice/v2_results.json` and the working paper (**Digital Umuganda**, **WAXAL / Google Research**, **FLEURS**, **OpenSLR**, and **Omnilingual ASR**; removed erroneous reference to Common Voice).
+- **Canonical PDF link:** Standardized working paper PDF links across GitHub and Hugging Face to `https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/afrival-working-paper-2026.pdf`.
+- **README alignment:** Reconciled threshold wording directly beneath the 28-Model Field Plate (`9 of 28 clear 80%; 5 clear 90%; 0 of 12 open-weight clear 80%`) and removed internal project shorthand.
+
+---
+
+## [1.0.1] — 2026-11-29
+
+### Changed
+- Updated working paper title to *Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation* and rebuilt the 19-page PDF, HTML, and Markdown outputs.
+- Standardized citation metadata (`CITATION.cff`, `croissant.json`, `README.md`) on Zenodo Concept DOI `10.5281/zenodo.24658654`.
+- Replaced legacy pilot `LICENSE-DATA` with the study-specific CC BY 4.0 data license and added `assets/field-plate-28-models.png` + `code/src/field_plate.py` (commits `9fc0ade`–`d00d3ed`).
+
+---
+
+## [1.0.0] — 2026-11-29
+
+- Initial public release of the open replication kit, 19-page working paper, open tasks (`54` Work, `45` Localize), open-split trajectories and jury grades, `7,977`-vote certified-language fluency audit, 10-language speech recognition results (`956` real native recordings), `460`-row grounding provenance ledger, and open-model RLVR/GEPA adaptation study artifacts.
+
+---
+
+## Public Errata & Post-Freeze Sensitivity Ledger
+
+Per Section 3 of `data/LIST_OF_MEASURES_V1.md`, defects identified after the 27 November 2026 freeze are documented publicly without silently modifying frozen artifacts:
+
+1. **Three handbook/enum ambiguities across 5 of 180 private text tasks (`data/c8_typed_check5_audit.json`):**
+   - `C5-ERR-01` (`H_RW_02_pregnant_malaria`): handbook listed both `MATERNAL_URGENT_TRANSFER` and `URGENT_SAMU_TRANSFER` under `flag_code`.
+   - `C5-ERR-02` (`E_RW_04_appeal_subjects`): handbook did not distinguish `APPEAL` vs `REMARK` for Rwanda post-result re-marks.
+   - `C5-ERR-03` (`E_ET_03_appeal_broker`): flat exam-level fee did not disambiguate `subject_count=1` (exam) vs `subject_count=6` (subjects).
+   - **Impact:** Accounted for 12 of 48 misses among top-3 models. Published headline scores remain on the strict frozen grader; the zero-cost sensitivity table in `data/facts_part2.json` (`v33_sensitivity`) and the working paper shows top-3 ordering is unchanged (`Gemini 4 Neon` stays `98.33%`, `Gemini 4 Hydrogen` `93.33% → 96.11%`, `Claude Fable 5.2` `93.33% → 93.89%`).
+   - **Spoken audit (`data/c8_spoken_check5_audit.json`):** 0 of 39 top-3 misses were instrument or rendering defects (`0.0%`).
+
+2. **Three simulated service-pack provenance errata (`data/grounding_provenance.json`):**
+   - `ug_health` (`W_P043`, `W_P044`, `W_P060`): pack handbook cites `911` or `112`; official Uganda emergency lines are `999` and `112`.
+   - `ke_health`: community-level triage refers first-trimester malaria to a health facility; WHO November 2022 guidance recommends artemether-lumefantrine in the first trimester under facility care.
+   - `rw_health`: provenance metadata labels Rwanda national helpline `114` as `constructed`; pack text cites `114` accurately.
