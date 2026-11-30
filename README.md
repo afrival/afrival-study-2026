@@ -8,7 +8,7 @@
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-informational)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20%26%20Text-CC%20BY%204.0-informational)](LICENSE-DATA)
 
-Open replication kit, evaluation harnesses, open-split tasks/transcripts/grades, fluency audit panel ratings, 10-language speech recognition results, adaptation scripts, and technical working paper for:
+Open replication kit (code, open tasks, transcripts, grades, and working paper) for:
 
 - **Site:** [afrival.ai](https://afrival.ai)
 - **Flagship Essay:** [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/) (Njenga Kariuki, 29 November 2026 — Part 2 of [*Africa’s Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/))
@@ -24,7 +24,7 @@ Open replication kit, evaluation harnesses, open-split tasks/transcripts/grades,
 
 ![None of the 28 AI models tested passed all four tests under African working conditions](assets/field-plate-28-models.png)
 
-Across **28 language models** (16 closed, 12 open-weight), **6 African economic sectors** (mobile money, primary health, farming, public services, education, small-business trade), **10 countries**, **10 languages** (Swahili, Hausa, Yoruba, Igbo, isiZulu, Kinyarwanda, Amharic, plus English, French, and Arabic), and **4 delivery channels** (chat, SMS, USSD, phone calls):
+Across **28 models** (16 closed, 12 open-weight), **10 languages**, **10 countries**, **6 sectors**, and **4 channels**:
 
 | Dimension | Scope | Headline Result |
 |---|---|---|
@@ -104,6 +104,6 @@ If you use this study, code, or open data, please cite:
 
 ## Contact & Independence
 
-This study was conducted solely by Njenga Kariuki in a personal capacity, funded entirely by the author, with no funding, data, systems, or advance review from any employer, telecom operator, or AI model maker. See Working Paper Appendix E for full conflict-of-interest and AI-assistance disclosures.
+Self-funded by Njenga Kariuki with no outside backing, data, or advance review from any employer, operator, or model maker. See [disclosures](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/#appendix-e) and [spend](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/#appendix-c) in the working paper.
 
-Questions, corrections, or collaboration on the funded human-graded AfriVal 1.0 coalition: **hello@afrival.ai** · [njenga.ai/about](https://njenga.ai/about/).
+Questions, corrections, or collaboration on AfriVal 1.0: **hello@afrival.ai** · [afrival.ai](https://afrival.ai).
