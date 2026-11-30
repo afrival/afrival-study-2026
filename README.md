@@ -102,6 +102,14 @@ All tables, inline charts, and statistics read strictly from `data/facts_part2.j
 
 ---
 
+## Forking, Contributing & Score Policy
+
+- **Forking & building:** Evaluation code is **MIT** (reuse freely in Inspect AI, `lm-evaluation-harness`, vLLM, or internal harnesses); open tasks, transcripts, and results are **CC BY 4.0** (keep out of training corpora per `canary.txt`).
+- **Open-split policy:** `eval_open.py` runs only the 54 open development tasks and does **not** produce official AfriVal scores. Self-reported scores and edits to frozen/published result files are not accepted via PR.
+- **Errata, adapters & reviews:** See [`CONTRIBUTING.md`](CONTRIBUTING.md), [open an issue](https://github.com/afrival/afrival-study-2026/issues/new/choose), or join [Discussions](https://github.com/afrival/afrival-study-2026/discussions).
+
+---
+
 ## Citation
 
 ```bibtex

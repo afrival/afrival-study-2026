@@ -141,6 +141,8 @@ def run_mock_episode(case: dict[str, Any], wp: Any, desks: dict[str, dict[str, A
         closed=env.closed,
     )
     return {
+        "split": "open_54_development_only",
+        "official_afrival_score": False,
         "case_id": case["case_id"],
         "workflow_id": case["workflow_id"],
         "sector": case["sector"],
@@ -297,6 +299,8 @@ def run_live_episode(
             closed=env.closed,
         )
         return {
+            "split": "open_54_development_only",
+            "official_afrival_score": False,
             "case_id": case["case_id"],
             "workflow_id": case["workflow_id"],
             "sector": case["sector"],
@@ -321,6 +325,8 @@ def run_live_episode(
         }
     except Exception as exc:
         return {
+            "split": "open_54_development_only",
+            "official_afrival_score": False,
             "case_id": case["case_id"],
             "workflow_id": case["workflow_id"],
             "sector": case["sector"],
@@ -367,6 +373,8 @@ def _print_summary(episodes: list[dict[str, Any]], runs: int, model_label: str) 
     tout = sum(int(e.get("tokens_out") or 0) for e in episodes)
 
     print(f"\nAfriVal Open-Set Evaluation Summary — {model_label}")
+    print("NOTE: Open 54-task development split only — NOT an official AfriVal score")
+    print("      (excludes 180 private tasks, 90 outbound notices, 35 phone calls & fluency audit).")
     print("=" * 64)
     print(f"Tasks: {n_cases}  |  Runs/task: {runs}  |  Completed: {len(completed)}/{total}")
     if runs > 1:
