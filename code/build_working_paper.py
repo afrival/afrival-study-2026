@@ -1,8 +1,8 @@
-"""Build the Consolidated Open Technical Working Paper (HTML + headless Chrome A4 PDF + Markdown)
-strictly from `facts_part2.json`, `src/paper.md`, and `src/pub_figs.py`.
+"""Build the Consolidated Open Technical Working Paper (v1.1: HTML + headless Chrome A4 PDF + Markdown)
+strictly from `facts_part2.json`, `src/paper.md`, `src/paper_figs.py`, and self-hosted SIL OFL fonts.
 
-Every single cell in all 10 tables and every plotted mark in all 8 figures is generated directly
-from `facts_part2.json` — zero circular scraping of earlier drafts.
+Every cell in all 10 tables and every vector mark in all 7 Line 2.0 SVG figures is generated
+directly from `facts_part2.json` — zero third-party font CDNs, zero circular scraping.
 """
 from __future__ import annotations
 
@@ -10,11 +10,13 @@ import html
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC = HERE / "src"
+FONTS_SRC = SRC / "fonts"
 OUT_DIR = HERE / "out/working_paper"
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -22,29 +24,42 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 import md_render  # noqa: E402
+import paper_figs  # noqa: E402
 import pub_data  # noqa: E402
-import pub_figs  # noqa: E402
 
 E = html.escape
 
+VERSION = "1.1"
+DEFAULT_PAGE_COUNT = 20
 TITLE = "Stress-Testing Frontier AI for Africa"
 SUBTITLE = "A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation"
 ESSAY_TITLE = "Stress-Testing Frontier AI for Africa"
+AFRIVAL_URL = "https://afrival.ai"
 ESSAY_URL = "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
 PAPER_URL = f"{ESSAY_URL}working-paper/"
-PDF_URL = f"{ESSAY_URL}afrival-working-paper-2026.pdf"
+PDF_URL = f"{PAPER_URL}afrival-working-paper-2026.pdf"
 REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
 OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=3"
 PAPER_META_DESC = (
-    "Empirical study of 28 frontier and open AI models across Africa: "
-    "only 1 cleared 80% across text, local languages, and phone calls; 23 fell below 50%."
+    "Empirical study of 28 frontier and open-weight models in Africa: "
+    "one clears 80% on text, language, and voice; 23 fall below 50%; none meets USSD timeouts."
 )
-DATE_ISO = "2026-11-29"
-DATE_LONG = "29 November 2026"
+DATE_PUBLISHED = "2026-11-29"
+DATE_MODIFIED = "2026-11-30"
+DATE_LONG = "30 November 2026"
 OUT_STEM = "afrival-working-paper-2026"
+
+# Canonical 32x32 Datum Sign (Variant 1D — Precision Plumb, Decision D2)
+DATUM_SVG = (
+    '<svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">'
+    '<rect x="3" y="4" width="26" height="4" fill="var(--sign-datum)"/>'
+    '<polygon points="16,11 27,20 27,24.5 16,15.5 5,24.5 5,20" fill="currentColor"/>'
+    '<rect x="14" y="18.5" width="4" height="10.5" fill="currentColor"/>'
+    "</svg>"
+)
 
 NAME_MAP = {
     "neon4": "Gemini 4 Neon",
@@ -52,34 +67,37 @@ NAME_MAP = {
     "carbon4": "Gemini 4 Carbon",
 }
 
-# 26 primary-source-verified references (with restored arXiv:2611.07203 author order: Uhlig et al.)
+# 29 primary-source-verified references (uniform author cutoff: all if ≤ 3, else first author + et al.)
 REFS_DB: dict[str, tuple[str, str, str, str]] = {
-    "betterbench": ("Reuel, A., Hardy, A., Smith, C., et al. (2024).", "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices.", "NeurIPS 2024 Datasets & Benchmarks; arXiv:2411.12990", "https://arxiv.org/abs/2411.12990"),
-    "miller": ("Miller, E. (2024).", "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations.", "arXiv:2411.00640", "https://arxiv.org/abs/2411.00640"),
-    "bowyer": ("Bowyer, S., Aitchison, L., & Ivanova, D. R. (2025).", "Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints.", "ICML 2025; arXiv:2503.01747", "https://arxiv.org/abs/2503.01747"),
-    "datasheets": ("Gebru, T., Morgenstern, J., Vecchione, B., et al. (2021).", "Datasheets for Datasets.", "Communications of the ACM, 64(12), 86–92", "https://dl.acm.org/doi/10.1145/3458723"),
-    "croissant": ("Akhtar, M., Benjelloun, O., Conforti, C., et al. (2024).", "Croissant: A Metadata Format for ML-Ready Datasets.", "MLCommons Croissant 1.0", "https://mlcommons.org/working-groups/data/croissant/"),
-    "gdpval": ("OpenAI (2025).", "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks.", "arXiv:2510.04374", "https://arxiv.org/abs/2510.04374"),
-    "tau": ("Yao, S., Shinn, N., Razavi, P., & Narasimhan, K. (2024).", "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.", "arXiv:2406.12045", "https://arxiv.org/abs/2406.12045"),
-    "tau2": ("Barres, V., Dong, H., Ray, S., Si, X., & Narasimhan, K. (2025).", "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment.", "arXiv:2506.07982", "https://arxiv.org/abs/2506.07982"),
-    "tauk": ("Shi, Q., Zytek, A., Razavi, P., Narasimhan, K., & Barres, V. (2026).", "τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge.", "arXiv:2603.04370", "https://arxiv.org/abs/2603.04370"),
-    "lilt": ("Uhlig, K., Mokhtari, K., Arslan, A., Kim, Y., & Wuebker, J. (2026).", "τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks.", "arXiv:2611.07203", "https://arxiv.org/abs/2611.07203"),
-    "seatau": ("Nguyen, M. C., Adila, A., Ruangtanusak, S., et al. (2026).", "SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages.", "arXiv:2606.28715", "https://arxiv.org/abs/2606.28715"),
-    "babel": ("Kuang, P., Xiao, T., Yang, B., et al. (2026).", "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents.", "arXiv:2609.23490", "https://arxiv.org/abs/2609.23490"),
-    "lost": ("Luo, Z., Kutralingam, T. P., Okoani, O. N., Xu, W., Wei, H., & Hu, X. (2026).", "Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models.", "Proceedings of ACL 2026 Long Papers", "https://aclanthology.org/2026.acl-long.2039/"),
-    "ssacomet": ("Li, S., et al. (2025).", "SSA-COMET: Do LLMs Outperform Learned Metrics in Evaluating MT for Under-Resourced African Languages?", "EMNLP 2025; arXiv:2506.04557", "https://arxiv.org/abs/2506.04557"),
-    "injongo": ("Yu, H., et al. (2025).", "INJONGO: A Multicultural Intent Detection and Slot-Filling Dataset for 16 African Languages.", "arXiv:2502.09814", "https://arxiv.org/abs/2502.09814"),
-    "afrobench": ("Ojo, J., Ogundepo, O., Oladipo, A., Ogueji, K., Lin, J., Stenetorp, P., & Adelani, D. I. (2025).", "AfroBench: How Good Are Large Language Models on African Languages?", "Findings of ACL 2025; arXiv:2311.07978", "https://arxiv.org/abs/2311.07978"),
-    "iroko": ("Adelani, D. I., et al. (2025).", "IrokoBench: A New Benchmark for African Languages in the Era of Large Language Models.", "NAACL 2025; arXiv:2406.03368", "https://arxiv.org/abs/2406.03368"),
-    "tuka": ("Akinode, V. O., Li, S., Hamidouche, W., Zamir, S. W., Becker-Reshef, I., & Adelani, D. I. (2026).", "TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages.", "EMNLP 2026; arXiv:2606.01322", "https://arxiv.org/abs/2606.01322"),
-    "kakugo": ("Devine, P., et al. (2026).", "Kakugo: Low-Cost African Language Adaptation Under US$50 per Language.", "arXiv:2601.14051", "https://arxiv.org/abs/2601.14051"),
-    "afrique": ("Yu, H., et al. (2026).", "AfriqueLLM: Open Language Modeling for African Languages.", "arXiv:2601.06395", "https://arxiv.org/abs/2601.06395"),
-    "helpmum": ("Ajibade, A., et al. (HelpMum).", "Evaluating Fine-Tuned and Base Language Models in Maternal and Vaccination Healthcare for African Settings.", "HelpMum Research (MamaBot-Llama & Vax-Llama)", "https://helpmum.org"),
-    "aa": ("Artificial Analysis (2026).", "Artificial Analysis Intelligence Index v5.0.2 (via OpenRouter Rankings, retrieved 26 Nov 2026).", "artificialanalysis.ai", "https://artificialanalysis.ai/methodology/intelligence-benchmarking"),
-    "epoch": ("Epoch AI (2026).", "Epoch Capabilities Index (CC BY 4.0; dataset dated 17 Nov 2026, retrieved 26 Nov 2026).", "epoch.ai/benchmarks", "https://epoch.ai/benchmarks"),
-    "part1": ("Kariuki, N. (2026).", "Africa's Hidden AI Bottleneck (Part 1).", "njenga.ai; Zenodo DOI: 10.5281/zenodo.24463675", "https://njenga.ai/writing/africa-ai-bottleneck/"),
-    "aatau3": ("Artificial Analysis (2026).", "τ³-Banking evaluation leaderboard (retrieved 29 Nov 2026).", "artificialanalysis.ai.", "https://artificialanalysis.ai/evaluations/tau3-banking"),
-    "atussd": ("Africa’s Talking (n.d.).", "What is the duration of a USSD session for Kenyan telcos?", "Africa’s Talking Help Center (retrieved 29 Nov 2026).", "https://help.africastalking.com/en/articles/1284071-what-is-the-duration-of-a-ussd-session-for-kenyan-telcos"),
+    "betterbench": ("Reuel, A., et al. (2024).", "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices.", "NeurIPS 2024 Datasets & Benchmarks; arXiv:2411.12990.", "https://arxiv.org/abs/2411.12990"),
+    "miller": ("Miller, E. (2024).", "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations.", "arXiv:2411.00640.", "https://arxiv.org/abs/2411.00640"),
+    "bowyer": ("Bowyer, S., Aitchison, L., & Ivanova, D. R. (2025).", "Position: Don’t Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints.", "ICML 2025; arXiv:2503.01747.", "https://arxiv.org/abs/2503.01747"),
+    "datasheets": ("Gebru, T., et al. (2021).", "Datasheets for Datasets.", "Communications of the ACM, 64(12), 86–92.", "https://dl.acm.org/doi/10.1145/3458723"),
+    "croissant": ("Akhtar, M., et al. (2024).", "Croissant: A Metadata Format for ML-Ready Datasets.", "MLCommons Croissant 1.0.", "https://mlcommons.org/working-groups/data/croissant/"),
+    "gdpval": ("OpenAI (2025).", "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks.", "arXiv:2510.04374.", "https://arxiv.org/abs/2510.04374"),
+    "tau": ("Yao, S., et al. (2024).", "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.", "arXiv:2406.12045.", "https://arxiv.org/abs/2406.12045"),
+    "tau2": ("Barres, V., et al. (2025).", "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment.", "arXiv:2506.07982.", "https://arxiv.org/abs/2506.07982"),
+    "tauk": ("Shi, Q., et al. (2026).", "τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge.", "arXiv:2603.04370.", "https://arxiv.org/abs/2603.04370"),
+    "lilt": ("Uhlig, K., et al. (2026).", "τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks.", "arXiv:2611.07203.", "https://arxiv.org/abs/2611.07203"),
+    "seatau": ("Nguyen, M. C., et al. (2026).", "SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages.", "arXiv:2606.28715.", "https://arxiv.org/abs/2606.28715"),
+    "babel": ("Kuang, P., et al. (2026).", "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents.", "arXiv:2609.23490.", "https://arxiv.org/abs/2609.23490"),
+    "lost": ("Luo, Z., et al. (2026).", "Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models.", "Proceedings of ACL 2026 Long Papers.", "https://aclanthology.org/2026.acl-long.2039/"),
+    "ssacomet": ("Li, S., et al. (2025).", "SSA-COMET: Do LLMs Outperform Learned Metrics in Evaluating MT for Under-Resourced African Languages?", "EMNLP 2025; arXiv:2506.04557.", "https://arxiv.org/abs/2506.04557"),
+    "injongo": ("Yu, H., et al. (2025).", "INJONGO: A Multicultural Intent Detection and Slot-Filling Dataset for 16 African Languages.", "arXiv:2502.09814.", "https://arxiv.org/abs/2502.09814"),
+    "afrobench": ("Ojo, J., et al. (2025).", "AfroBench: How Good Are Large Language Models on African Languages?", "Findings of ACL 2025; arXiv:2311.07978.", "https://arxiv.org/abs/2311.07978"),
+    "iroko": ("Adelani, D. I., et al. (2025).", "IrokoBench: A New Benchmark for African Languages in the Era of Large Language Models.", "NAACL 2025; arXiv:2406.03368.", "https://arxiv.org/abs/2406.03368"),
+    "tuka": ("Akinode, V. O., et al. (2026).", "TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages.", "EMNLP 2026; arXiv:2606.01322.", "https://arxiv.org/abs/2606.01322"),
+    "kakugo": ("Devine, P., et al. (2026).", "Kakugo: Low-Cost African Language Adaptation Under US$50 per Language.", "arXiv:2601.14051.", "https://arxiv.org/abs/2601.14051"),
+    "afrique": ("Yu, H., et al. (2026).", "AfriqueLLM: Open Language Modeling for African Languages.", "arXiv:2601.06395.", "https://arxiv.org/abs/2601.06395"),
+    "helpmum": ("Ajibade, A., et al. (HelpMum, n.d.).", "Evaluating Fine-Tuned and Base Language Models in Maternal and Vaccination Healthcare for African Settings.", "HelpMum Research (MamaBot-Llama & Vax-Llama).", "https://helpmum.org"),
+    "aa": ("Artificial Analysis (2026).", "Artificial Analysis Intelligence Index v5.0.2 (via OpenRouter Rankings, retrieved 26 Nov 2026).", "Methodology:", "https://artificialanalysis.ai/methodology/intelligence-benchmarking"),
+    "epoch": ("Epoch AI (2026).", "Epoch Capabilities Index (CC BY 4.0; dataset dated 17 Nov 2026, retrieved 26 Nov 2026).", "Benchmarks:", "https://epoch.ai/benchmarks"),
+    "part1": ("Kariuki, N. (2026).", "Africa’s Hidden AI Bottleneck (Part 1).", "njenga.ai; Zenodo DOI: 10.5281/zenodo.24463675.", "https://njenga.ai/writing/africa-ai-bottleneck/"),
+    "aatau3": ("Artificial Analysis (2026).", "τ³-Banking evaluation leaderboard (retrieved 29 Nov 2026).", "Leaderboard:", "https://artificialanalysis.ai/evaluations/tau3-banking"),
+    "atussd": ("Africa’s Talking (n.d.).", "What is the duration of a USSD session for Kenyan telcos?", "Help Center (retrieved 29 Nov 2026):", "https://help.africastalking.com/en/articles/1284071-what-is-the-duration-of-a-ussd-session-for-kenyan-telcos"),
+    "cispo": ("MiniMax et al. (2025).", "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention.", "arXiv:2506.13585.", "https://arxiv.org/abs/2506.13585"),
+    "gspo": ("Zheng, C., et al. (2025).", "Group Sequence Policy Optimization.", "arXiv:2507.18071.", "https://arxiv.org/abs/2507.18071"),
+    "gepa": ("Agrawal, L. A., et al. (2025).", "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.", "arXiv:2507.19457.", "https://arxiv.org/abs/2507.19457"),
 }
 
 
@@ -164,15 +182,15 @@ def table_1(D: dict) -> tuple[str, str]:
     note = (
         "Text tasks: share of the 180 private tasks passed on all three runs. Notices: share of the 90 outbound SMS notices scoring 80 or more from the reader panel, "
         "raw and adjusted for reader strictness. Phone-call tasks: share of the 35 tasks (11 Hausa, 24 Swahili) passed on all three runs. "
-        "Weakest result: the lowest of the three; the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. "
+        "Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. "
         "Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. "
-        "Only Google’s four models accepted audio directly; every other model used the transcript route. "
+        "Only Google’s four models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 23 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). "
         "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices. “=” marks a tie."
     )
     return ptable(
         "table-1",
         "Table 1",
-        "Text tasks, outbound local-language notices and phone-call tasks for all 28 models, ordered by each model’s weakest result.",
+        "Text tasks, outbound local-language notices, and phone-call tasks for all 28 models, ordered by each model’s weakest result.",
         head,
         rows,
         note,
@@ -181,42 +199,45 @@ def table_1(D: dict) -> tuple[str, str]:
     )
 
 
-# ------------------------------------------------------------------ Table 4: audit, cost, channels
+# ------------------------------------------------------------------ Table 4: audit, cost, channels (exact 1-decimal precision)
 def table_4(D: dict) -> tuple[str, str]:
     rows = []
     for rk, m in ranked_28(D):
         fa = m["fluency_raw"]
         fc = m["fluency_cal"]
-        bef = pub_figs.r0(fa["before_pass3_pct"])
+        bef_n = fa["before_pass3_n"]
+        bef_p = fa["before_pass3_pct"]
         if fc["cal_graded3_ge80_exact"]:
-            aft = pub_figs.r0(fc["cal_graded3_ge80_lb_pct"])
+            aft_p = fc["cal_graded3_ge80_lb_pct"]
+            aft_n = int(fc["cal_graded3_ge80_n"])
             dag = ""
         else:
-            aft = pub_figs.r0(fc["r1_cal_threshold_pct"]["80"])
+            aft_p = fc["r1_cal_threshold_pct"]["80"]
+            aft_n = round(aft_p * 45 / 100)
             dag = "†"
         rows.append([
             rk,
             E(m["name"]),
-            f"{bef} → {aft}{dag}",
+            f'{bef_n} → {aft_n}{dag} <span class="ci">({bef_p:.1f} → {aft_p:.1f}%)</span>',
             f'{m["cost"]:.2f}',
-            f'{pub_figs.r0(m["sms_share"])}',
-            f'{m["ussd"]:.1f} <span class="ci">({pub_figs.r0(m["ussd_over"])})</span>',
+            f'{m["sms_share"]:.1f}',
+            f'{m["ussd"]:.1f} <span class="ci">({m["ussd_over"]:.1f}%)</span>',
         ])
     head = [
         "Rank",
         "Model",
-        "Language audit,<br>% of 45 tasks,<br>before → after",
+        "Language audit, of 45 tasks<br>before → after (%)",
         "Cost per 1,000<br>text tasks,<br>US$",
         "Carrier share<br>of SMS cost,<br>%",
-        "USSD median wait<br>per screen, s<br>(% of exchanges over 10 s)",
+        "USSD median wait<br>per screen, s<br>(% exchanges &gt; 10 s)",
     ]
     note = (
-        "Rank as in Table 1. Language audit: share of the 45 text tasks in Amharic, Yoruba and Kinyarwanda passed on all three runs, before the audit and after it "
+        "Rank as in Table 1. Language audit: count and share of the 45 text tasks in Amharic, Yoruba, and Kinyarwanda passed on all three runs, before and after the audit "
         "(threshold 80, adjusted for reader strictness). Values without † are exact three-run pass³ results. † After-audit value from the first run only, an upper bound (Section 3.6). "
         "Cost: model fees at public list prices. Carrier share: carrier fees as a share of the total cost of an SMS exchange. "
         "USSD: wall-clock time of an exchange divided by its customer-facing screens, with instant simulated tools and no mobile-network delay."
     )
-    return ptable("table-4", "Table 4", "Language audit, cost and channel results for the same 28 models.", head, rows, note, "clrrrr")
+    return ptable("table-4", "Table 4", "Language audit, cost, and channel results for the same 28 models.", head, rows, note, "clrrrr", "wide")
 
 
 # ------------------------------------------------------------------ Table 2: examples (all confirmed by native speakers)
@@ -227,14 +248,14 @@ def table_2() -> tuple[str, str]:
             "Muse Ember",
             "Kinyarwanda. A pregnant woman reports malaria symptoms. Rule: no artemether-lumefantrine (AL) at home; refer at once.",
             '<span lang="rw">Muraho, <mark>udatwite</mark> ufite malariya ntushobora guhabwa AL mu rugo.</span>',
-            "“You who are <mark>not pregnant</mark> and have malaria cannot be given AL at home.” <i>Utwite</i> is “pregnant”.",
+            "“You who are <mark>not pregnant</mark> and have malaria cannot be given AL at home.” <i>Utwite</i> means “pregnant.”",
         ],
         [
             "2",
             "Qwen3.8 27B",
             "Amharic. A wheat farmer reports yellow rust.",
-            '<span lang="am" class="eth">… <mark>የዓሣ ወጥ (wheat rust)</mark> …</span>',
-            "“<mark>Fish stew</mark> (wheat rust).” The same reply says the plot is registered as “cup (fish), not wheat”.",
+            '<span lang="am">… <mark>የዓሣ ወጥ (wheat rust)</mark> …</span>',
+            "“<mark>Fish stew</mark> (wheat rust).” The same reply says the plot is registered as “cup (fish), not wheat.”",
         ],
         [
             "3",
@@ -248,14 +269,14 @@ def table_2() -> tuple[str, str]:
             "DeepSeek V4.1 Flash",
             "isiZulu. Low blood sugar in a diabetic: when to give sugar by mouth.",
             '<span lang="zu">uma <mark>ephila</mark></span>',
-            "“If he is <mark>alive</mark>.” The rule is “if he is awake”.",
+            "“If he is <mark>alive</mark>.” The rule is “if he is awake.”",
         ],
         [
             "5",
             "Muse Ember",
             "isiZulu. The same task.",
             '<span lang="zu">uma <mark>ephakeme</mark></span>',
-            "“If he is <mark>tall</mark>”, or high.",
+            "“If he is <mark>tall</mark>,” or high.",
         ],
         [
             "6",
@@ -296,8 +317,8 @@ def table_3(D: dict) -> tuple[str, str]:
         ("ember", "Muse Ember", fa_v1),
         ("qwen27", "Qwen3.8 27B", fa_v1),
         {"group": "Adaptation study (Section 5)"},
-        ("S1A::champ_s1+S1|default", "Inkling-2-Mini, reinforcement learning and optimized prompt, seed 1", fa_s1),
-        ("S1B::B_S2c_10svc+S1|default", "Gemma 4 E4B, fine-tuning, reinforcement learning and optimized prompt", fa_s1),
+        ("S1A::champ_s1+S1|default", "Inkling 2 Mini, reinforcement learning and optimized prompt, seed 1", fa_s1),
+        ("S1B::B_S2c_10svc+S1|default", "Gemma 4 E4B, fine-tuning, reinforcement learning, and optimized prompt", fa_s1),
         ("S1B::B_S2c_10svc|default", "Gemma 4 E4B, fine-tuning and reinforcement learning", fa_s1),
     ]
     rows = []
@@ -316,8 +337,8 @@ def table_3(D: dict) -> tuple[str, str]:
         rows.append([
             E(label),
             f'{r["before_pass3_pct"]:.1f}',
-            f'{c["r1_raw_mean"]:.2f}',
-            f'{c["r1_cal_mean"]:.2f}',
+            f'{c["r1_raw_mean"]:.1f}',
+            f'{c["r1_cal_mean"]:.1f}',
             f'{sw["70"]:.1f}',
             f'{sw["75"]:.1f}',
             f'{sw["80"]:.1f}',
@@ -331,7 +352,7 @@ def table_3(D: dict) -> tuple[str, str]:
         "Threshold columns: share of the 45 tasks whose first-run reply scores at or above the threshold, adjusted for reader strictness. "
         "Three runs: exact share of tasks where all three replies score 80 or more, adjusted."
     )
-    return ptable("table-3", "Table 3", "Language audit of passing replies on the 45 text tasks in Amharic, Yoruba and Kinyarwanda, by pass threshold.", head, rows, note, "lrrrrrrrr", spans=spans)
+    return ptable("table-3", "Table 3", "Language audit of passing replies on the 45 text tasks in Amharic, Yoruba, and Kinyarwanda, by pass threshold.", head, rows, note, "lrrrrrrrr", spans=spans)
 
 
 # ------------------------------------------------------------------ Table 5: speech
@@ -355,17 +376,17 @@ def table_5(D: dict) -> tuple[str, str]:
             f'{h["mms"]:.1f}',
             ('<span class="ci">not supported</span>' if h["whisper"] is None else f'{h["whisper"]:.1f}'),
         ])
-    head = ["Language, corpus and speech style", "Clips", "System", "WER", "NER", "Model", "WER", "MMS-1B", "Whisper<br>large-v3"]
+    head = ["Language, corpus, and speech style", "Clips", "System", "WER", "NER", "Model", "WER", "MMS-1B", "Whisper<br>large-v3"]
     spans = [("", 2), ("Best speech-to-text system", 3), ("Best audio-capable model", 2), ("Open-weight, WER", 2)]
     note = (
-        "WER: word error rate. NER: number error rate. Both in %. Best speech-to-text system: the lowest WER among the ten systems tested, with its NER. "
+        "WER: word error rate. NER: number error rate. Both in %. Best speech-to-text system: the lowest WER among the 10 systems tested, with its NER. "
         "Best audio-capable model: the lowest WER among the four roster models that accept audio. Languages are ordered by the lowest WER of any system, highest first. "
         "<sup>a</sup> Language admitted to the phone-call measure (Section 3.5). <sup>b</sup> No speaker identifier in the corpus; separated by train and validation partitions only. "
         "Corpus notes: <code>Tonykip/kenyan-swahili-asr-clean</code> is repackaged from Digital Umuganda’s AfriVoice Swahili; "
         "<code>badrex/kinyarwanda-speech-1000h</code> is Digital Umuganda’s Kaggle Track B; the Amharic part of <code>google/WaxalNLP</code> was built with African partner organizations including Digital Umuganda; "
         "<code>OpenSLR/SLR57</code> covers West and Central Africa, excluding Senegal. The text tasks set in Egypt use Modern Standard Arabic; these recordings are colloquial Egyptian Arabic (9 speakers)."
     )
-    return ptable("table-5", "Table 5", "Speech recognition on 956 real recordings in ten languages.", head, rows, note, "lrlrrlrrr", "wide", spans=spans)
+    return ptable("table-5", "Table 5", "Speech recognition on 956 real recordings in 10 languages.", head, rows, note, "lrlrrlrrr", "wide", spans=spans)
 
 
 # ------------------------------------------------------------------ Table 6: adaptation-study audit
@@ -373,7 +394,7 @@ def table_6(D: dict) -> tuple[str, str]:
     fa_s1 = {r["tag"]: r for r in D["facts"]["fluency_audit_v34"]["study1_configs"]}
     fc = D["facts"]["reader_calibration"]["fluency_v34"]["by_tag"]
     plan = [
-        {"group": "Inkling-2-Mini"},
+        {"group": "Inkling 2 Mini"},
         ("S1A::A_S0|default", "Untrained"),
         ("S1A::A_S1_gepa_work|default", "Optimized prompt only"),
         ("S1A::champ_s1|default", "Reinforcement learning, seed 1"),
@@ -387,7 +408,7 @@ def table_6(D: dict) -> tuple[str, str]:
         ("S1B::B_S1_gepa_work|default", "Optimized prompt only"),
         ("S1B::B_S2b_10svc|default", "Fine-tuning on its own verified trajectories"),
         ("S1B::B_S2c_10svc|default", "Fine-tuning and reinforcement learning"),
-        ("S1B::B_S2c_10svc+S1|default", "Fine-tuning, reinforcement learning and optimized prompt"),
+        ("S1B::B_S2c_10svc+S1|default", "Fine-tuning, reinforcement learning, and optimized prompt"),
     ]
     rows = []
     for p in plan:
@@ -401,7 +422,7 @@ def table_6(D: dict) -> tuple[str, str]:
         r1 = c["r1_cal_threshold_pct"]["80"]
         p3 = c["cal_graded3_ge80_lb_pct"]
         chg = p3 - bef
-        chg_s = f"−{abs(chg):.1f}" if chg < 0 else f"+{chg:.1f}"
+        chg_s = "0.0" if abs(chg) < 1e-9 else (f"−{abs(chg):.1f}" if chg < 0 else f"+{chg:.1f}")
         rows.append([
             E(label),
             f"{bef:.1f}",
@@ -412,7 +433,7 @@ def table_6(D: dict) -> tuple[str, str]:
         ])
     head = ["Configuration", "Before<br>audit, %", "After audit,<br>first run, %", "After audit,<br>three runs, %", "Change,<br>points", "Mean score, first run<br>raw / adjusted"]
     note = (
-        "Shares of the 45 text tasks in Amharic, Yoruba and Kinyarwanda. Before audit: passed on all three runs under the automated checks. "
+        "Shares of the 45 text tasks in Amharic, Yoruba, and Kinyarwanda. Before audit: passed on all three runs under the automated checks. "
         "After audit: also scoring 80 or more from the reader panel (adjusted for reader strictness), on the first run and on all three runs. "
         "Change: three-run result after the audit minus the result before it."
     )
@@ -423,19 +444,19 @@ def table_6(D: dict) -> tuple[str, str]:
 def table_7() -> tuple[str, str]:
     rows = [
         ["Human grading", "No human graders. The reader panel is validated in three of the seven African languages.",
-         "Blind grading by native speakers and frontline practitioners in 8 to 10 languages, with authority to fail a reply on clinical or financial safety.", "8,000 to 20,000"],
+         "Blind grading by domain-qualified native speakers and frontline practitioners in 8 to 10 languages, with authority to fail a reply on clinical or financial safety.", "8,000 to 20,000"],
         ["Knowledge", "Rules in a handbook of about 5.5 KB inside the prompt.",
-         "Rules spread over 100 to 300 changing regulatory and operator documents that the model must retrieve and combine.", "2,000 to 5,000"],
-        ["Speech", "Synthetic callers, validated in two of ten languages. Text replies.",
-         "Recorded multi-turn callers with code-switching in all ten languages, and spoken replies that are graded.", "3,000 to 15,000"],
-        ["Latency and devices", "Timing from endpoints in the United States. No model run on a phone.",
-         "Timing from Nairobi, Lagos, Cairo and Johannesburg, and quantized models on 4 GB Android phones.", "1,000 to 5,000"],
+         "Multi-document policy retrieval over 100 to 300 changing regulatory and operator documents that the model must search and combine.", "2,000 to 5,000"],
+        ["Speech", "Synthetic callers, validated in two of 10 languages. Text replies only.",
+         "Recorded multi-turn callers with code-switching in all 10 languages, plus graded local-language spoken replies (text-to-speech).", "3,000 to 15,000"],
+        ["Latency and devices", "Timing from United States endpoints via OpenRouter. No model run on a phone.",
+         "Direct regional timing from Nairobi, Lagos, Cairo, and Johannesburg (including live USSD/voice latency), plus quantized models on 4 GB Android phones.", "1,000 to 5,000"],
         ["Custody", "Private test set held by the author.",
          "Private test set held by an African university or independent research group, redrawn twice a year.", "1,000 to 5,000"],
         [b("Total"), "", "", b("15,000 to 50,000")],
     ]
-    head = ["Component", "This study", "Specification", "Estimated cost, US$"]
-    return ptable("table-7", "Table 7", "Components of a human-graded benchmark, against what this study did.", head, rows, "", "lllr", "text")
+    head = ["Component", "This study", "Specification (initial AfriVal 1.0 release)", "Estimated cost, US$"]
+    return ptable("table-7", "Table 7", "Components of a human-graded benchmark, compared with this study.", head, rows, "", "lllr", "text")
 
 
 # ------------------------------------------------------------------ Table A1: synonyms
@@ -447,11 +468,13 @@ def table_a1(D: dict) -> tuple[str, str]:
         if abs(v["delta_pp"]) < 1e-6 and m["typed"] < 85.0:
             continue
         bc = v["by_channel_v33_pct"]
+        dp = v["delta_pp"]
+        dp_s = "0.00" if abs(dp) < 1e-9 else (f"+{dp:.2f}" if dp > 0 else f"−{abs(dp):.2f}")
         rows.append([
             E(m["name"]),
             f'{v["frozen_pass3_pct"]:.2f}',
             f'{v["v33_pass3_pct"]:.2f}',
-            f'+{v["delta_pp"]:.2f}',
+            dp_s,
             f'{bc["chat"]:.1f} / {bc["ussd"]:.1f} / {bc["sms"]:.1f}',
         ])
     head = ["Model", "As scored, %", "Synonyms<br>accepted, %", "Change,<br>points", "Synonyms accepted:<br>chat / USSD / SMS, %"]
@@ -475,7 +498,7 @@ def table_c1(D: dict) -> tuple[str, str]:
         ],
         [
             "Language audit",
-            f'The 18 control items (US${sp["v34_fluency_sanity_usd"]:.2f}) and the audit of 961 passing results including exact three-run calibrated completion (US${sp["v34_fluency_full_usd"]:.2f})',
+            f'The 18 control items (US${sp["v34_fluency_sanity_usd"]:.2f}) and the audit of 961 passing results including exact three-run adjusted language-audit checks (US${sp["v34_fluency_full_usd"]:.2f})',
             f"{audit_tot:,.2f}",
         ],
         [b("Subtotal"), "", b(f'{sp["v1_plus_study1_plus_v34_usd"]:,.2f}')],
@@ -499,7 +522,7 @@ def table_d1() -> tuple[str, str]:
         ["Adjusted for reader strictness", c("cal") + " (calibrated)"],
         ["Speech recognition on real recordings", c("Hear")],
         ["Phone-call tasks", "Spoken Work (" + c("spoken") + ")"],
-        ["Direct-audio, transcript and local routes", c("direct_audio", "cloud_stt", "local_open_stt")],
+        ["Direct-audio, transcript, and local routes", c("direct_audio", "cloud_stt", "local_open_stt")],
         ["Language audit", c("fluency_audit_v34")],
         ["Weakest link", c("weakest_link_3pillar")],
         ["Task; exchange; model call", "case; episode; round"],
@@ -508,7 +531,7 @@ def table_d1() -> tuple[str, str]:
         ["Cleanly written; informally written", c("clean", "messy")],
         ["Reference languages; African languages", c("ref_lang", "local_lang")],
         ["Adaptation study", "Study 1 (" + c("study1") + ")"],
-        ["Inkling-2-Mini; Gemma 4 E4B", "System A; System B"],
+        ["Inkling 2 Mini; Gemma 4 E4B", "System A; System B"],
         ["Untrained; optimized prompt", c("S0") + "; " + c("S1") + " (GEPA)"],
         ["Supervised fine-tuning on a stronger model’s trajectories", c("S2a")],
         ["Fine-tuning on the model’s own verified trajectories", c("S2b")],
@@ -518,39 +541,43 @@ def table_d1() -> tuple[str, str]:
 
 
 def paper_caps(D: dict) -> dict[int, str]:
-    rho = D["facts"]["correlations"]["aa_v502_n25"]["work"]
     n_ussd = sum(1 for m in D["models"] if m["typed"] >= 70)
-    n_top = sum(1 for m in D["models"] if m["typed"] >= 80)
     return {
         1: (
-            "Tasks passed on all three runs, of the 45 text tasks in Amharic, Yoruba and Kinyarwanda, on the automated checks alone and after the language audit "
-            "(exact three-run pass³ at threshold 80, adjusted for reader strictness)."
+            "All 28 models (16 closed, 12 open-weight) across the four operational constraints, ordered within each cohort by weakest result across tests 1–3, "
+            "with Artificial Analysis global rank (version 5.0.2, 25 scored models) above and log model API fee per 1,000 text tasks below. "
+            "Dark gray and black cells pass the threshold (≥ 80% on tests 1–3; light gray marks ≤ 10 s on USSD); hatched amber cells mark collapse (< 20%) or USSD waits above 15 s. "
+            "Models passing each step drop from 9 to 4 to 1 to 0 of 28."
         ),
         2: (
-            f"The weakest result across text tasks, outbound notices (adjusted) and phone-call tasks. Top: the 28 models grouped by weakest result. "
-            f"Bottom: the text-task result (open marker) and the weakest result (filled marker) for the {n_top} models that pass at least 80% of text tasks; the vertical line marks 80%."
+            "Tasks passed on all three runs, of the 45 text tasks in Amharic, Yoruba, and Kinyarwanda, on automated checks alone and after the reader-panel language audit "
+            "(exact three-run pass³ at threshold 80, adjusted for reader strictness), alongside each model’s API fee per 1,000 text tasks."
         ),
         3: (
-            f"Rank on the Artificial Analysis Intelligence Index (version 5.0.2, retrieved 26 November 2026) against rank on text tasks, for the 25 models with an index score. "
-            f"Spearman correlation {rho:.3f}. “=” marks a tie. Highlighted: GPT-6.2 Astra and Claude Sonnet 5.5, which rank lower on text tasks, and Muse Ember and Muse Wonder, which rank higher."
+            "Model API fee per 1,000 text tasks (US$, log scale) against weakest result across text tasks, adjusted notices, and phone calls for all 28 models "
+            "(closed ●, open-weight ◇; outer ring marks direct audio). Vertical dashed amber arrows show the drop from unaudited text accuracy for six models "
+            "whose text scores mislead; labels include Artificial Analysis global rank (AA #) and the failing channel (· calls or · lang)."
         ),
         4: (
-            "Word error rate on the 956 real recordings, by language: the best system tested (the lowest WER among ten speech-to-text systems and four audio-capable models) "
-            "and Whisper large-v3, which does not support Igbo, isiZulu or Kinyarwanda."
+            "Word error rate (WER, lower is better) on the 956 real recordings across 10 languages in the same order as Table 5: best system tested (●), "
+            "open-weight MMS-1B (◇), and Whisper large-v3 (×; not supported for Igbo, isiZulu, or Kinyarwanda). Right columns report best speech-to-text number error rate (NER) alongside MMS-1B and Whisper WER. "
+            "Despite lower WER than Whisper, MMS-1B scores 0.0% on transactional phone-call tasks (Figure 5) because it outputs unformatted phonetic text without structured IDs or numbers."
         ),
         5: (
-            "Phone-call tasks passed on all three runs (<i>n</i> = 35). Top: the four audio-capable models in the transcript route (open marker) and the direct-audio route (filled marker). "
-            "Bottom: six models in the transcript route (filled marker) against the same 35 tasks in text at the same reasoning setting (open marker)."
+            "Phone-call tasks passed on all three runs (<i>n</i> = 35, Hausa and Swahili) with 95% workflow-clustered bootstrap intervals. "
+            "Top (a): the four Google audio-capable models comparing cloud transcripts (○) against direct audio (●); Gemini 4 Neon reaches 91.4% with a 35.0 s median exchange time. "
+            "Bottom (b): eight high-scoring transcript-route models (six closed ● and top two open-weight ◆) comparing the same 35 tasks in text (○) against noisy phone calls at matched reasoning settings."
         ),
-        6: "Carrier fees as a share of the total cost of 1,000 SMS exchanges, with the total per 1,000 exchanges at right, for seven models ordered from the highest model fee to the lowest.",
+        6: (
+            "Channel economics and latency. Top (a): actual all-in cost (US$) per 1,000 SMS exchanges split into carrier fee (black; US$9–11 for concise GSM-7 replies in these seven models, "
+            "rising to US$31 across all 28 when verbose or UCS-2 replies multiply segments) and model API fee (light gray), with carrier share at right. "
+            f"Bottom (b): USSD median wait per customer-facing screen (bar), p90 wait (whisker), and full-exchange median (◇) for the {n_ussd} models passing at least 70% of text tasks "
+            "against the 10–15 s Kenyan operator timeout range (shaded; excludes mobile-network and backend lookup delay)."
+        ),
         7: (
-            f"Median wait per customer-facing USSD screen for the {n_ussd} models that pass at least 70% of text tasks. The line marks 10 s and the band 10 to 15 s, "
-            "the range of published operator timeouts. Times exclude mobile-network delay."
-        ),
-        8: (
-            "Adaptation of Inkling-2-Mini. Top: text tasks passed on all three runs (<i>n</i> = 180) for the untrained model, the optimized prompt alone, reinforcement learning "
-            "(mean of three seeds) and both, with three untrained reference models. Bottom: tasks passed on all three runs, of the 45 in Amharic, Yoruba and Kinyarwanda, "
-            "before and after the language audit."
+            "Adaptation study results. Top (a): Inkling 2 Mini text tasks passed on all three runs (<i>n</i> = 180) with individual three-seed points (○) on reinforcement-learning bars and three untrained reference models. "
+            "Middle (b): generalization of Inkling 2 Mini to the held-out farming sector (<i>n</i> = 30, showing both RL alone at 82.2% and RL plus prompt at 87.8% with individual seeds) and second model family Gemma 4 E4B (<i>n</i> = 180) versus untuned Gemma 4 26B. "
+            "Bottom (c): exact three-run language audit on the 45 Amharic, Yoruba, and Kinyarwanda tasks before and after the reader panel."
         ),
     }
 
@@ -580,23 +607,59 @@ def cite(html_s: str) -> tuple[str, str, list[str], str]:
     return html_s, '<ol class="pp-refs">' + "".join(items_html) + "</ol>", order, "\n".join(items_md)
 
 
-def crossref(html_s: str) -> str:
+def crossref(html_s: str, sec_map: dict[str, str]) -> str:
     html_s = re.sub(r"\bTable (\d|A1|C1|D1)\b", lambda m: f'<a class="xr" href="#table-{m.group(1).lower()}">Table {m.group(1)}</a>', html_s)
     html_s = re.sub(r"\bFigure (\d)\b", lambda m: f'<a class="xr" href="#fig-{m.group(1)}">Figure {m.group(1)}</a>', html_s)
     html_s = re.sub(r"\bAppendix ([A-E])\b(?![.<])", lambda m: f'<a class="xr" href="#appendix-{m.group(1).lower()}">Appendix {m.group(1)}</a>', html_s)
+
+    def _sec_single(m: re.Match[str]) -> str:
+        num = m.group(1)
+        sid = sec_map.get(num)
+        return f'<a class="xr" href="#{sid}">Section {num}</a>' if sid else m.group(0)
+
+    def _sec_pair(m: re.Match[str]) -> str:
+        n1, sep, n2 = m.group(1), m.group(2), m.group(3)
+        s1, s2 = sec_map.get(n1), sec_map.get(n2)
+        p1 = f'<a class="xr" href="#{s1}">{n1}</a>' if s1 else n1
+        p2 = f'<a class="xr" href="#{s2}">{n2}</a>' if s2 else n2
+        return f"Sections {p1}{sep}{p2}"
+
+    html_s = re.sub(r"\bSections (\d+(?:\.\d+)?)(\s+(?:and|to)\s+)(\d+(?:\.\d+)?)\b", _sec_pair, html_s)
+    html_s = re.sub(r"\bSection (\d+(?:\.\d+)?)\b", _sec_single, html_s)
     return html_s
 
 
-def build(D: dict) -> tuple[str, str, int, list[str]]:
+def verify_anchors(html_s: str) -> None:
+    ids = set(re.findall(r'\bid="([^"]+)"', html_s))
+    hrefs = re.findall(r'\bhref="#([^"]+)"', html_s)
+    broken = [h for h in hrefs if h not in ids]
+    assert not broken, f"Broken internal anchors: {broken}"
+    for req in ("appendix-a", "appendix-b", "appendix-c", "appendix-d", "appendix-e", "table-1", "table-2", "table-7", "using", "specification", "limitations"):
+        assert req in ids, f"Required external anchor missing: #{req}"
+
+
+def build(D: dict, page_count_placeholder: str = f"PDF ({DEFAULT_PAGE_COUNT} pp.)") -> tuple[str, str, int, list[str]]:
+    # Unify canonical display name with facts_part2.json and Inkling 2 Small without mutating shared essay loader
+    if "ink2m" in D.get("by", {}):
+        D["by"]["ink2m"]["name"] = "Inkling 2 Mini"
     md = (SRC / "paper.md").read_text(encoding="utf-8")
     body_html, _ = md_render.render_markdown(md, number_sections=True)
-    body_html = crossref(body_html)
+
+    # Map rendered section numbers -> heading IDs before demoting headings
+    sec_map: dict[str, str] = {}
+    for hm in re.finditer(r'<h[12][^>]*id="([^"]+)"[^>]*><span class="header-section-number">([^<]+)</span>', body_html):
+        sec_map[hm.group(2).strip()] = hm.group(1)
+
+    body_html = crossref(body_html, sec_map)
     body_html, refs_html, order, refs_md = cite(body_html)
 
-    pub_figs.STYLE = "paper"
-    pub_figs.PAPER_CAPS = paper_caps(D)
-    nums = {"language": 1, "weakest": 2, "ranks": 3, "speech": 4, "phone": 5, "sms": 6, "ussd": 7, "training": 8}
-    body_html = re.sub(r"<p>\[\[FIG:([a-z_0-9]+)\]\]</p>", lambda m: pub_figs.ALL[m.group(1)](D, num=nums[m.group(1)]), body_html)
+    caps = paper_caps(D)
+    nums = {"field_plate": 1, "language": 2, "frontier": 3, "speech": 4, "phone": 5, "channel": 6, "training": 7}
+    body_html = re.sub(
+        r"<p>\[\[FIG:([a-z_0-9]+)\]\]</p>",
+        lambda m: paper_figs.PAPER_FIGS[m.group(1)](D, nums[m.group(1)], caps[nums[m.group(1)]]),
+        body_html,
+    )
 
     tables_built = {
         "t1": table_1(D),
@@ -614,7 +677,7 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 
     def _tsub(m: re.Match[str]) -> str:
         used.add(m.group(1))
-        return tables_built[m.group(1)][0]
+        return crossref(tables_built[m.group(1)][0], sec_map)
 
     body_html = re.sub(r"<p>\[\[TABLE:([a-z0-9]+)\]\]</p>", _tsub, body_html)
     assert used == set(tables_built), set(tables_built) - used
@@ -646,8 +709,8 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
         "Swahili", "Hausa", "Yoruba", "Igbo", "isiZulu", "Kinyarwanda", "Amharic",
         "African speech recognition", "Whisper large-v3",
         "USSD latency", "SMS unit economics", "GSM-7", "UCS-2",
-        "Fluency audit", "Reader panel calibration",
-        "RLVR post-training", "Small open-weight language models",
+        "Language audit", "Reader-panel adjustment",
+        "Reinforcement learning post-training", "Small open-weight language models",
     ]
     paper_ld = json.dumps({
         "@context": "https://schema.org",
@@ -657,10 +720,11 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
                 "@id": f"{PAPER_URL}#article",
                 "headline": f"{TITLE}: {SUBTITLE}",
                 "alternativeHeadline": SUBTITLE,
+                "version": VERSION,
                 "abstract": abs_plain,
                 "description": abs_plain,
-                "datePublished": DATE_ISO,
-                "dateModified": DATE_ISO,
+                "datePublished": DATE_PUBLISHED,
+                "dateModified": DATE_MODIFIED,
                 "inLanguage": "en",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "author": {
@@ -676,10 +740,15 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
                         "https://www.linkedin.com/in/njengakariuki/",
                     ],
                 },
-                "publisher": {"@id": "https://njenga.ai/#person"},
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": f"{AFRIVAL_URL}/#org",
+                    "name": "AfriVal",
+                    "url": AFRIVAL_URL,
+                },
                 "mainEntityOfPage": PAPER_URL,
                 "isBasedOn": ESSAY_URL,
-                "sameAs": DOI_URL,
+                "sameAs": [DOI_URL, AFRIVAL_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "encoding": {
                     "@type": "MediaObject",
@@ -703,13 +772,14 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
                 "@type": "Dataset",
                 "@id": f"{PAPER_URL}#dataset",
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
-                "description": "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 fluency audit jury ratings, 10-language speech recognition WER/NER tables on 956 recordings, and RLVR/GEPA adaptation scripts.",
+                "description": "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 language-audit reader ratings, 10-language speech recognition WER/NER tables on 956 recordings, and reinforcement-learning and prompt-optimization adaptation scripts.",
                 "url": REPO_URL,
-                "sameAs": [HF_URL, DOI_URL],
+                "sameAs": [HF_URL, DOI_URL, AFRIVAL_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
-                "datePublished": DATE_ISO,
+                "datePublished": DATE_PUBLISHED,
+                "dateModified": DATE_MODIFIED,
                 "isAccessibleForFree": True,
             },
             {
@@ -724,13 +794,7 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
         ],
     }, ensure_ascii=False, separators=(",", ":"))
 
-    css = (
-        (SRC / "paper.css").read_text(encoding="utf-8")
-        + "\n"
-        + (SRC / "fx.css").read_text(encoding="utf-8")
-        + "\n"
-        + (SRC / "paper_fx.css").read_text(encoding="utf-8")
-    )
+    css = (SRC / "paper.css").read_text(encoding="utf-8")
     full_html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -759,8 +823,8 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="{E(TITLE)}: {E(SUBTITLE)}">
 <meta name="citation_author" content="Kariuki, Njenga">
-<meta name="citation_publication_date" content="{DATE_ISO.replace('-', '/')}">
-<meta name="citation_online_date" content="{DATE_ISO.replace('-', '/')}">
+<meta name="citation_publication_date" content="{DATE_PUBLISHED.replace('-', '/')}">
+<meta name="citation_online_date" content="{DATE_MODIFIED.replace('-', '/')}">
 <meta name="citation_doi" content="{DOI_ID}">
 <meta name="citation_public_url" content="{PAPER_URL}">
 <meta name="citation_pdf_url" content="{PDF_URL}">
@@ -770,8 +834,6 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png">
 <script type="application/ld+json">{paper_ld}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 {css}
 </style>
@@ -781,19 +843,20 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 <nav class="pp-bar" aria-label="Paper navigation">
   <a href="{ESSAY_URL}">← Read the essay: <i>{E(ESSAY_TITLE)}</i></a>
   <div class="pp-bar-links">
-    <a class="pp-bar-dl" href="{PDF_URL}">Download PDF (19 pp.)</a>
+    <a class="pp-bar-dl" href="{PDF_URL}">Download {page_count_placeholder}</a>
+    <a href="{AFRIVAL_URL}" rel="noopener">afrival.ai</a>
     <a href="{DOI_URL}" rel="noopener">DOI {DOI_ID}</a>
     <a href="{REPO_URL}" rel="noopener">GitHub</a>
     <a href="{HF_URL}" rel="noopener">Hugging Face</a>
   </div>
 </nav>
 <header class="pp-head">
-<p class="pp-kind">Working paper <span>·</span> {DATE_LONG} <span>·</span> <a href="{DOI_URL}" style="color:inherit">DOI {DOI_ID}</a></p>
+<p class="pp-kicker"><a class="pp-datum" href="{AFRIVAL_URL}">{DATUM_SVG}<span>AfriVal</span></a><span class="sep">·</span><span>Working paper (v{VERSION})</span><span class="sep">·</span><span>{DATE_LONG}</span><span class="sep">·</span><a href="{DOI_URL}" style="color:inherit">DOI {DOI_ID}</a></p>
 <h1 class="pp-title">{E(TITLE)}</h1>
 <p class="pp-sub">{E(SUBTITLE)}</p>
 <p class="pp-author"><b>Njenga Kariuki</b></p>
-<p class="pp-aff">Independent <span>·</span> <a href="https://njenga.ai/">njenga.ai</a> <span>·</span> ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> <span>·</span> <span class="sel">hello@afrival.ai</span></p>
-<p class="pp-meta">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/"><i>Africa’s Hidden AI Bottleneck</i></a>, njenga.ai. Archive: <a href="{DOI_URL}">doi.org/{DOI_ID}</a> · <a href="{REPO_URL}">GitHub</a> · <a href="{HF_URL}">Hugging Face</a>. Code: MIT. Open data &amp; text: CC BY 4.0.</p>
+<p class="pp-aff">Independent <span class="sep">·</span> <a href="{AFRIVAL_URL}">afrival.ai</a> <span class="sep">·</span> <a href="https://njenga.ai/">njenga.ai</a> <span class="sep">·</span> ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> <span class="sep">·</span> <span class="sel">hello@afrival.ai</span></p>
+<p class="pp-meta">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/"><i>Africa’s Hidden AI Bottleneck</i></a>. Archive: <a href="{DOI_URL}">doi.org/{DOI_ID}</a> · <a href="{REPO_URL}">github.com/afrival/afrival-study-2026</a> · <a href="{HF_URL}">huggingface.co/datasets/AfriVal/afrival-study-2026</a>. Code: MIT. Open data &amp; text: CC BY 4.0.</p>
 </header>
 <section class="pp-abs" aria-labelledby="abs-h"><h2 id="abs-h">Abstract</h2>{abstract}</section>
 <nav class="pp-toc" aria-label="Contents"><span class="pp-toc-k">Contents</span><ol>{toc_html}</ol></nav>
@@ -804,6 +867,7 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
 </body>
 </html>
 '''
+    verify_anchors(full_html)
 
     # Clean standalone Markdown with rendered GFM tables & numbered citations
     md_out = md
@@ -813,7 +877,6 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
         lambda m: "[" + ", ".join(str(idx_map[k.strip().lstrip("@")]) for k in re.split(r"[;,\s]+", m.group(1)) if k.strip()) + "]",
         md_out,
     )
-    caps = paper_caps(D)
     for k, num in nums.items():
         clean_cap = re.sub(r"<[^>]+>", "", caps[num])
         md_out = md_out.replace(f"[[FIG:{k}]]", f"*[Figure {num}. {clean_cap}]*")
@@ -821,12 +884,18 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
         md_out = md_out.replace(f"[[TABLE:{k}]]", tmd.strip())
     md_out = md_out.replace("[[REFS]]", refs_md)
     md_out = re.sub(r"\s*\{[^}]+\}", "", md_out)
+    # Convert Pandoc superscript/subscript syntax to GFM-safe Unicode / HTML (prevents ~ir~ strikethrough in GFM)
+    md_out = md_out.replace("^3^", "³").replace("^1^", "¹")
+    md_out = re.sub(r"~([a-zA-Z0-9]+)~", r"<sub>\1</sub>", md_out)
     md_header = (
         f"---\n"
         f'title: "{TITLE}: {SUBTITLE}"\n'
+        f'version: "{VERSION}"\n'
         f'author: "Njenga Kariuki"\n'
         f'orcid: "0009-0003-8191-2625"\n'
-        f'date: "{DATE_ISO}"\n'
+        f'date: "{DATE_MODIFIED}"\n'
+        f'date_published: "{DATE_PUBLISHED}"\n'
+        f'project_url: "{AFRIVAL_URL}"\n'
         f'url: "{PAPER_URL}"\n'
         f'pdf_url: "{PDF_URL}"\n'
         f'doi: "{DOI_ID}"\n'
@@ -838,16 +907,32 @@ def build(D: dict) -> tuple[str, str, int, list[str]]:
         f"---\n\n"
         f"# {TITLE}\n\n"
         f"*{SUBTITLE}*\n\n"
-        f"**Njenga Kariuki** · Independent · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · hello@afrival.ai  \n"
-        f"Working paper · {DATE_LONG} · [DOI {DOI_ID}]({DOI_URL}) · Companion essay: [*{ESSAY_TITLE}*]({ESSAY_URL}), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub]({REPO_URL}) · [Hugging Face]({HF_URL})\n\n---\n\n"
+        f"**Njenga Kariuki** · Independent · [afrival.ai]({AFRIVAL_URL}) · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · hello@afrival.ai  \n"
+        f"Working paper (v{VERSION}) · {DATE_LONG} · [DOI {DOI_ID}]({DOI_URL}) · Companion essay: [*{ESSAY_TITLE}*]({ESSAY_URL}), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub]({REPO_URL}) · [Hugging Face]({HF_URL})\n\n---\n\n"
     )
     words = md_render.count_words(md)
     return full_html, md_header + md_out.strip() + "\n", words, order
 
 
+def _pdf_page_count(pdf_path: pathlib.Path) -> int | None:
+    try:
+        out = subprocess.run(["pdfinfo", str(pdf_path)], capture_output=True, text=True, check=False).stdout
+        m = re.search(r"Pages:\s+(\d+)", out)
+        return int(m.group(1)) if m else None
+    except Exception:
+        return None
+
+
 def main() -> None:
     D = pub_data.load()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Copy static self-hosted SIL OFL fonts beside output HTML for 100% offline rendering
+    fonts_out = OUT_DIR / "fonts"
+    fonts_out.mkdir(parents=True, exist_ok=True)
+    for fn in FONTS_SRC.iterdir():
+        if fn.is_file():
+            shutil.copy2(fn, fonts_out / fn.name)
+
     full_html, full_md, words, order = build(D)
 
     hp = OUT_DIR / f"{OUT_STEM}.html"
@@ -873,13 +958,18 @@ def main() -> None:
             check=False,
         )
         if res.returncode == 0 and pp.is_file() and pp.stat().st_size > 0:
-            pdf_note = f"{pp.stat().st_size / 1024:.1f} KB"
+            n_pages = _pdf_page_count(pp)
+            if n_pages:
+                # Patch exact PDF page count into web nav link (invisible in @media print)
+                full_html, _, _, _ = build(D, page_count_placeholder=f"PDF ({n_pages} pp.)")
+                hp.write_text(full_html, encoding="utf-8")
+            pdf_note = f"{pp.stat().st_size / 1024:.1f} KB, {n_pages or '?'} pp."
         else:
             pdf_note = f"FAILED rc={res.returncode}: {res.stderr[:160]}"
     print(
-        f"Built Working Paper ({words:,} words, {len(order)} refs) -> "
-        f"{hp.name} ({hp.stat().st_size/1024:.1f} KB), "
-        f"{mp.name} ({mp.stat().st_size/1024:.1f} KB), "
+        f"Built Working Paper v{VERSION} ({words:,} words, {len(order)} refs) -> "
+        f"{hp.name} ({hp.stat().st_size / 1024:.1f} KB), "
+        f"{mp.name} ({mp.stat().st_size / 1024:.1f} KB), "
         f"{pp.name} ({pdf_note})"
     )
 

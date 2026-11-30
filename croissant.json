@@ -10,7 +10,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
   "description": "Open evaluation tasks (54 multi-turn text tasks, 45 outbound notices), open-split transcripts and grades, 7,977 calibrated fluency-audit reader ratings, 10-language speech recognition WER/NER results on 956 real native recordings, 460-row grounding provenance ledger, pre-run SHA-256 freeze manifests, and adaptation study artifacts across 28 AI models and 6 African economic sectors. Contamination canary: AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "datePublished": "2026-11-29",
   "dateModified": "2026-11-30",
   "url": "https://github.com/afrival/afrival-study-2026",
@@ -219,8 +219,8 @@
       "name": "paper/afrival-working-paper-2026.pdf",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/paper/afrival-working-paper-2026.pdf",
       "encodingFormat": "application/pdf",
-      "contentSize": "1878069 B",
-      "sha256": "d26d22e0a627960d15d34e5f7323d545fd540a8718c83550f59d2c4205cde603"
+      "contentSize": "1488677 B",
+      "sha256": "82aaef6c3ff6514f870f12d0e5b740b218182f2411c2b8fd52cd5c1c675be3ae"
     },
     {
       "@type": "cr:FileObject",

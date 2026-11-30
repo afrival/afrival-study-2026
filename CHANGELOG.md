@@ -2,6 +2,13 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
+## [1.1.1] — 2026-11-30
+
+### Changed
+- **Working Paper v1.1 (20 pages, 29 verified references):** Upgraded `paper/afrival-working-paper-2026.{pdf,html,md}` to Working Paper v1.1 with a dedicated grayscale-safe *The Line 2.0* vector figure engine (`code/src/paper_figs.py`, 7 figures including the 28-Model Field Plate and 2D Cost–Reliability Frontier), self-hosted SIL OFL fonts (`code/src/fonts/`, `paper/fonts/`) removing all third-party font CDN requests, primary references for CISPO, GSPO, and GEPA, expanded Equal-Rules methodology (§3), channel-routing synthesis (§4.6), direct-audio latency and cross-border data-transfer guidance (§4.5, §5.5, §7), role-separated AfriVal 1.0 governance (§8), and full SHA-256 pre-run freeze digests (Appendix E). Zero changes to any pre-run frozen artifact or underlying data.
+
+---
+
 ## [1.1.0] — 2026-11-30
 
 ### Added

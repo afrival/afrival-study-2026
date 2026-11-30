@@ -82,7 +82,7 @@ Zero third-party audio is redistributed. All metrics cover **956 speaker-disjoin
 
 ## 7. Protocol, Scoring & Publication Builders (`code/` & `paper/`)
 
-- **Runnable offline:** `code/runtime.py`, `code/work_protocol.py` **[FROZEN]**, `code/channels.py`, `code/langid.py` + `code/data/langid_profiles_v1.json`, `code/desks.py`, `code/stats.py`, `code/build_working_paper.py`, `code/build_part2_essay.py`, and `code/src/*`.
+- **Runnable offline:** `code/runtime.py`, `code/work_protocol.py` **[FROZEN]**, `code/channels.py`, `code/langid.py` + `code/data/langid_profiles_v1.json`, `code/desks.py`, `code/stats.py`, `code/build_working_paper.py`, `code/build_part2_essay.py`, and `code/src/*` (including `paper_figs.py` and self-hosted SIL OFL `fonts/`).
 - **Archived provenance:** `code/scoring.py` and `code/build_facts_part2.py` (originally aggregated private split transcripts into `data/facts_part2.json`).
-- `paper/`: Final 19-page working paper (`afrival-working-paper-2026.pdf`, `.html`, `.md`).
+- `paper/`: Working paper v1.1, 20 pages (`afrival-working-paper-2026.pdf`, `.html`, `.md`, plus offline `fonts/`).
 - `assets/field-plate-28-models.png`: Archival 2× Retina 28-Model Field Plate visual summary.
