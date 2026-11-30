@@ -22,6 +22,8 @@ Open replication kit, evaluation harnesses, open-split tasks/transcripts/grades,
 
 ## Key Empirical Findings (Computed Strictly from Stored Transcripts)
 
+![None of the 28 AI models tested passed all four tests under African working conditions](assets/field-plate-28-models.png)
+
 Across **28 language models** (16 closed, 12 open-weight), **6 African economic sectors** (mobile money, primary health, farming, public services, education, small-business trade), **10 countries**, **10 languages** (Swahili, Hausa, Yoruba, Igbo, isiZulu, Kinyarwanda, Amharic, plus English, French, and Arabic), and **4 delivery channels** (chat, SMS, USSD, phone calls):
 
 | Dimension | Scope | Headline Result |
@@ -40,6 +42,7 @@ Across **28 language models** (16 closed, 12 open-weight), **6 African economic 
 
 ```text
 .
+├── assets/                    # Canonical 28-Model Field Plate archival PNG (field-plate-28-models.png)
 ├── paper/                     # Working paper (afrival-working-paper-2026.pdf, .html, .md)
 ├── data/                      # Canonical facts_part2.json, afrival_v1_results.json,
 │                              #   study1_final_analysis.json, grounding_provenance.json (460 rules + errata),
