@@ -638,7 +638,7 @@ def verify_anchors(html_s: str) -> None:
         assert req in ids, f"Required external anchor missing: #{req}"
 
 
-def build(D: dict, page_count_placeholder: str = f"PDF ({DEFAULT_PAGE_COUNT} pp.)") -> tuple[str, str, int, list[str]]:
+def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, list[str]]:
     # Unify canonical display name with facts_part2.json and Inkling 2 Small without mutating shared essay loader
     if "ink2m" in D.get("by", {}):
         D["by"]["ink2m"]["name"] = "Inkling 2 Mini"
@@ -959,10 +959,6 @@ def main() -> None:
         )
         if res.returncode == 0 and pp.is_file() and pp.stat().st_size > 0:
             n_pages = _pdf_page_count(pp)
-            if n_pages:
-                # Patch exact PDF page count into web nav link (invisible in @media print)
-                full_html, _, _, _ = build(D, page_count_placeholder=f"PDF ({n_pages} pp.)")
-                hp.write_text(full_html, encoding="utf-8")
             pdf_note = f"{pp.stat().st_size / 1024:.1f} KB, {n_pages or '?'} pp."
         else:
             pdf_note = f"FAILED rc={res.returncode}: {res.stderr[:160]}"

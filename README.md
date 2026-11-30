@@ -1,13 +1,13 @@
 # Stress-Testing Frontier AI for Africa (2026)
 
-Open replication kit, verification suite, open evaluation tasks, trajectories, reader-panel ratings, and 20-page working paper (v1.1) for **AfriVal's 28-model empirical study** across African languages, channels, voice, and low-cost adaptation.
+Open replication kit, verification suite, open evaluation tasks, trajectories, reader-panel ratings, and working paper for **AfriVal's 28-model empirical study** across African languages, channels, voice, and low-cost adaptation.
 
 [![Verify](https://github.com/afrival/afrival-study-2026/actions/workflows/verify.yml/badge.svg)](https://github.com/afrival/afrival-study-2026/actions/workflows/verify.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24658654-A85600?style=flat-square)](https://doi.org/10.5281/zenodo.24658654)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-111316?style=flat-square)](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-3C3F45?style=flat-square)](LICENSE)
 
-[**afrival.ai**](https://afrival.ai) · [**Essay**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/) · [**Working Paper (v1.1, 20 pp. PDF)**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/afrival-working-paper-2026.pdf) · [**HTML Paper**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/) · [**Hugging Face Dataset**](https://huggingface.co/datasets/AfriVal/afrival-study-2026) · [**Changelog & Errata**](CHANGELOG.md)
+[**afrival.ai**](https://afrival.ai) · [**Essay**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/) · [**Working Paper (PDF)**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/afrival-working-paper-2026.pdf) · [**HTML Paper**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/) · [**Hugging Face Dataset**](https://huggingface.co/datasets/AfriVal/afrival-study-2026) · [**Changelog & Errata**](CHANGELOG.md)
 
 ![1 of 28 AI models passed all three tests under African working conditions. The one that passed text, local language, and phone calls was too slow for USSD.](assets/field-plate-28-models.png)
 
@@ -65,7 +65,7 @@ Full schemas, frozen-file provenance notes, and runnable-vs-archived script dist
 ├── DATA_DICTIONARY.md         # Complete schema guide & frozen-artifact provenance
 ├── CHANGELOG.md               # Public version history & post-freeze errata / sensitivity ledger
 ├── CONTRIBUTING.md            # Erratum reporting, open-set evaluation & AfriVal 1.0 collaboration
-├── paper/                     # 20-page working paper v1.1 (afrival-working-paper-2026.pdf, .html, .md + fonts/)
+├── paper/                     # Working paper v1.1 (afrival-working-paper-2026.pdf, .html, .md + fonts/)
 ├── data/                      # Canonical facts_part2.json, afrival_v1_results.json, adaptation analysis,
 │                              #   460-rule grounding provenance, SHA-256 freeze manifests, & top-3 miss audits
 ├── open_tasks/                # 54 open Work tasks, 45 open Localize notices, & all 16,123 open-split rows
