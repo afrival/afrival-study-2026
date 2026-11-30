@@ -9,7 +9,7 @@ Open replication kit, verification suite, open evaluation tasks, trajectories, r
 
 [**afrival.ai**](https://afrival.ai) · [**Essay**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/) · [**Working Paper (v1.1, 20 pp. PDF)**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/afrival-working-paper-2026.pdf) · [**HTML Paper**](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/) · [**Hugging Face Dataset**](https://huggingface.co/datasets/AfriVal/afrival-study-2026) · [**Changelog & Errata**](CHANGELOG.md)
 
-![None of the 28 AI models tested passed all four tests under African working conditions](assets/field-plate-28-models.png)
+![1 of 28 AI models passed all three tests under African working conditions. The one that passed text, local language, and phone calls was too slow for USSD.](assets/field-plate-28-models.png)
 
 ---
 
@@ -45,7 +45,7 @@ Across **28 models** (16 closed, 12 open-weight), **10 languages**, **10 countri
 |---|---|---|
 | **Multi-turn text tasks** | 180 private tasks × 3 runs (`pass^3`) | Top model (`Gemini 4 Neon`) passes **98.3%**; **9 of 28** clear 80% and **5 of 28** clear 90%; **0 of 12** open-weight models clear 80%. |
 | **Language fluency audit** | 45 tasks in Amharic, Yoruba, Kinyarwanda (7-maker calibrated panel, `7,977` votes) | Automated checks pass clinical inversions and gibberish. `Muse Ember` falls **40 → 3** (`88.9% → 6.7%`, 0 Yoruba, 0 Kinyarwanda); `Qwen3.8 27B` falls **20 → 0**. |
-| **Weakest-link floor** | Minimum across text tasks, 90 outbound notices, 35 phone calls | Only **1 of 28** models (`Gemini 4 Neon`, floor **91.1%**) clears 80% across all three; **23 of 28** fall below 50%. |
+| **Weakest-link floor** | Minimum across text tasks, 90 outbound notices, 35 phone calls | **1 of 28** models (`Gemini 4 Neon`, floor **91.1%**) clears 80% across all three; **23 of 28** fall below 50%. |
 | **Speech recognition (`Hear`)** | 956 real native recordings across 10 languages | `Whisper large-v3` misses **91%–100% WER** in Hausa, Yoruba, and Amharic; best commercial STTs still hit **19%–29% WER** and **14%–36% number error rate** across African languages. |
 | **Phone-call tasks** | 35 noisy Hausa & Swahili calls × 52 configs × 3 runs | Strong models lose **34 to 57 points** when typed tasks arrive via speech-to-text transcripts; **12 of 12** local open voice stacks score **0.0%**. Direct-audio models beat their own STT pipelines by **11 to 29 points**. |
 | **Channel economics & USSD latency** | GSM-7 / UCS-2 SMS billing + per-screen USSD wait | Carrier fees are **83%–98%** of SMS cost for low-cost models. `Gemini 4 Neon` takes a median **12.7s per USSD screen** (typical gateways time out at 10–15s); 5 of 13 models clearing 70% exceed 10s/screen. |

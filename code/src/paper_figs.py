@@ -153,7 +153,7 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     s3 = sum(1 for m in models if m["typed"] >= 80.0 and m["notices"] >= 80.0 and m["calls"] >= 80.0)
     s4 = sum(1 for m in models if m["typed"] >= 80.0 and m["notices"] >= 80.0 and m["calls"] >= 80.0 and m["ussd"] <= 10.0)
 
-    W, H = 960, 504
+    W, H = 960, 510
     x_lbl = 6
     x0 = 158
     cw = 23.0
@@ -179,7 +179,8 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     rgap = 7
     y_r2 = y_r1 + rh + rgap
     y_r3 = y_r2 + rh + rgap
-    y_r4 = y_r3 + rh + rgap
+    y_div_u = y_r3 + rh + 6.5
+    y_r4 = y_r3 + rh + rgap + 6
     y_cost_top = y_r4 + rh + 14
     cost_h = 34
     y_cost_bot = y_cost_top + cost_h
@@ -187,8 +188,8 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
 
     parts = [
         f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f1-t f1-d" xmlns="http://www.w3.org/2000/svg">',
-        f'<title id="f1-t">28-Model Field Plate across four operational tests</title>',
-        f'<desc id="f1-d">Matrix of 16 closed and 12 open-weight AI models across Global AA rank, 180 text tasks, 90 local-language notices, 35 phone-call tasks, median USSD screen speed, and log model cost per 1,000 tasks. Survivors drop 9 to 4 to 1 to 0 of 28.</desc>',
+        f'<title id="f1-t">28-Model Field Plate across three accuracy tests and USSD speed</title>',
+        f'<desc id="f1-d">Matrix of 16 closed and 12 open-weight AI models across Global AA rank, 180 text tasks, 90 local-language notices, 35 phone-call tasks, median USSD screen speed, and log model cost per 1,000 tasks. Survivors drop 9 to 4 to 1 across tests 1 to 3, and 0 of 28 also stay within 10 seconds on USSD.</desc>',
         hatch_defs("f1"),
         f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
     ]
@@ -204,6 +205,8 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     # Vertical dashed split between closed and open
     x_mid = (x_c_end + x_o_start) / 2
     parts.append(f'<line x1="{x_mid:.1f}" y1="{y_aa}" x2="{x_mid:.1f}" y2="{y_cost_bot + 14}" stroke="{RULE_S}" stroke-width="1" stroke-dasharray="3,3"/>')
+    # Horizontal dashed split separating the 3 accuracy tests from the added USSD speed limit
+    parts.append(f'<line x1="{x_lbl}" y1="{y_div_u:.1f}" x2="{W - 6}" y2="{y_div_u:.1f}" stroke="{RULE_S}" stroke-width="1" stroke-dasharray="3,3"/>')
 
     # Right-hand STILL STANDING header
     parts.append(f'<text x="{x_stand}" y="{y_hdr}" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{INK3}" letter-spacing="0.04em">STILL STANDING</text>')
@@ -230,7 +233,7 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     row_label(y_r1, rh, "1. Text tasks", "180 tasks · automated only")
     row_label(y_r2, rh, "2. Local language", "90 notices: am, yo, rw")
     row_label(y_r3, rh, "3. Phone calls", "35 noisy calls: ha, sw")
-    row_label(y_r4, rh, "4. USSD speed", "median s/screen (hides scr. 2)")
+    row_label(y_r4, rh, "+ USSD speed", "median s/screen (hides scr. 2)")
     parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 14}" font-family="{FONT_SANS}" font-size="10.5" font-weight="600" fill="{INK}">Model cost / 1k</text>')
     parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 26}" font-family="{FONT_SANS}" font-size="9" fill="{INK3}">US$ API only, log scale</text>')
 
@@ -308,15 +311,15 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     )
     parts.append(
         f'<text x="{col_x[0]:.1f}" y="{y_cost_bot + 25:.1f}" font-family="{FONT_SANS}" font-size="8.8" font-weight="600" fill="{INK}">'
-        f'▲ Sole model passing tests 1–3 (fails test 4 at 12.7 s)</text>'
+        f'▲ Sole model passing tests 1–3 (12.7 s on USSD, over 10 s limit)</text>'
     )
 
     # Right-hand STILL STANDING counts
     for y_row, cnt, sub, is_zero in (
         (y_r1, s1, "passed test 1", False),
         (y_r2, s2, "passed tests 1–2", False),
-        (y_r3, s3, "passed tests 1–3", False),
-        (y_r4, s4, "passed all four", True),
+        (y_r3, s3, "passed all 3", False),
+        (y_r4, s4, "also ≤10s on USSD", True),
     ):
         num_c = AMBER if is_zero else INK
         parts.append(

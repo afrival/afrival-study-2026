@@ -157,13 +157,13 @@ def _rows_spec(n_ranked: int) -> list[tuple[str, str, list[str], float, float, s
         ("work", "1. Text tasks", ["180 tasks: chat, SMS, USSD"], 178.0, 44.0, "pct"),
         ("notices", "2. Local language", ["90 SMS notices in Amharic,", "Yoruba, and Kinyarwanda"], 227.0, 44.0, "pct"),
         ("spoken", "3. Phone calls", ["35 noisy calls: Hausa, Swahili"], 276.0, 44.0, "pct"),
-        ("ussd", "4. USSD speed", ["median seconds per screen"], 325.0, 42.0, "ussd"),
-        ("cost", "Cost per 1,000 tasks", ["model fees in US$, log scale"], 372.0, 44.0, "cost"),
+        ("ussd", "+ USSD speed", ["median seconds per screen"], 331.0, 42.0, "ussd"),
+        ("cost", "Cost per 1,000 tasks", ["model fees in US$, log scale"], 378.0, 44.0, "cost"),
     ]
 
 
 def _build_split_svgs(S: dict) -> tuple[str, str]:
-    """Build matched-height Left Row-Label SVG (182x436) and Right 28-Model Data SVG (978x436).
+    """Build matched-height Left Row-Label SVG (182x444) and Right 28-Model Data SVG (978x444).
 
     On desktop (>760px), the two sit flush side by side as one seamless 1160px graphic.
     On phones (<=760px), the Left SVG stays `position: sticky; left: 0` while the Right SVG scrolls smoothly!
@@ -174,7 +174,7 @@ def _build_split_svgs(S: dict) -> tuple[str, str]:
     n_all = S["n_all"]
     rows_spec = _rows_spec(S["n_ranked"])
 
-    H = 438
+    H = 444
     LW = 182
     RW = 978
     right_w = 118.0
@@ -186,6 +186,7 @@ def _build_split_svgs(S: dict) -> tuple[str, str]:
 
     # --- Left Rail SVG (row titles & subtitles only) ---
     lsvg = [f'<svg class="fp-svg-left" viewBox="0 0 {LW} {H}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">']
+    lsvg.append(f'<line x1="0" y1="325.5" x2="{LW}" y2="325.5" stroke="#d9d7d0" stroke-width="1" stroke-dasharray="3 3"/>')
     for _, title, subs, y0, rh, _ in rows_spec:
         ty = y0 + rh * 0.44 if len(subs) == 1 else y0 + rh * 0.30
         lsvg.append(f'<text x="0" y="{ty:.1f}" class="m-rl" fill="#0b0b0a">{E(title)}</text>')
@@ -197,8 +198,8 @@ def _build_split_svgs(S: dict) -> tuple[str, str]:
     y_hdr = 138.0
     rsvg = [
         f'<svg class="fp-svg-right" viewBox="0 0 {RW} {H}" role="img" aria-labelledby="fp-title fp-desc" xmlns="http://www.w3.org/2000/svg">',
-        f'<title id="fp-title">{n_all} AI models on four tests under African working conditions</title>',
-        f'<desc id="fp-desc">Matrix of 16 closed and 12 open-weight AI models across Global leaderboard rank, Text tasks, Local language, Phone calls, USSD speed, and Cost per 1,000 tasks. Cumulative survivors: {still["work"]} passed test 1, {still["notices"]} passed tests 1–2, {still["spoken"]} passed tests 1–3 ({E(hero["name"])}), and {still["ussd"]} passed all four.</desc>',
+        f'<title id="fp-title">{n_all} AI models on three tests and USSD speed under African working conditions</title>',
+        f'<desc id="fp-desc">Matrix of 16 closed and 12 open-weight AI models across Global leaderboard rank, Text tasks, Local language, Phone calls, USSD speed, and Cost per 1,000 tasks. Cumulative survivors: {still["work"]} passed test 1, {still["notices"]} passed tests 1–2, {still["spoken"]} passed all 3 ({E(hero["name"])}), and {still["ussd"]} also stayed within 10s on USSD.</desc>',
     ]
 
     rsvg.append(f'<line x1="{col_x(0):.1f}" y1="22" x2="{col_x(15)+cw-3:.1f}" y2="22" stroke="#0b0b0a" stroke-width="1.5"/>')
@@ -223,17 +224,18 @@ def _build_split_svgs(S: dict) -> tuple[str, str]:
             f'class="m-col" data-col="{i}" font-weight="{wt}" fill="{col}">{E(m["name"])}</text>'
         )
         if m["tag"] == hero["tag"]:
-            rsvg.append(f'<rect x="{col_x(i)-2:.1f}" y="140" width="{cw+1:.1f}" height="280" fill="none" stroke="#174d99" stroke-width="1.75" rx="2.5"/>')
-            rsvg.append(f'<text x="{col_x(i):.1f}" y="432" class="m-tiny-b" fill="#174d99">▲ THE ONLY MODEL TO PASS TESTS 1–3</text>')
+            rsvg.append(f'<rect x="{col_x(i)-2:.1f}" y="140" width="{cw+1:.1f}" height="286" fill="none" stroke="#174d99" stroke-width="1.75" rx="2.5"/>')
+            rsvg.append(f'<text x="{col_x(i):.1f}" y="438" class="m-tiny-b" fill="#174d99">▲ THE ONLY MODEL TO PASS TESTS 1–3</text>')
 
     div_x = col_x(16) - gap_group * 0.5
-    rsvg.append(f'<line x1="{div_x:.1f}" y1="142" x2="{div_x:.1f}" y2="418" stroke="#d9d7d0" stroke-width="1" stroke-dasharray="3 3"/>')
+    rsvg.append(f'<line x1="{div_x:.1f}" y1="142" x2="{div_x:.1f}" y2="424" stroke="#d9d7d0" stroke-width="1" stroke-dasharray="3 3"/>')
+    rsvg.append(f'<line x1="0" y1="325.5" x2="{RW}" y2="325.5" stroke="#d9d7d0" stroke-width="1" stroke-dasharray="3 3"/>')
 
     funnel_sub = {
         "work": "passed test 1",
         "notices": "passed tests 1–2",
-        "spoken": "passed tests 1–3",
-        "ussd": "passed all four",
+        "spoken": "passed all 3",
+        "ussd": "also ≤10s on USSD",
     }
 
     for key, _, _, y0, rh, kind in rows_spec:
@@ -309,7 +311,7 @@ def _legend_html() -> str:
         f'<span class="fp-lg-i"><i style="background:{C_FAIL00[0]}"></i>under 20</span>'
         '</div>'
         '<div class="fp-lg-grp">'
-        '<span class="fp-lg-k">TEST 4: SEC / SCREEN</span>'
+        '<span class="fp-lg-k">USSD SPEED: SEC / SCREEN</span>'
         f'<span class="fp-lg-i"><i style="background:{C_USSD_OK[0]}"></i>≤ 10s</span>'
         f'<span class="fp-lg-i"><i style="background:{C_USSD_15[0]}"></i>10–15s</span>'
         f'<span class="fp-lg-i"><i style="background:{C_USSD_HI[0]}"></i>&gt; 15s</span>'
@@ -370,7 +372,7 @@ def render_field_plate(D: dict, *, variant: str = "essay", download_href: str = 
     method_full = (
         f'Tests 1 and 3: share of tasks passed on all three runs. Test 2: share of notices scored 80+ by a validated panel of seven AI reader models, '
         f'adjusted for reader strictness; no native-speaker graders. Phone callers are synthetic voices on a noisy line. '
-        f'Test 4: timed from US endpoints with instant test systems. Rank: Artificial Analysis Intelligence Index v5.0.2, among the {n_ranked} of these models it scores. '
+        f'USSD speed: timed from US endpoints with instant test systems. Rank: Artificial Analysis Intelligence Index v5.0.2, among the {n_ranked} of these models it scores. '
         f'Cost: model fees per 1,000 text tasks.'
     )
 
@@ -383,7 +385,7 @@ def render_field_plate(D: dict, *, variant: str = "essay", download_href: str = 
         out = f'''<figure class="fp-plate fp-essay" id="field-plate" data-variant="essay">
   <div class="fp-top">
     <div>
-      <h2 class="fp-h">None of the {n_all} models passed all four tests — even the lone survivor was too slow for USSD.</h2>
+      <h2 class="fp-h">The one model that passed all three tests was too slow for USSD.</h2>
       <p class="fp-sub">Blue means a pass: at least 80% on tests 1–3, or 10 seconds or less per USSD screen.</p>
     </div>
     {dl_btn}
@@ -401,7 +403,7 @@ def render_field_plate(D: dict, *, variant: str = "essay", download_href: str = 
         out = f'''<figure class="fp-plate fp-share" data-variant="share">
   <div class="fp-top">
     <div>
-      <h2 class="fp-h"><span>None of the {n_all} AI models tested passed all four tests under African working conditions.</span> <span>Only one passed text, local language, and phone calls — and it was too slow for USSD.</span></h2>
+      <h2 class="fp-h"><span>1 of {n_all} AI models passed all three tests under African working conditions.</span> <span>The one that passed text, local language, and phone calls was too slow for USSD.</span></h2>
       <p class="fp-sub"><span>Everyday work from six sectors that drive African economies, in ten languages.</span> <span>Blue means a pass: at least 80% on tests 1–3, or 10 seconds or less per USSD screen.</span></p>
     </div>
   </div>
@@ -416,7 +418,7 @@ def render_field_plate(D: dict, *, variant: str = "essay", download_href: str = 
         out = f'''<figure class="fp-plate fp-social" data-variant="social">
   <div class="fp-top fp-top-soc">
     <div>
-      <h2 class="fp-h fp-h-soc">None of the {n_all} AI models tested passed all four African tests.<br>Only one passed text, language, and voice — and it took {hero["ussd"]:.1f}s on USSD.</h2>
+      <h2 class="fp-h fp-h-soc">1 of {n_all} AI models passed text, local language, and phone calls.<br>The one that did was too slow for USSD.</h2>
       <p class="fp-sub fp-sub-soc">Everyday work across 6 sectors and 10 languages. <b>Blue = pass</b> (≥ 80% on tests 1–3, or ≤ 10s/screen on USSD).</p>
     </div>
   </div>
@@ -589,8 +591,8 @@ FIELD_PLATE_CSS = r'''
     background: var(--paper);
     box-shadow: 6px 0 10px -7px rgba(11, 11, 10, 0.24);
   }
-  .fp-svg-left { width: 142px; height: 342px; }
-  .fp-svg-right { width: 763px; height: 342px; }
+  .fp-svg-left { width: 142px; height: 346px; }
+  .fp-svg-right { width: 763px; height: 346px; }
   .fp-notes { grid-template-columns: 1fr; gap: 10px; }
 }
 @media print {

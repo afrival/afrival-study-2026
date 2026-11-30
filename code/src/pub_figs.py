@@ -335,7 +335,7 @@ def fig_weakest(D: dict, num: int = 2, label: str = "Figure") -> str:
     return fig(
         num,
         f"{n} models, three measures",
-        f"Only one of {n} models held up on all three measures",
+        f"1 of {n} models held up on all three measures",
         "Each square is one model, grouped by its weakest result across text tasks, outbound notices and phone calls.",
         plate,
         cap,

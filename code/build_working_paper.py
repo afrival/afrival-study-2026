@@ -42,10 +42,10 @@ REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=3"
+OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=4"
 PAPER_META_DESC = (
-    "Empirical study of 28 frontier and open-weight models in Africa: "
-    "one clears 80% on text, language, and voice; 23 fall below 50%; none meets USSD timeouts."
+    "Empirical study of 28 AI models in Africa: "
+    "1 of 28 clears 80% on text, language, and voice (23 fall below 50%), and is too slow for USSD."
 )
 DATE_PUBLISHED = "2026-11-29"
 DATE_MODIFIED = "2026-11-30"
@@ -544,10 +544,10 @@ def paper_caps(D: dict) -> dict[int, str]:
     n_ussd = sum(1 for m in D["models"] if m["typed"] >= 70)
     return {
         1: (
-            "All 28 models (16 closed, 12 open-weight) across the four operational constraints, ordered within each cohort by weakest result across tests 1–3, "
+            "All 28 models (16 closed, 12 open-weight) across the three accuracy measures and USSD screen speed, ordered within each cohort by weakest result across tests 1–3, "
             "with Artificial Analysis global rank (version 5.0.2, 25 scored models) above and log model API fee per 1,000 text tasks below. "
             "Dark gray and black cells pass the threshold (≥ 80% on tests 1–3; light gray marks ≤ 10 s on USSD); hatched amber cells mark collapse (< 20%) or USSD waits above 15 s. "
-            "Models passing each step drop from 9 to 4 to 1 to 0 of 28."
+            "Models passing each step drop from 9 to 4 to 1 across tests 1–3, and 0 of 28 also stay within 10 s on USSD."
         ),
         2: (
             "Tasks passed on all three runs, of the 45 text tasks in Amharic, Yoruba, and Kinyarwanda, on automated checks alone and after the reader-panel language audit "

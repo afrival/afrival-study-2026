@@ -219,8 +219,8 @@
       "name": "paper/afrival-working-paper-2026.pdf",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/paper/afrival-working-paper-2026.pdf",
       "encodingFormat": "application/pdf",
-      "contentSize": "1488677 B",
-      "sha256": "82aaef6c3ff6514f870f12d0e5b740b218182f2411c2b8fd52cd5c1c675be3ae"
+      "contentSize": "1511911 B",
+      "sha256": "bc5eec91408534c03fcd40ae963deb6e768946692acb21274ee9c1e4b44d53ab"
     },
     {
       "@type": "cr:FileObject",
@@ -228,8 +228,8 @@
       "name": "assets/field-plate-28-models.png",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/assets/field-plate-28-models.png",
       "encodingFormat": "image/png",
-      "contentSize": "593346 B",
-      "sha256": "7e93e914bd72567684f3807522c572608926f7a9ec2b46f16e5560fd5a9b39c8"
+      "contentSize": "595634 B",
+      "sha256": "5fd5406df9dcad821779b5135d1ce7812f77b8d120040927f052f11be9beb748"
     }
   ]
 }

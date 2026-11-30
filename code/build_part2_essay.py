@@ -38,10 +38,10 @@ REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png?v=3"
+OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png?v=4"
 OG_ALT = (
     "Title card for the essay Stress-Testing Frontier AI for Africa by Njenga Kariuki, November 2026. "
-    "Only 1 of 28 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. 23 fell below 50%."
+    "1 of 28 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. 23 fell below 50%."
 )
 DATE_ISO = "2026-11-29"
 DATE_LONG = "29 November 2026"
@@ -66,12 +66,12 @@ ARTICLE_TAGS = [
     "RLVR fine-tuning",
 ]
 STANDFIRST = (
-    "Only 1 of 28 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. "
+    "1 of 28 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. "
     "23 fell below 50%. Across six African economic sectors, ten languages, and four channels, this is what US$1,500 of independent "
     "testing and targeted post-training shows — and what a benchmark people can trust would take."
 )
 META_DESC = (
-    "Only 1 of 28 frontier and open AI models cleared 80% across what African work requires: "
+    "1 of 28 frontier and open AI models cleared 80% across what African work requires: "
     "text, local languages, and phone calls. 23 fell below 50%."
 )
 BRIEF_KICKER = "The findings in brief · 28 AI models tested across 10 languages and 4 channels"
@@ -575,7 +575,7 @@ def build_markdown(D: dict, words: int, minutes: int) -> str:
     ))
     fig_notes = {
         "language": "*[Figure 1: Language audit on 45 text tasks in Amharic, Yoruba and Kinyarwanda — exact 3-run calibrated counts: Gemini 4 Neon 45 → 38, Claude Fable 5.2 44 → 38, Muse Ember 40 → 3, DeepSeek V4.1 Flash 33 → 12, Kimi K3.1 Pro 30 → 10, Qwen3.8 27B 20 → 0.]*",
-        "weakest": "*[Figure 2: Only 1 of 28 models (Gemini 4 Neon, weakest 91%) cleared 80% on all three measures; 4 landed between 51% and 73%; 23 fell below 50% on at least one.]*",
+        "weakest": "*[Figure 2: 1 of 28 models (Gemini 4 Neon, weakest 91%) cleared 80% on all three measures; 4 landed between 51% and 73%; 23 fell below 50% on at least one.]*",
         "ranks": "*[Figure 3: Global rankings shift on African work — Artificial Analysis Intelligence Index vs. 180 text tasks (n = 25, Spearman ρ = 0.67). GPT-6.2 Astra: 2nd → 14th; Claude Sonnet 5.5: 7th → 17th; Muse Ember: 14th → 4th=; Muse Wonder: 11th → 4th=.]*",
         "speech": "*[Figure 4: Word error rate on 956 real native recordings across 10 languages — best system tested vs. Whisper large-v3.]*",
         "phone": "*[Figure 5: 35 phone-call tasks in Hausa and Swahili — direct audio beats transcripts by 11–29 pts on all 4 audio-capable models; strong transcript-route models drop 34–57 pts vs. the same 35 tasks in text.]*",
@@ -617,12 +617,12 @@ def build_markdown(D: dict, words: int, minutes: int) -> str:
         f"# {TITLE}\n\n"
         f"*Essay · Njenga Kariuki · {DATE_LONG} · Part 2 of [Africa's Hidden AI Bottleneck](https://njenga.ai/writing/africa-ai-bottleneck/) · {minutes} min read ({words:,} words)*\n\n"
         f"> {STANDFIRST}\n\n"
-        f"![None of the 28 AI models tested passed all four tests under African working conditions]({CANONICAL}field-plate-28-models.png)\n\n"
-        f"**The 28-model field plate · Cumulative survival across four African tests (≥ 80% on tests 1–3; ≤ 10s/screen on USSD)**\n"
+        f"![1 of 28 AI models passed all three tests under African working conditions. The one that passed text, local language, and phone calls was too slow for USSD.]({CANONICAL}field-plate-28-models.png)\n\n"
+        f"**The 28-model field plate · Cumulative survival across three African tests and USSD speed (≥ 80% on tests 1–3; ≤ 10s/screen on USSD)**\n"
         "- **Test 1 — Text tasks (180 tasks: chat, SMS, USSD):** **9 of 28** models passed at ≥ 80% (5 passed ≥ 90% before language grading; best: Gemini 4 Neon at 98%).\n"
         "- **+ Test 2 — Local language (90 SMS notices in Amharic, Yoruba, and Kinyarwanda):** **4 of 28** still standing. Muse Ember passed 90% of text tasks at US$1.64/1k but fell to 23% on local language (40 → 3 on the 45-task language audit; one passing reply addressed a pregnant woman as “not pregnant”).\n"
-        "- **+ Test 3 — Phone calls (35 noisy calls in Hausa and Swahili):** **1 of 28** still standing (Gemini 4 Neon: 98% text, 91% local language, 91% phone calls). 23 of 28 fell below 50% on at least one of tests 1–3; **0 of 12** open-weight models passed any of tests 1–3. Strong transcript-route models dropped 34–57 pts vs. text.\n"
-        "- **+ Test 4 — USSD speed (≤ 10s median per screen):** **0 of 28** passed all four. Gemini 4 Neon took a median 12.7s/screen before any network delay (operators typically drop at 10–15s). **The right architecture is a router, not one model.**\n"
+        "- **+ Test 3 — Phone calls (35 noisy calls in Hausa and Swahili):** **1 of 28** passed all 3 (Gemini 4 Neon: 98% text, 91% local language, 91% phone calls). 23 of 28 fell below 50% on at least one of tests 1–3; **0 of 12** open-weight models passed any of tests 1–3. Strong transcript-route models dropped 34–57 pts vs. text.\n"
+        "- **+ USSD speed (≤ 10s median per screen):** **0 of 28** also stayed within 10s on USSD. Gemini 4 Neon took a median 12.7s/screen before any network delay (operators typically drop at 10–15s). **The right architecture is a router, not one model.**\n"
         "- **Post-training:** US$9.38 of on-policy RL lifted a 3.4B-active open model (Inkling-2-Mini) from 47% → 70% on text workflows (74% with optimized prompt), beating an untuned 27B model (62%), while local-language fluency did not move.\n\n---\n\n"
     )
     footer = (
