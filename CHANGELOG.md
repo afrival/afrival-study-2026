@@ -2,6 +2,14 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
+## [Unreleased] — 2026-12-01
+
+### Added
+- **Results sheets for model makers (`maker-sheets/`):** One sheet for each of the 12 model makers, in the same form for all 12: how each model was called (version, endpoint and reasoning setting, from the frozen roster) and what it scored (working paper v1.1, Tables 1 and 4). Each maker is sent its sheet with the same note.
+- **Replies from model makers (`MAKER_REPLIES.md`):** Replies of up to 150 words, published as written with the date received.
+
+---
+
 ## [1.1.2] — 2026-12-01
 
 *Compatibility & tooling maintenance release. Zero changes to any reported score, working paper statistic, or pre-run SHA-256-frozen artifact.*
