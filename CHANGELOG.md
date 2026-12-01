@@ -2,7 +2,9 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
-## [Unreleased] — 2026-12-01
+## [1.1.2] — 2026-12-01
+
+*Compatibility & tooling maintenance release. Zero changes to any reported score, working paper statistic, or pre-run SHA-256-frozen artifact.*
 
 ### Fixed
 - **Python 3.11 compatibility (`code/build_working_paper.py`, `code/src/pub_figs.py`):** Removed three Python 3.12-only (PEP 701) backslashes inside f-string expressions (`build_working_paper.py:115`, `pub_figs.py:76`, `pub_figs.py:378`) that caused `verify.py` (Check 5) and `code/build_part2_essay.py` to fail with `SyntaxError` on Python 3.11. Rebuilt HTML and Markdown outputs remain byte-identical (`0`-byte diff).
