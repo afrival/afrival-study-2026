@@ -48,8 +48,8 @@ PAPER_META_DESC = (
     "1 of 28 clears 80% on text, language, and voice (23 fall below 50%), and is too slow for USSD."
 )
 DATE_PUBLISHED = "2026-11-29"
-DATE_MODIFIED = "2026-11-30"
-DATE_LONG = "30 November 2026"
+DATE_MODIFIED = "2026-12-01"
+DATE_LONG = "1 December 2026"
 OUT_STEM = "afrival-working-paper-2026"
 
 # Canonical 32x32 Datum Sign (Variant 1D — Precision Plumb, Decision D2)
@@ -74,30 +74,30 @@ REFS_DB: dict[str, tuple[str, str, str, str]] = {
     "bowyer": ("Bowyer, S., Aitchison, L., & Ivanova, D. R. (2025).", "Position: Don’t Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints.", "ICML 2025; arXiv:2503.01747.", "https://arxiv.org/abs/2503.01747"),
     "datasheets": ("Gebru, T., et al. (2021).", "Datasheets for Datasets.", "Communications of the ACM, 64(12), 86–92.", "https://dl.acm.org/doi/10.1145/3458723"),
     "croissant": ("Akhtar, M., et al. (2024).", "Croissant: A Metadata Format for ML-Ready Datasets.", "MLCommons Croissant 1.0.", "https://mlcommons.org/working-groups/data/croissant/"),
-    "gdpval": ("OpenAI (2025).", "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks.", "arXiv:2510.04374.", "https://arxiv.org/abs/2510.04374"),
-    "tau": ("Yao, S., et al. (2024).", "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.", "arXiv:2406.12045.", "https://arxiv.org/abs/2406.12045"),
+    "gdpval": ("Patwardhan, T., et al. (2025).", "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks.", "arXiv:2510.04374.", "https://arxiv.org/abs/2510.04374"),
+    "tau": ("Yao, S., et al. (2025).", "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.", "ICLR 2025; arXiv:2406.12045.", "https://arxiv.org/abs/2406.12045"),
     "tau2": ("Barres, V., et al. (2025).", "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment.", "arXiv:2506.07982.", "https://arxiv.org/abs/2506.07982"),
     "tauk": ("Shi, Q., et al. (2026).", "τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge.", "arXiv:2603.04370.", "https://arxiv.org/abs/2603.04370"),
     "lilt": ("Uhlig, K., et al. (2026).", "τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks.", "arXiv:2611.07203.", "https://arxiv.org/abs/2611.07203"),
-    "seatau": ("Nguyen, M. C., et al. (2026).", "SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages.", "arXiv:2606.28715.", "https://arxiv.org/abs/2606.28715"),
+    "seatau": ("Nguyen, M. C., et al. (2026).", "SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages.", "Findings of EMNLP 2026; arXiv:2606.28715.", "https://arxiv.org/abs/2606.28715"),
     "babel": ("Kuang, P., et al. (2026).", "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents.", "arXiv:2609.23490.", "https://arxiv.org/abs/2609.23490"),
     "lost": ("Luo, Z., et al. (2026).", "Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models.", "Proceedings of ACL 2026 Long Papers.", "https://aclanthology.org/2026.acl-long.2039/"),
     "ssacomet": ("Li, S., et al. (2025).", "SSA-COMET: Do LLMs Outperform Learned Metrics in Evaluating MT for Under-Resourced African Languages?", "EMNLP 2025; arXiv:2506.04557.", "https://arxiv.org/abs/2506.04557"),
-    "injongo": ("Yu, H., et al. (2025).", "INJONGO: A Multicultural Intent Detection and Slot-Filling Dataset for 16 African Languages.", "arXiv:2502.09814.", "https://arxiv.org/abs/2502.09814"),
+    "injongo": ("Yu, H., et al. (2025).", "INJONGO: A Multicultural Intent Detection and Slot-Filling Dataset for 16 African Languages.", "ACL 2025; arXiv:2502.09814.", "https://arxiv.org/abs/2502.09814"),
     "afrobench": ("Ojo, J., et al. (2025).", "AfroBench: How Good Are Large Language Models on African Languages?", "Findings of ACL 2025; arXiv:2311.07978.", "https://arxiv.org/abs/2311.07978"),
-    "iroko": ("Adelani, D. I., et al. (2025).", "IrokoBench: A New Benchmark for African Languages in the Era of Large Language Models.", "NAACL 2025; arXiv:2406.03368.", "https://arxiv.org/abs/2406.03368"),
-    "tuka": ("Akinode, V. O., et al. (2026).", "TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages.", "EMNLP 2026; arXiv:2606.01322.", "https://arxiv.org/abs/2606.01322"),
-    "kakugo": ("Devine, P., et al. (2026).", "Kakugo: Low-Cost African Language Adaptation Under US$50 per Language.", "arXiv:2601.14051.", "https://arxiv.org/abs/2601.14051"),
-    "afrique": ("Yu, H., et al. (2026).", "AfriqueLLM: Open Language Modeling for African Languages.", "arXiv:2601.06395.", "https://arxiv.org/abs/2601.06395"),
-    "helpmum": ("Ajibade, A., et al. (HelpMum, n.d.).", "Evaluating Fine-Tuned and Base Language Models in Maternal and Vaccination Healthcare for African Settings.", "HelpMum Research (MamaBot-Llama & Vax-Llama).", "https://helpmum.org"),
+    "iroko": ("Adelani, D. I., et al. (2025).", "IrokoBench: A New Benchmark for African Languages in the Age of Large Language Models.", "NAACL 2025; arXiv:2406.03368.", "https://arxiv.org/abs/2406.03368"),
+    "tuka": ("Akinode, V., et al. (2026).", "TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages.", "EMNLP 2026; arXiv:2606.01322.", "https://arxiv.org/abs/2606.01322"),
+    "kakugo": ("Devine, P., et al. (2026).", "Kakugo: Distillation of Low-Resource Languages into Small Language Models.", "arXiv:2601.14051.", "https://arxiv.org/abs/2601.14051"),
+    "afrique": ("Yu, H., et al. (2026).", "AfriqueLLM: How Data Mixing and Model Architecture Impact Continued Pre-training for African Languages.", "ACL 2026; arXiv:2601.06395.", "https://arxiv.org/abs/2601.06395"),
+    "helpmum": ("Ajibade, A., et al. (2026).", "Evaluating Fine-Tuned and Base Language Models in Maternal and Vaccination Healthcare for African Settings.", "arXiv:2609.22110.", "https://arxiv.org/abs/2609.22110"),
     "aa": ("Artificial Analysis (2026).", "Artificial Analysis Intelligence Index v5.0.2 (via OpenRouter Rankings, retrieved 26 Nov 2026).", "Methodology:", "https://artificialanalysis.ai/methodology/intelligence-benchmarking"),
     "epoch": ("Epoch AI (2026).", "Epoch Capabilities Index (CC BY 4.0; dataset dated 17 Nov 2026, retrieved 26 Nov 2026).", "Benchmarks:", "https://epoch.ai/benchmarks"),
     "part1": ("Kariuki, N. (2026).", "Africa’s Hidden AI Bottleneck (Part 1).", "njenga.ai; Zenodo DOI: 10.5281/zenodo.24463675.", "https://njenga.ai/writing/africa-ai-bottleneck/"),
     "aatau3": ("Artificial Analysis (2026).", "τ³-Banking evaluation leaderboard (retrieved 29 Nov 2026).", "Leaderboard:", "https://artificialanalysis.ai/evaluations/tau3-banking"),
-    "atussd": ("Africa’s Talking (n.d.).", "What is the duration of a USSD session for Kenyan telcos?", "Help Center (retrieved 29 Nov 2026):", "https://help.africastalking.com/en/articles/1284071-what-is-the-duration-of-a-ussd-session-for-kenyan-telcos"),
+    "atussd": ("Africa’s Talking (2020).", "What is the duration of a USSD session for Kenyan telcos?", "Help Center (retrieved 29 Nov 2026):", "https://help.africastalking.com/en/articles/1284071-what-is-the-duration-of-a-ussd-session-for-kenyan-telcos"),
     "cispo": ("MiniMax et al. (2025).", "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention.", "arXiv:2506.13585.", "https://arxiv.org/abs/2506.13585"),
     "gspo": ("Zheng, C., et al. (2025).", "Group Sequence Policy Optimization.", "arXiv:2507.18071.", "https://arxiv.org/abs/2507.18071"),
-    "gepa": ("Agrawal, L. A., et al. (2025).", "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.", "arXiv:2507.19457.", "https://arxiv.org/abs/2507.19457"),
+    "gepa": ("Agrawal, L. A., et al. (2026).", "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.", "ICLR 2026; arXiv:2507.19457.", "https://arxiv.org/abs/2507.19457"),
 }
 
 
@@ -188,7 +188,8 @@ def table_1(D: dict) -> tuple[str, str]:
         "Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. "
         "Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. "
         "Only Google’s four models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 23 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). "
-        "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices. “=” marks a tie."
+        "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices. “=” marks a tie. "
+        "Row <code>GPT-6.2 Luna</code> corresponds to frozen roster model <code>openai/gpt-6-luna-20260922</code> (GPT-6 Luna), reconciled to the roster name in v1.2."
     )
     return ptable(
         "table-1",
@@ -858,7 +859,7 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
 <h1 class="pp-title">{E(TITLE)}</h1>
 <p class="pp-sub">{E(SUBTITLE)}</p>
 <p class="pp-author"><b>Njenga Kariuki</b></p>
-<p class="pp-aff">Independent <span class="sep">·</span> <a href="{AFRIVAL_URL}">afrival.ai</a> <span class="sep">·</span> <a href="https://njenga.ai/">njenga.ai</a> <span class="sep">·</span> ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> <span class="sep">·</span> <span class="sel">hello@afrival.ai</span></p>
+<p class="pp-aff">Independent <span class="sep">·</span> <a href="{AFRIVAL_URL}">afrival.ai</a> <span class="sep">·</span> <a href="https://njenga.ai/">njenga.ai</a> <span class="sep">·</span> ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> <span class="sep">·</span> <span class="sel">njenga@alumni.stanford.edu</span> <span class="sep">·</span> <span class="sel">hello@afrival.ai</span></p>
 <p class="pp-meta">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/"><i>Africa’s Hidden AI Bottleneck</i></a>. Archive: <a href="{DOI_URL}">doi.org/{DOI_ID}</a> · <a href="{REPO_URL}">github.com/afrival/afrival-study-2026</a> · <a href="{HF_URL}">huggingface.co/datasets/AfriVal/afrival-study-2026</a>. Code: MIT. Open data &amp; text: CC BY 4.0.</p>
 </header>
 <section class="pp-abs" aria-labelledby="abs-h"><h2 id="abs-h">Abstract</h2>{abstract}</section>
@@ -910,7 +911,7 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
         f"---\n\n"
         f"# {TITLE}\n\n"
         f"*{SUBTITLE}*\n\n"
-        f"**Njenga Kariuki** · Independent · [afrival.ai]({AFRIVAL_URL}) · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · hello@afrival.ai  \n"
+        f"**Njenga Kariuki** · Independent · [afrival.ai]({AFRIVAL_URL}) · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · njenga@alumni.stanford.edu · hello@afrival.ai  \n"
         f"Working paper (v{VERSION}) · {DATE_LONG} · [DOI {DOI_ID}]({DOI_URL}) · Companion essay: [*{ESSAY_TITLE}*]({ESSAY_URL}), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub]({REPO_URL}) · [Hugging Face]({HF_URL})\n\n---\n\n"
     )
     words = md_render.count_words(md)

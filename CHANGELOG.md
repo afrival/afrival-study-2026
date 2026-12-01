@@ -2,11 +2,19 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
-## [Unreleased] — 2026-12-01
+## [1.1.3] — 2026-12-01
+
+*Pre-arXiv bibliographic, PDF font-embedding, and model-maker sheet release. Zero changes to any reported score, working paper statistic, or pre-run SHA-256-frozen artifact.*
 
 ### Added
 - **Results sheets for model makers (`maker-sheets/`):** One sheet for each of the 12 model makers, in the same form for all 12: how each model was called (version, endpoint and reasoning setting, from the frozen roster) and what it scored (working paper v1.1, Tables 1 and 4). Each maker is sent its sheet with the same note.
 - **Replies from model makers (`MAKER_REPLIES.md`):** Replies of up to 150 words, published as written with the date received.
+- **Table 1 roster-name note (`code/build_working_paper.py`):** Added a one-line footnote clarifying that row `GPT-6.2 Luna` corresponds to frozen roster model `openai/gpt-6-luna-20260922` (`GPT-6 Luna`), reconciling the working paper with `maker-sheets/09_OpenAI.pdf` ahead of Working Paper v1.2 (18 December 2026).
+
+### Fixed
+- **Primary-source bibliography audit (`code/build_working_paper.py`):** Verified all 29 references against live arXiv / ACL Anthology / publisher records, correcting five entries (`[4]` GDPval first author `Patwardhan, T., et al. (2025)`, `[8]` IrokoBench title `"in the Age of Large Language Models"`, `[12]` Kakugo title `"Distillation of Low-Resource Languages into Small Language Models"`, `[13]` AfriqueLLM full title + `ACL 2026`, and `[14]` HelpMum arXiv preprint `arXiv:2609.22110`) and updating six venue/year fields (`[5]` τ-bench `ICLR 2025`, `[9]` INJONGO `ACL 2025`, `[11]` TukaBench author `Akinode, V.`, `[16]` SEATauBench `Findings of EMNLP 2026`, `[21]` Africa's Talking `(2020)`, `[25]` GEPA `ICLR 2026`).
+- **Working paper & essay prose errata (`code/src/paper.md`, `code/src/essay.md`):** Corrected the phone-call transcript example clinic ID from `CLN-NG-57` to `CLN-NG-55` (matching `W_P052` in primary Stage 3 logs and live `afrival.ai`); refined the Related Work clause covering Kakugo to `"for low-resource languages and African domains"`; added `njenga@alumni.stanford.edu` to the independent author contact line.
+- **PDF italic & Greek font embedding (`code/src/paper.css`, `code/src/fonts/`, `paper/fonts/`):** Bundled self-hosted SIL OFL `IBM Plex Sans` italic and Greek WOFF2 subsets (`ibm-plex-sans-400i.woff2`, `ibm-plex-sans-400-greek.woff2`, `ibm-plex-sans-400i-greek.woff2`), eliminating macOS `.SFNS-RegularItalic` Type 3 fallback so all `τ-bench`, `τ²-Bench`, `τ-bench-LILT`, `τ-Knowledge`, and `τ³-Banking` references extract cleanly from the 20-page PDF.
 
 ---
 

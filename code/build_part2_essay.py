@@ -320,7 +320,7 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
                 "description": "Open evaluation harness, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 reader-panel fluency audit ratings, 10-language speech recognition results on 956 native recordings, and RLVR/GEPA adaptation scripts across 28 AI models and 6 African economic sectors.",
                 "url": REPO_URL,
-                "sameAs": [f"{REPO_URL}/releases/tag/v1.1.2", HF_URL, DOI_URL],
+                "sameAs": [f"{REPO_URL}/releases/tag/v1.1.3", HF_URL, DOI_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},

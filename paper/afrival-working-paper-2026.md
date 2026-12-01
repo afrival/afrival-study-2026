@@ -3,7 +3,7 @@ title: "Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Model
 version: "1.1"
 author: "Njenga Kariuki"
 orcid: "0009-0003-8191-2625"
-date: "2026-11-30"
+date: "2026-12-01"
 date_published: "2026-11-29"
 project_url: "https://afrival.ai"
 url: "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/"
@@ -20,8 +20,8 @@ license: "CC-BY-4.0 (text & open data); MIT (code)"
 
 *A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation*
 
-**Njenga Kariuki** · Independent · [afrival.ai](https://afrival.ai) · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · hello@afrival.ai  
-Working paper (v1.1) · 30 November 2026 · [DOI 10.5281/zenodo.24658654](https://doi.org/10.5281/zenodo.24658654) · Companion essay: [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub](https://github.com/afrival/afrival-study-2026) · [Hugging Face](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
+**Njenga Kariuki** · Independent · [afrival.ai](https://afrival.ai) · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · njenga@alumni.stanford.edu · hello@afrival.ai  
+Working paper (v1.1) · 1 December 2026 · [DOI 10.5281/zenodo.24658654](https://doi.org/10.5281/zenodo.24658654) · Companion essay: [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub](https://github.com/afrival/afrival-study-2026) · [Hugging Face](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
 
 ---
 
@@ -45,7 +45,7 @@ Sections 6 to 8 state the study's limitations, translate the findings into procu
 
 # Related work
 
-Global indices such as the Artificial Analysis Intelligence Index [2] and the Epoch Capabilities Index [3], together with work benchmarks such as GDPval [4], τ-bench [5], and τ²-bench [6], measure general reasoning and English-language task execution. African language benchmarks focus primarily on linguistic capability, translation quality, and intent understanding — including AfroBench (64 languages) [7], IrokoBench (17) [8], INJONGO (16) [9], and SSA-COMET and SSA-MTE [10] — while TukaBench (7 languages) evaluates culturally grounded safety and jailbreak resistance [11]. Applied low-resource adaptation studies test open-weight model tuning directly for African domains, including Kakugo [12], AfriqueLLM [13], and HelpMum [14], whose clinical evaluation found that its curated MamaBot-Llama improved over its base model while its Vax-Llama degraded.
+Global indices such as the Artificial Analysis Intelligence Index [2] and the Epoch Capabilities Index [3], together with work benchmarks such as GDPval [4], τ-bench [5], and τ²-bench [6], measure general reasoning and English-language task execution. African language benchmarks focus primarily on linguistic capability, translation quality, and intent understanding — including AfroBench (64 languages) [7], IrokoBench (17) [8], INJONGO (16) [9], and SSA-COMET and SSA-MTE [10] — while TukaBench (7 languages) evaluates culturally grounded safety and jailbreak resistance [11]. Applied low-resource adaptation studies test open-weight model tuning for low-resource languages and African domains, including Kakugo [12], AfriqueLLM [13], and HelpMum [14], whose clinical evaluation found that its curated MamaBot-Llama improved over its base model while its Vax-Llama degraded.
 
 Multilingual service-agent benchmarks document worse tool arguments and control flow outside English: τ-bench-LILT [15], SEATauBench [16], BabelArena [17], and Lost in Execution [18]. τ-Knowledge [19] shows that agents perform far worse when policies must be retrieved from a document collection than when they sit in the prompt. The best model in τ-bench-LILT passes 96% to 99% of English retail and telecom tasks on a single run. On the τ-Knowledge banking domain, which spreads its rules over 698 documents, the top score on a public leaderboard is 51.3% [20].
 
@@ -154,7 +154,7 @@ Gemini 4 Neon passes 98.3% of the text tasks on all three runs: 100.0% over chat
 | 25= | Ministral 3 8B | open | default | 1.1 [0–3] | 0.0 / 0.0 | 0.0 [0–0] | 0.0 / 0.0 |
 | 25= | Gemma 3 4B | open | default | 0.0 [0–0] | 0.0 / 0.0 | 0.0 [0–0] | 0.0 / 0.0 |
 
-*Text tasks: share of the 180 private tasks passed on all three runs. Notices: share of the 90 outbound SMS notices scoring 80 or more from the reader panel, raw and adjusted for reader strictness. Phone-call tasks: share of the 35 tasks (11 Hausa, 24 Swahili) passed on all three runs. Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. Only Google’s four models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 23 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices. “=” marks a tie.*
+*Text tasks: share of the 180 private tasks passed on all three runs. Notices: share of the 90 outbound SMS notices scoring 80 or more from the reader panel, raw and adjusted for reader strictness. Phone-call tasks: share of the 35 tasks (11 Hausa, 24 Swahili) passed on all three runs. Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. Only Google’s four models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 23 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices. “=” marks a tie. Row GPT-6.2 Luna corresponds to frozen roster model openai/gpt-6-luna-20260922 (GPT-6 Luna), reconciled to the roster name in v1.2.*
 
 Three factors move the text-task scores.
 
@@ -299,7 +299,7 @@ Table 5 and Figure 4 report speech recognition on the 956 real recordings, order
 
 *Text against spoken.* Against the same 35 tasks in text at the matched reasoning setting, the 10 transcript-route models with the highest text-task scores lose 34.3 to 57.1 points (Figure 5b shows eight, including the top two open-weight models): Claude Fable 5.2 falls to 51.4%; Claude Opus 5.5 to 40.0%; GPT-6.2 Astra, Muse Ember, and Kimi K3.1 Pro to 37.1%; and Qwen4 Max, with the largest drop, to 31.4%. From audio, Gemini 4 Neon and Gemini 4 Carbon lose 2.9 and 5.7 points (both within the 95% confidence interval of zero); Gemini 3.8 Flash and Gemini 4 Hydrogen lose 20.0 and 34.3 points.
 
-*Why transcripts fail.* Among the 12 highest-scoring transcript-route models (those passing at least 34.3%), 570 of 671 failed runs (84.9%) are missed record lookups; across all 28 models the share is 84.7%. In 465 of those 570 failures the model called the lookup and the record system returned no match because the transcript had altered an identifier — for example, transcribing `CLN-NG-57` as “CLM NG 57.” Because the simulated caller does not repeat a detail when asked, a live caller might recover some of these errors.
+*Why transcripts fail.* Among the 12 highest-scoring transcript-route models (those passing at least 34.3%), 570 of 671 failed runs (84.9%) are missed record lookups; across all 28 models the share is 84.7%. In 465 of those 570 failures the model called the lookup and the record system returned no match because the transcript had altered an identifier — for example, transcribing `CLN-NG-55` as “CLM NG 57.” Because the simulated caller does not repeat a detail when asked, a live caller might recover some of these errors.
 
 *Local routes.* All 12 fully local routes pass 0.0% of the phone-call tasks: MMS-1B transcribes speech phonetically without formatting numbers or alphanumeric identifiers. On the cloud-transcript route, the best open-weight model, Kimi K3.1 Pro, passes 37.1%.
 
@@ -521,28 +521,28 @@ Table C1 lists all metered spend at public list prices. No model maker or operat
 1. Kariuki, N. (2026). *Africa’s Hidden AI Bottleneck (Part 1).* njenga.ai; Zenodo DOI: 10.5281/zenodo.24463675. https://njenga.ai/writing/africa-ai-bottleneck/
 2. Artificial Analysis (2026). *Artificial Analysis Intelligence Index v5.0.2 (via OpenRouter Rankings, retrieved 26 Nov 2026).* Methodology: https://artificialanalysis.ai/methodology/intelligence-benchmarking
 3. Epoch AI (2026). *Epoch Capabilities Index (CC BY 4.0; dataset dated 17 Nov 2026, retrieved 26 Nov 2026).* Benchmarks: https://epoch.ai/benchmarks
-4. OpenAI (2025). *GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks.* arXiv:2510.04374. https://arxiv.org/abs/2510.04374
-5. Yao, S., et al. (2024). *τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.* arXiv:2406.12045. https://arxiv.org/abs/2406.12045
+4. Patwardhan, T., et al. (2025). *GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks.* arXiv:2510.04374. https://arxiv.org/abs/2510.04374
+5. Yao, S., et al. (2025). *τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.* ICLR 2025; arXiv:2406.12045. https://arxiv.org/abs/2406.12045
 6. Barres, V., et al. (2025). *τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment.* arXiv:2506.07982. https://arxiv.org/abs/2506.07982
 7. Ojo, J., et al. (2025). *AfroBench: How Good Are Large Language Models on African Languages?* Findings of ACL 2025; arXiv:2311.07978. https://arxiv.org/abs/2311.07978
-8. Adelani, D. I., et al. (2025). *IrokoBench: A New Benchmark for African Languages in the Era of Large Language Models.* NAACL 2025; arXiv:2406.03368. https://arxiv.org/abs/2406.03368
-9. Yu, H., et al. (2025). *INJONGO: A Multicultural Intent Detection and Slot-Filling Dataset for 16 African Languages.* arXiv:2502.09814. https://arxiv.org/abs/2502.09814
+8. Adelani, D. I., et al. (2025). *IrokoBench: A New Benchmark for African Languages in the Age of Large Language Models.* NAACL 2025; arXiv:2406.03368. https://arxiv.org/abs/2406.03368
+9. Yu, H., et al. (2025). *INJONGO: A Multicultural Intent Detection and Slot-Filling Dataset for 16 African Languages.* ACL 2025; arXiv:2502.09814. https://arxiv.org/abs/2502.09814
 10. Li, S., et al. (2025). *SSA-COMET: Do LLMs Outperform Learned Metrics in Evaluating MT for Under-Resourced African Languages?* EMNLP 2025; arXiv:2506.04557. https://arxiv.org/abs/2506.04557
-11. Akinode, V. O., et al. (2026). *TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages.* EMNLP 2026; arXiv:2606.01322. https://arxiv.org/abs/2606.01322
-12. Devine, P., et al. (2026). *Kakugo: Low-Cost African Language Adaptation Under US$50 per Language.* arXiv:2601.14051. https://arxiv.org/abs/2601.14051
-13. Yu, H., et al. (2026). *AfriqueLLM: Open Language Modeling for African Languages.* arXiv:2601.06395. https://arxiv.org/abs/2601.06395
-14. Ajibade, A., et al. (HelpMum, n.d.). *Evaluating Fine-Tuned and Base Language Models in Maternal and Vaccination Healthcare for African Settings.* HelpMum Research (MamaBot-Llama & Vax-Llama). https://helpmum.org
+11. Akinode, V., et al. (2026). *TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages.* EMNLP 2026; arXiv:2606.01322. https://arxiv.org/abs/2606.01322
+12. Devine, P., et al. (2026). *Kakugo: Distillation of Low-Resource Languages into Small Language Models.* arXiv:2601.14051. https://arxiv.org/abs/2601.14051
+13. Yu, H., et al. (2026). *AfriqueLLM: How Data Mixing and Model Architecture Impact Continued Pre-training for African Languages.* ACL 2026; arXiv:2601.06395. https://arxiv.org/abs/2601.06395
+14. Ajibade, A., et al. (2026). *Evaluating Fine-Tuned and Base Language Models in Maternal and Vaccination Healthcare for African Settings.* arXiv:2609.22110. https://arxiv.org/abs/2609.22110
 15. Uhlig, K., et al. (2026). *τ-bench-LILT: Evaluating Conversational Agents on Realistic Multilingual Tool-Use Tasks.* arXiv:2611.07203. https://arxiv.org/abs/2611.07203
-16. Nguyen, M. C., et al. (2026). *SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages.* arXiv:2606.28715. https://arxiv.org/abs/2606.28715
+16. Nguyen, M. C., et al. (2026). *SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages.* Findings of EMNLP 2026; arXiv:2606.28715. https://arxiv.org/abs/2606.28715
 17. Kuang, P., et al. (2026). *BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents.* arXiv:2609.23490. https://arxiv.org/abs/2609.23490
 18. Luo, Z., et al. (2026). *Lost in Execution: On the Multilingual Robustness of Tool Calling in Large Language Models.* Proceedings of ACL 2026 Long Papers. https://aclanthology.org/2026.acl-long.2039/
 19. Shi, Q., et al. (2026). *τ-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge.* arXiv:2603.04370. https://arxiv.org/abs/2603.04370
 20. Artificial Analysis (2026). *τ³-Banking evaluation leaderboard (retrieved 29 Nov 2026).* Leaderboard: https://artificialanalysis.ai/evaluations/tau3-banking
-21. Africa’s Talking (n.d.). *What is the duration of a USSD session for Kenyan telcos?* Help Center (retrieved 29 Nov 2026): https://help.africastalking.com/en/articles/1284071-what-is-the-duration-of-a-ussd-session-for-kenyan-telcos
+21. Africa’s Talking (2020). *What is the duration of a USSD session for Kenyan telcos?* Help Center (retrieved 29 Nov 2026): https://help.africastalking.com/en/articles/1284071-what-is-the-duration-of-a-ussd-session-for-kenyan-telcos
 22. Miller, E. (2024). *Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations.* arXiv:2411.00640. https://arxiv.org/abs/2411.00640
 23. Bowyer, S., Aitchison, L., & Ivanova, D. R. (2025). *Position: Don’t Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints.* ICML 2025; arXiv:2503.01747. https://arxiv.org/abs/2503.01747
 24. MiniMax et al. (2025). *MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention.* arXiv:2506.13585. https://arxiv.org/abs/2506.13585
-25. Agrawal, L. A., et al. (2025). *GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.* arXiv:2507.19457. https://arxiv.org/abs/2507.19457
+25. Agrawal, L. A., et al. (2026). *GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.* ICLR 2026; arXiv:2507.19457. https://arxiv.org/abs/2507.19457
 26. Zheng, C., et al. (2025). *Group Sequence Policy Optimization.* arXiv:2507.18071. https://arxiv.org/abs/2507.18071
 27. Reuel, A., et al. (2024). *BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices.* NeurIPS 2024 Datasets & Benchmarks; arXiv:2411.12990. https://arxiv.org/abs/2411.12990
 28. Gebru, T., et al. (2021). *Datasheets for Datasets.* Communications of the ACM, 64(12), 86–92. https://dl.acm.org/doi/10.1145/3458723
