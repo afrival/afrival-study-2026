@@ -317,12 +317,16 @@ def check_paper_rebuild() -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="afrival_verify_") as td:
         tmp = pathlib.Path(td)
         # Copy only code/ + data/facts_part2.json into temp dir so repo working tree stays spotless
-        shutil.copytree(ROOT / "code", tmp / "code")
+        shutil.copytree(
+            ROOT / "code",
+            tmp / "code",
+            ignore=shutil.ignore_patterns("out", "__pycache__"),
+        )
         (tmp / "data").mkdir()
         shutil.copy2(ROOT / "data/facts_part2.json", tmp / "data/facts_part2.json")
 
         p = subprocess.run(
-            [sys.executable, "code/build_working_paper.py"],
+            [sys.executable, "code/build_working_paper.py", "--no-pdf"],
             cwd=tmp,
             capture_output=True,
             text=True,
@@ -340,12 +344,22 @@ def check_paper_rebuild() -> dict[str, Any]:
     return {
         "name": "Offline working paper rebuild (HTML + Markdown parity)",
         "ok": not errors,
-        "detail": "0-byte diff against committed paper/afrival-working-paper-2026.{html,md}",
+        "detail": (
+            "0-byte diff against committed paper/afrival-working-paper-2026.{html,md}"
+            if not errors
+            else "working paper rebuild failed or differed"
+        ),
         "errors": errors,
     }
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(errors="replace")
+            except Exception:
+                pass
     ap = argparse.ArgumentParser(description="Verify AfriVal 2026 Open Replication Kit offline.")
     ap.add_argument("--fast", action="store_true", help="Skip offline working paper HTML/MD rebuild.")
     ap.add_argument("--json", action="store_true", help="Emit JSON report.")

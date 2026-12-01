@@ -1,0 +1,9 @@
+# Preserve LF line endings across all platforms (including Git for Windows)
+# so SHA-256 freeze manifests and Croissant checksums verify identically everywhere.
+* text=auto eol=lf
+code/src/fonts/** -text
+paper/fonts/** -text
+*.png binary
+*.pdf binary
+*.woff2 binary
+*.zip binary

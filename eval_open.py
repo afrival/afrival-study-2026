@@ -70,6 +70,10 @@ def _parse_json_object(text: str) -> dict[str, Any] | None:
     return None
 
 
+class _NonRetryableAPIError(RuntimeError):
+    """Raised for permanent API errors (e.g. 400/401/403) that should not be retried."""
+
+
 def _chat_completion(
     *,
     base_url: str,
@@ -92,7 +96,7 @@ def _chat_completion(
         req = urllib.request.Request(url, data=body, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                data = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             err_body = ""
             try:
@@ -110,6 +114,25 @@ def _chat_completion(
                 time.sleep(min(2.0 * (2**attempt), 10.0))
                 continue
             raise
+
+        # Some gateways (e.g. OpenRouter) return HTTP 200 with a JSON {"error": ...} payload.
+        if isinstance(data, dict) and data.get("error"):
+            err_obj = data["error"]
+            err_code = err_obj.get("code") if isinstance(err_obj, dict) else None
+            err_msg = err_obj.get("message", str(err_obj)) if isinstance(err_obj, dict) else str(err_obj)
+            err_text = f"API error ({err_code}): {err_msg}" if err_code is not None else f"API error: {err_msg}"
+            if err_code in (429, 500, 502, 503, 504) and attempt + 1 < max_retries:
+                last_err = RuntimeError(err_text)
+                time.sleep(min(2.0 * (2**attempt), 15.0))
+                continue
+            raise _NonRetryableAPIError(err_text)
+        if not isinstance(data, dict) or not data.get("choices"):
+            last_err = RuntimeError("API response missing 'choices'")
+            if attempt + 1 < max_retries:
+                time.sleep(min(2.0 * (2**attempt), 10.0))
+                continue
+            raise last_err
+        return data
     assert last_err is not None
     raise last_err
 
@@ -229,13 +252,17 @@ def run_live_episode(
 
             if protocol == "native_tools":
                 if tool_calls:
+                    norm_calls = []
+                    for tc_i, tc in enumerate(tool_calls, start=1):
+                        tc_id = tc.get("id") or f"call_{turn_idx}_{tc_i}"
+                        norm_calls.append({**tc, "id": tc_id} if tc.get("id") != tc_id else tc)
                     messages.append({
                         "role": "assistant",
                         "content": content or None,
-                        "tool_calls": tool_calls,
+                        "tool_calls": norm_calls,
                     })
                     done = False
-                    for tc in tool_calls:
+                    for tc in norm_calls:
                         fn = tc.get("function") or {}
                         fn_name = str(fn.get("name") or "").strip()
                         raw_args = fn.get("arguments") or "{}"
@@ -248,6 +275,8 @@ def run_live_episode(
                             parsed_args = raw_args
                         else:
                             parsed_args = {}
+                        if not isinstance(parsed_args, dict):
+                            parsed_args = {}
 
                         if fn_name == "ask_customer":
                             act_obj = {
@@ -259,13 +288,13 @@ def run_live_episode(
                             act_obj = {
                                 "type": "tool_call",
                                 "tool": fn_name,
-                                "args": parsed_args if isinstance(parsed_args, dict) else {},
+                                "args": parsed_args,
                             }
                         obs, step_done = env.step(act_obj, turn_idx=turn_idx)
                         trace.append({"turn": turn_idx, "parsed": act_obj, "observation": obs})
                         messages.append({
                             "role": "tool",
-                            "tool_call_id": tc.get("id") or f"call_{turn_idx}",
+                            "tool_call_id": tc["id"],
                             "content": obs,
                         })
                         if step_done:
@@ -401,6 +430,12 @@ def _print_summary(episodes: list[dict[str, Any]], runs: int, model_label: str) 
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(errors="replace")
+            except Exception:
+                pass
     ap = argparse.ArgumentParser(description="Evaluate any OpenAI-compatible model on AfriVal open Work tasks.")
     ap.add_argument("--tasks", type=pathlib.Path, default=DEFAULT_TASKS, help="Path to open tasks JSON (default: open_tasks/work_open_54.json)")
     ap.add_argument("--mock", action="store_true", help="Offline self-test: replay reference trajectories through the frozen grader.")
@@ -456,6 +491,8 @@ def main() -> int:
 
     if not args.model:
         ap.error("--model is required unless --mock is passed.")
+    if args.runs < 1:
+        ap.error("--runs must be >= 1.")
 
     api_key = os.environ.get(args.api_key_env, "").strip()
     is_local = any(h in args.base_url for h in ("localhost", "127.0.0.1", "0.0.0.0"))
@@ -466,15 +503,21 @@ def main() -> int:
         )
         return 2
 
+    selected_ids = {t["case_id"] for t in tasks}
     existing: list[dict[str, Any]] = []
     done_keys: set[tuple[str, int]] = set()
     if args.out and args.out.is_file():
         for line in args.out.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
-                existing.append(row)
-                if row.get("completed"):
-                    done_keys.add((row["case_id"], int(row["run_idx"])))
+                if row.get("model") != args.model:
+                    continue
+                cid = row.get("case_id")
+                r_idx = int(row.get("run_idx") or 0)
+                if cid in selected_ids and 1 <= r_idx <= args.runs:
+                    existing.append(row)
+                    if row.get("completed"):
+                        done_keys.add((cid, r_idx))
 
     jobs = [
         (t, r)
@@ -518,7 +561,7 @@ def main() -> int:
             status = "PASS" if ep["passed"] else f"FAIL ({ep['fail_reason']})"
             print(f"  [{i:3d}/{len(jobs)}] {ep['case_id']} (r{ep['run_idx']}) -> {status} [{ep['latency_s']:.1f}s]")
             if args.out:
-                with lock, args.out.open("a", encoding="utf-8") as f:
+                with lock, args.out.open("a", encoding="utf-8", newline="\n") as f:
                     f.write(json.dumps(ep, ensure_ascii=False) + "\n")
 
     all_eps = [e for e in existing if e.get("completed")] + new_eps

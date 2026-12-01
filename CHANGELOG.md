@@ -2,6 +2,17 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
+## [Unreleased] — 2026-12-01
+
+### Fixed
+- **Python 3.11 compatibility (`code/build_working_paper.py`, `code/src/pub_figs.py`):** Removed three Python 3.12-only (PEP 701) backslashes inside f-string expressions (`build_working_paper.py:115`, `pub_figs.py:76`, `pub_figs.py:378`) that caused `verify.py` (Check 5) and `code/build_part2_essay.py` to fail with `SyntaxError` on Python 3.11. Rebuilt HTML and Markdown outputs remain byte-identical (`0`-byte diff).
+- **Windows cross-platform parity (`.gitattributes`, `code/build_*.py`, root CLIs):** Added `.gitattributes` (`eol=lf`) so Git for Windows preserves exact SHA-256 freeze/Croissant digests; enforced `newline="\n"` in paper and essay builders; guarded `stdout`/`stderr` with `reconfigure(errors="replace")` in `verify.py`, `eval_open.py`, and `inspect_open.py` so non-ASCII African-language output never raises `UnicodeEncodeError` on `cp1252` or ASCII consoles.
+- **Fast offline verification on macOS (`verify.py`, `code/build_working_paper.py`):** Added `--no-pdf` to `code/build_working_paper.py` and passed it from `verify.py` so offline verification stays pure stdlib (~4–5s) instead of invoking headless Chrome for a discarded PDF; fixed Check 5 failure detail text and excluded `code/out`/`__pycache__` from the temp copy.
+- **OpenAI-compatible runner hardening (`eval_open.py`):** Handled HTTP 200 JSON `{"error": ...}` payloads (e.g., OpenRouter transient errors) and empty `choices` as API errors instead of grading empty replies; coerced non-dict tool arguments before `ask_customer`; assigned unique synchronized fallback `tool_call_id`s on parallel tool calls; scoped `--out` resume and summary aggregation to the active `--model`, task filter, and `--runs`.
+- **CI matrix (`.github/workflows/verify.yml`):** Expanded CI to test Ubuntu (Python 3.11, 3.12, 3.13) and Windows (Python 3.11), including an offline `code/build_part2_essay.py` smoke test and `inspect_open.py --fluency-failures`.
+
+---
+
 ## [1.1.1] — 2026-11-30
 
 ### Changed

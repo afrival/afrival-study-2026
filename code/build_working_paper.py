@@ -112,7 +112,10 @@ def ptable(tid: str, label: str, caption: str, head: list[str], rows: list, note
     a = lambda i: {"l": "tl", "r": "tr", "c": "tc"}[align_s[i]]
     thead = ""
     if spans:
-        thead += '<tr class="sp">' + "".join(f'<th colspan="{n}"{(" class=\"spl\"" if t else "")}>{t}</th>' for t, n in spans) + "</tr>"
+        thead += '<tr class="sp">' + "".join(
+            f'<th colspan="{n}"' + (' class="spl"' if t else "") + f">{t}</th>"
+            for t, n in spans
+        ) + "</tr>"
     thead += "<tr>" + "".join(f'<th class="{a(i)}">{h}</th>' for i, h in enumerate(head)) + "</tr>"
     body = []
     md_rows = []
@@ -924,6 +927,7 @@ def _pdf_page_count(pdf_path: pathlib.Path) -> int | None:
 
 
 def main() -> None:
+    skip_pdf = "--no-pdf" in sys.argv[1:]
     D = pub_data.load()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Copy static self-hosted SIL OFL fonts beside output HTML for 100% offline rendering
@@ -938,11 +942,11 @@ def main() -> None:
     hp = OUT_DIR / f"{OUT_STEM}.html"
     mp = OUT_DIR / f"{OUT_STEM}.md"
     pp = OUT_DIR / f"{OUT_STEM}.pdf"
-    hp.write_text(full_html, encoding="utf-8")
-    mp.write_text(full_md, encoding="utf-8")
+    hp.write_text(full_html, encoding="utf-8", newline="\n")
+    mp.write_text(full_md, encoding="utf-8", newline="\n")
 
-    pdf_note = "skipped (Chrome not found)"
-    if pathlib.Path(CHROME_BIN).is_file():
+    pdf_note = "skipped (--no-pdf)" if skip_pdf else "skipped (Chrome not found)"
+    if not skip_pdf and pathlib.Path(CHROME_BIN).is_file():
         res = subprocess.run(
             [
                 CHROME_BIN,

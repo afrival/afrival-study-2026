@@ -73,7 +73,10 @@ def table(headers: list[str], rows: list[list[str]], summary: str = "Show the nu
     th = "".join(f"<th>{h}</th>" for h in headers)
     trs = []
     for r in rows:
-        tds = "".join(f'<td{(" class=\"w\"" if weak_col is not None and i == weak_col else "")}>{c}</td>' for i, c in enumerate(r))
+        tds = "".join(
+            ('<td class="w">' if weak_col is not None and i == weak_col else "<td>") + f"{c}</td>"
+            for i, c in enumerate(r)
+        )
         trs.append(f"<tr>{tds}</tr>")
     return (
         f'<details class="fx-data"><summary>{summary}</summary><div class="fx-data-w"><table>'
@@ -375,7 +378,8 @@ def fig_ranks(D: dict, num: int = 3, label: str = "Figure") -> str:
                 continue
             y1 = (i + 0.5) * rowh
             y2 = (right.index(t) + 0.5) * rowh
-            lines.append(f'<line x1="0" y1="{y1}" x2="100" y2="{y2}"{(" class=\"" + hi[t] + "\"") if t in hi else ""}></line>')
+            cls_attr = f' class="{hi[t]}"' if t in hi else ""
+            lines.append(f'<line x1="0" y1="{y1}" x2="100" y2="{y2}"{cls_attr}></line>')
     svg = f'<svg viewBox="0 0 100 {n * rowh}" preserveAspectRatio="none" aria-hidden="true">{"".join(lines)}</svg>'
     plate = (
         '<div class="fx-slope" style="--fx-rowh:21px">'

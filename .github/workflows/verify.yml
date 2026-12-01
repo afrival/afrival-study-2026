@@ -13,33 +13,60 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  offline-verification:
-    name: Offline kit verification (stdlib only)
-    runs-on: ubuntu-latest
+  verify-matrix:
+    name: Verify (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.11"
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Set up Python 3.12
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Run full offline verification suite
-        run: python3 verify.py
+        run: python verify.py
 
       - name: Run offline 54-task reference trajectory self-test
-        run: python3 eval_open.py --mock
+        run: python eval_open.py --mock
 
       - name: Smoke-test transcript & model inspector CLI
         run: |
-          python3 inspect_open.py --list-models
-          python3 inspect_open.py --list-cases --lang rw
+          python inspect_open.py --list-models
+          python inspect_open.py --list-cases --lang rw
+          python inspect_open.py --fluency-failures --model ember --limit 2
+
+      - name: Smoke-test offline essay builder (temp dir, zero repo writes)
+        run: |
+          python -c "import pathlib, shutil, subprocess, sys, tempfile; td = pathlib.Path(tempfile.mkdtemp()); shutil.copytree('code', td / 'code', ignore=shutil.ignore_patterns('out', '__pycache__')); (td / 'data').mkdir(); shutil.copy2('data/facts_part2.json', td / 'data/facts_part2.json'); r = subprocess.run([sys.executable, 'code/build_part2_essay.py'], cwd=td); shutil.rmtree(td, ignore_errors=True); sys.exit(r.returncode)"
 
       - name: Confirm clean working tree (zero stray writes)
-        run: test -z "$(git status --porcelain)"
+        run: |
+          python -c "import subprocess, sys; out = subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip(); print(out) if out else None; sys.exit(1 if out else 0)"
+
+  offline-verification:
+    name: Offline kit verification (stdlib only)
+    needs: [verify-matrix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm all matrix targets passed
+        run: echo "Offline verification passed across Ubuntu (Python 3.11, 3.12, 3.13) and Windows (Python 3.11)."

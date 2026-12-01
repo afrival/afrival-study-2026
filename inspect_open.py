@@ -182,6 +182,12 @@ def cmd_fluency_failures(model: str | None, lang: str | None, limit: int) -> int
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(errors="replace")
+            except Exception:
+                pass
     ap = argparse.ArgumentParser(description="Browse AfriVal 2026 models, open tasks, transcripts, and fluency errors.")
     ap.add_argument("--list-models", action="store_true", help="Print all 28 models ordered by weakest-link floor.")
     ap.add_argument("--list-cases", action="store_true", help="List the 54 open Work tasks.")

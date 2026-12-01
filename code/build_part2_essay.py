@@ -642,9 +642,9 @@ def main() -> None:
     standalone_html, _, _ = build_html(D, dropin=False)
     md_text = build_markdown(D, words, minutes)
 
-    (OUT_DIR / "index.html").write_text(dropin_html, encoding="utf-8")
-    (OUT_DIR / "preview_standalone.html").write_text(standalone_html, encoding="utf-8")
-    (OUT_DIR / "part2_essay.md").write_text(md_text, encoding="utf-8")
+    (OUT_DIR / "index.html").write_text(dropin_html, encoding="utf-8", newline="\n")
+    (OUT_DIR / "preview_standalone.html").write_text(standalone_html, encoding="utf-8", newline="\n")
+    (OUT_DIR / "part2_essay.md").write_text(md_text, encoding="utf-8", newline="\n")
     print(
         f"Built Part 2 Essay ({TITLE!r}): {words:,} words ({minutes} min read) -> "
         f"index.html ({len(dropin_html.encode())/1024:.1f} KB), "
