@@ -9,10 +9,10 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
-  "description": "Open evaluation tasks (54 multi-turn text tasks, 45 outbound notices), open-split transcripts and grades, 7,977 calibrated fluency-audit reader ratings, 10-language speech recognition WER/NER results on 956 real native recordings, 460-row grounding provenance ledger, pre-run SHA-256 freeze manifests, and adaptation study artifacts across 28 AI models and 6 African economic sectors. Contamination canary: AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04.",
-  "version": "1.1.3",
+  "description": "Open evaluation tasks (54 multi-turn text tasks, 45 outbound notices), open-split transcripts and grades, 8,472 calibrated fluency-audit reader rating rows, 10-language speech recognition WER/NER results on 956 real native recordings, 460-row grounding provenance ledger, pre-run SHA-256 freeze manifests and v1.2 addendum, and adaptation study artifacts across 29 AI models and 6 African economic sectors. Contamination canary: AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04.",
+  "version": "1.2.0",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-02",
   "url": "https://github.com/afrival/afrival-study-2026",
   "sameAs": [
     "https://huggingface.co/datasets/AfriVal/afrival-study-2026",
@@ -57,7 +57,7 @@
     "RLVR",
     "post-training"
   ],
-  "citeAs": "Kariuki, Njenga (2026). Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation. DOI: 10.5281/zenodo.24658654. https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/",
+  "citeAs": "Kariuki, Njenga (2026). Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation. DOI: 10.5281/zenodo.24658654. https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/",
   "identifier": "10.5281/zenodo.24658654",
   "distribution": [
     {
@@ -66,8 +66,8 @@
       "name": "data/facts_part2.json",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/facts_part2.json",
       "encodingFormat": "application/json",
-      "contentSize": "406384 B",
-      "sha256": "76cb184e9e4bb4d1b0900a2cc71765f38ee5d0c3a0c4155ef9e86b8e531574f6"
+      "contentSize": "419176 B",
+      "sha256": "0558f65c0eaf8328e3333bbae95baebb2d5ffe7c8eb83e52ef14644760889b2f"
     },
     {
       "@type": "cr:FileObject",
@@ -75,8 +75,8 @@
       "name": "data/afrival_v1_results.json",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/afrival_v1_results.json",
       "encodingFormat": "application/json",
-      "contentSize": "442953 B",
-      "sha256": "11ad5854072cb6004cf8f2a1089435a9ca9089cc341e3d25b0562b02b78b5765"
+      "contentSize": "454643 B",
+      "sha256": "0376274a9997d688aead1ab706d942a8a4bada4627cda45d9171ae6a1f85e66c"
     },
     {
       "@type": "cr:FileObject",
@@ -107,6 +107,33 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "data/roster_additions.json",
+      "name": "data/roster_additions.json",
+      "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/roster_additions.json",
+      "encodingFormat": "application/json",
+      "contentSize": "2273 B",
+      "sha256": "5138141b425be87e2a8ca5dcd3b2af5f739bfcf6110267630f7438f22fec5933"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "data/comparators_v1_additions.json",
+      "name": "data/comparators_v1_additions.json",
+      "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/comparators_v1_additions.json",
+      "encodingFormat": "application/json",
+      "contentSize": "594 B",
+      "sha256": "63221aedf07216bb674a1e03818b01a34f57fe075e5b8939463871b989189233"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "data/reader_fe_v1.json",
+      "name": "data/reader_fe_v1.json",
+      "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/reader_fe_v1.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1429 B",
+      "sha256": "3e3d31add72393da5f52694fb747a374ad4c8a404e946aac512ddc03e22f974b"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "data/FREEZE_MANIFEST_V1.json",
       "name": "data/FREEZE_MANIFEST_V1.json",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/FREEZE_MANIFEST_V1.json",
@@ -122,6 +149,15 @@
       "encodingFormat": "application/json",
       "contentSize": "102201 B",
       "sha256": "3f228ce8c0fcf5fc823c37856c26e71fa0b3a284e9993fd30b4e0e7bfbf1625b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "data/FREEZE_ADDENDUM_V1_2.json",
+      "name": "data/FREEZE_ADDENDUM_V1_2.json",
+      "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/data/FREEZE_ADDENDUM_V1_2.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1114 B",
+      "sha256": "0d57d6ee05ff690f0537baa19f2b4233c53b7863dede5b7553f77423cf142462"
     },
     {
       "@type": "cr:FileObject",
@@ -147,8 +183,8 @@
       "name": "open_tasks/open_work_typed_episodes.jsonl",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/open_tasks/open_work_typed_episodes.jsonl",
       "encodingFormat": "application/jsonl",
-      "contentSize": "20055256 B",
-      "sha256": "aa4151f77e2b3c5ca4daeb2e08134d39542c7d66e0bc14b80102aefd033611e7"
+      "contentSize": "20739260 B",
+      "sha256": "91bdabd466e40b7640545b98dd3108bbf59a42bf2869b39f14455b2a5b90b4b4"
     },
     {
       "@type": "cr:FileObject",
@@ -165,8 +201,8 @@
       "name": "open_tasks/open_work_spoken_episodes.jsonl",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/open_tasks/open_work_spoken_episodes.jsonl",
       "encodingFormat": "application/jsonl",
-      "contentSize": "5172354 B",
-      "sha256": "0bab3e30492f4cdb2b1e985645bdef248b3f9e79deabadd9fb1385c2ecf29f0e"
+      "contentSize": "5393330 B",
+      "sha256": "75380af7be277e81a90aa712a93e9612a19c26853037afddce66a2aa86665657"
     },
     {
       "@type": "cr:FileObject",
@@ -174,8 +210,8 @@
       "name": "open_tasks/open_localize_candidates.jsonl",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/open_tasks/open_localize_candidates.jsonl",
       "encodingFormat": "application/jsonl",
-      "contentSize": "847071 B",
-      "sha256": "dfcfdd01bd2c9bde0226f091231e12e1dca73cd02ea0aa8616bcf6b3f55d3fee"
+      "contentSize": "885486 B",
+      "sha256": "d99705541e939b56f7d57a8b0527c17169b092dbdf92fb5f750f71392d642816"
     },
     {
       "@type": "cr:FileObject",
@@ -183,8 +219,8 @@
       "name": "open_tasks/open_localize_jury.jsonl",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/open_tasks/open_localize_jury.jsonl",
       "encodingFormat": "application/jsonl",
-      "contentSize": "6844574 B",
-      "sha256": "6dc70a733843822c01ed60ce6df1562e065d5179d93a0d07aeda981d152df0f5"
+      "contentSize": "7111074 B",
+      "sha256": "c80fb35302850a85ebe7483c76a1c81adea60b01cf3c15577f05c6b0aca7b95a"
     },
     {
       "@type": "cr:FileObject",
@@ -192,8 +228,8 @@
       "name": "fluency_audit/work_fluency_jury.jsonl",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/fluency_audit/work_fluency_jury.jsonl",
       "encodingFormat": "application/jsonl",
-      "contentSize": "6760197 B",
-      "sha256": "0e1802c63bc72c56b86187a5ab2298bc25b45d2197f56db7f69dd0ebcb829364"
+      "contentSize": "7169217 B",
+      "sha256": "2c1c0e2d5b722270de2d089b56d6958a068607790024d16aadd8d921c598d4f4"
     },
     {
       "@type": "cr:FileObject",
@@ -219,17 +255,17 @@
       "name": "paper/afrival-working-paper-2026.pdf",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/paper/afrival-working-paper-2026.pdf",
       "encodingFormat": "application/pdf",
-      "contentSize": "1532520 B",
-      "sha256": "9cc2423da6240ce0690dca0feadc6b8e5fad0e5596b6295a34f9bdde3cc95e11"
+      "contentSize": "1542562 B",
+      "sha256": "d8e6308e468b58a06c150dff3ab02fb9a20d2d7bc0ca0758dd3dcd44091e43c6"
     },
     {
       "@type": "cr:FileObject",
-      "@id": "assets/field-plate-28-models.png",
-      "name": "assets/field-plate-28-models.png",
-      "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/assets/field-plate-28-models.png",
+      "@id": "assets/field-plate-29-models.png",
+      "name": "assets/field-plate-29-models.png",
+      "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/assets/field-plate-29-models.png",
       "encodingFormat": "image/png",
-      "contentSize": "595634 B",
-      "sha256": "5fd5406df9dcad821779b5135d1ce7812f77b8d120040927f052f11be9beb748"
+      "contentSize": "673539 B",
+      "sha256": "a8f1812b65d433d86ab7967e15eb0c0a603b616716b4eac9e5b387d3023b6dee"
     }
   ]
 }

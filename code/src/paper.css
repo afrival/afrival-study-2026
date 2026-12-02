@@ -1,4 +1,4 @@
-/* AfriVal Technical Working Paper (v1.1) — The Line 2.0 + Decision D2
+/* AfriVal Technical Working Paper (v1.2) — The Line 2.0 + Decision D2
    Self-hosted SIL OFL typography, Archival Mineral ground on screen, pure print PDF,
    zero uppercase-mono decorative chrome, print-mastered A4 pagination. */
 
@@ -283,7 +283,7 @@ figure { scroll-margin-top: 16px; }
   size: A4;
   margin: 14mm 13.5mm 16mm 13.5mm;
   @bottom-left {
-    content: "Stress-Testing Frontier AI for Africa (v1.1) · DOI 10.5281/zenodo.24658654";
+    content: "Stress-Testing Frontier AI for Africa (v1.2) · DOI 10.5281/zenodo.24658654";
     font-family: "IBM Plex Sans", -apple-system, sans-serif;
     font-size: 7.4pt;
     color: #65686E;
@@ -365,7 +365,7 @@ figure { scroll-margin-top: 16px; }
   .pt-fig thead { display: table-header-group; }
   .pt-fig tr { break-inside: avoid; }
 
-  /* Compact two-column or tight references so last page is balanced */
-  .pp-refs { max-width: none; font-size: 7.6pt; line-height: 1.36; margin-top: 7pt; }
-  .pp-refs li { grid-template-columns: 24pt minmax(0, 1fr); margin-top: 3.5pt; break-inside: avoid; }
+  /* Compact references so final page (Page 20) stays balanced with zero orphan page */
+  .pp-refs { max-width: none; font-size: 7.2pt; line-height: 1.26; margin-top: 5pt; }
+  .pp-refs li { grid-template-columns: 22pt minmax(0, 1fr); margin-top: 2pt; break-inside: avoid; }
 }

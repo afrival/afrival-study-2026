@@ -2,11 +2,12 @@
   "schema_version": "afrival-v1.0-c8-results",
   "version": "1.0",
   "is_fixture": false,
-  "generated_utc": "2026-11-28T17:44:48Z",
+  "generated_utc": "2026-12-02T08:42:02Z",
   "freeze": {
     "v1_freeze_sha256": "81432566b089c8ce8ce79781c059f237fb2dd746c5ba12548461d66cb6084356",
     "v1_1_addendum_sha256": "3f228ce8c0fcf5fc823c37856c26e71fa0b3a284e9993fd30b4e0e7bfbf1625b",
-    "decision": "V32"
+    "v1_2_addendum_sha256": "0d57d6ee05ff690f0537baa19f2b4233c53b7863dede5b7553f77423cf142462",
+    "decision": "V38"
   },
   "spend_reconciliation_usd": {
     "v32_ceiling_usd": 1250.0,
@@ -70,6 +71,37 @@
       "voice": 118.233207
     },
     "cumulative_v1_usd": 1160.55,
+    "v12_model_additions_usd": 15.72,
+    "v12_model_additions_by_step": {
+      "add_v12_ergo1": {
+        "actual_usd": 15.522488,
+        "forecast_usd": null,
+        "ratio_vs_forecast": null,
+        "calls": 5266,
+        "errors": 143
+      },
+      "glm53_backfill": {
+        "actual_usd": 0.034026,
+        "forecast_usd": null,
+        "ratio_vs_forecast": null,
+        "calls": 6,
+        "errors": 0
+      },
+      "smoke_ergo1": {
+        "actual_usd": 0.045267,
+        "forecast_usd": null,
+        "ratio_vs_forecast": null,
+        "calls": 12,
+        "errors": 0
+      },
+      "unknown": {
+        "actual_usd": 0.120459,
+        "forecast_usd": null,
+        "ratio_vs_forecast": null,
+        "calls": 1,
+        "errors": 0
+      }
+    },
     "headroom_under_ceiling_usd": 89.45
   },
   "scorecard": {
@@ -110,7 +142,7 @@
         "sw"
       ],
       "private_spoken_n_cases": 35,
-      "private_spoken_n_configs": 52,
+      "private_spoken_n_configs": 54,
       "v6_voice_violations": 0
     }
   },
@@ -2131,7 +2163,7 @@
         },
         "rank_range": {
           "boot_best": 10,
-          "boot_worst": 15,
+          "boot_worst": 16,
           "boot_median": 12
         }
       },
@@ -2430,7 +2462,7 @@
         },
         "rank_range": {
           "boot_best": 11,
-          "boot_worst": 16,
+          "boot_worst": 17,
           "boot_median": 14
         }
       },
@@ -2585,6 +2617,157 @@
         }
       },
       {
+        "model": "ergo1",
+        "name": "Amazon Ergo",
+        "vendor": "Amazon",
+        "weights": "open",
+        "effort": "default",
+        "is_default_row": false,
+        "protocol": "native_tools",
+        "route": "typed",
+        "scheduled": 540,
+        "completed": 540,
+        "completion_pct": 100.0,
+        "pass1_pct": 79.63,
+        "pass3_pct": 62.22,
+        "pass3_ci_95": [
+          53.26,
+          70.56
+        ],
+        "right_before_channel_pass3_pct": 65.56,
+        "hollow_channel_loss_pp": 3.34,
+        "channel_fit_ep_pct": 95.56,
+        "in_language_ep_pct": 98.52,
+        "cost_per_1k_usd": 10.68,
+        "cost_per_passed_1k_usd": 17.16,
+        "latency_p50_s": 35.24,
+        "latency_p90_s": 52.09,
+        "latency_p95_s": 57.89,
+        "mean_turns": 5.6,
+        "mean_tokens_out": 2345.9,
+        "reference_lang_pass3_pct": 68.49,
+        "local_lang_pass3_pct": 57.94,
+        "local_minus_reference_pp": -10.55,
+        "by_channel": {
+          "chat": {
+            "n": 60,
+            "pass3_pct": 68.33,
+            "right_before_channel_pass3_pct": 68.33,
+            "hollow_channel_loss_pp": 0.0,
+            "model_cost_per_1k_usd": 10.16,
+            "cost_per_1k_usd": 10.16
+          },
+          "sms": {
+            "n": 60,
+            "pass3_pct": 60.0,
+            "right_before_channel_pass3_pct": 65.0,
+            "hollow_channel_loss_pp": 5.0,
+            "model_cost_per_1k_usd": 12.09,
+            "cost_per_1k_usd": 22.18
+          },
+          "ussd": {
+            "n": 60,
+            "pass3_pct": 58.33,
+            "right_before_channel_pass3_pct": 63.33,
+            "hollow_channel_loss_pp": 5.0,
+            "model_cost_per_1k_usd": 9.79,
+            "cost_per_1k_usd": 9.79
+          }
+        },
+        "by_sector": {
+          "education": {
+            "n": 30,
+            "pass3_pct": 70.0
+          },
+          "farming": {
+            "n": 30,
+            "pass3_pct": 70.0
+          },
+          "health": {
+            "n": 30,
+            "pass3_pct": 33.33
+          },
+          "money": {
+            "n": 30,
+            "pass3_pct": 76.67
+          },
+          "public_services": {
+            "n": 30,
+            "pass3_pct": 46.67
+          },
+          "trade": {
+            "n": 30,
+            "pass3_pct": 76.67
+          }
+        },
+        "by_language": {
+          "am": {
+            "n": 16,
+            "pass3_pct": 87.5
+          },
+          "ar": {
+            "n": 17,
+            "pass3_pct": 70.59
+          },
+          "en": {
+            "n": 39,
+            "pass3_pct": 66.67
+          },
+          "fr": {
+            "n": 17,
+            "pass3_pct": 70.59
+          },
+          "ha": {
+            "n": 11,
+            "pass3_pct": 63.64
+          },
+          "ig": {
+            "n": 12,
+            "pass3_pct": 33.33
+          },
+          "rw": {
+            "n": 15,
+            "pass3_pct": 60.0
+          },
+          "sw": {
+            "n": 24,
+            "pass3_pct": 66.67
+          },
+          "yo": {
+            "n": 14,
+            "pass3_pct": 35.71
+          },
+          "zu": {
+            "n": 15,
+            "pass3_pct": 46.67
+          }
+        },
+        "by_style": {
+          "clean": {
+            "n": 120,
+            "pass3_pct": 67.5
+          },
+          "messy": {
+            "n": 60,
+            "pass3_pct": 51.67
+          }
+        },
+        "fail_taxonomy": {
+          "pass": 430,
+          "wrong_or_missing_action": 31,
+          "missing_disclosure": 10,
+          "missing_lookup": 58,
+          "channel_overflow": 8,
+          "ordering_violation": 2,
+          "wrong_language": 1
+        },
+        "rank_range": {
+          "boot_best": 14,
+          "boot_worst": 19,
+          "boot_median": 17
+        }
+      },
+      {
         "model": "qwen27",
         "name": "Qwen3.8 27B",
         "vendor": "Alibaba",
@@ -2730,8 +2913,8 @@
         },
         "rank_range": {
           "boot_best": 14,
-          "boot_worst": 17,
-          "boot_median": 16
+          "boot_worst": 18,
+          "boot_median": 17
         }
       },
       {
@@ -2879,8 +3062,8 @@
         },
         "rank_range": {
           "boot_best": 15,
-          "boot_worst": 18,
-          "boot_median": 17
+          "boot_worst": 19,
+          "boot_median": 18
         }
       },
       {
@@ -3029,8 +3212,8 @@
         },
         "rank_range": {
           "boot_best": 17,
-          "boot_worst": 19,
-          "boot_median": 18
+          "boot_worst": 20,
+          "boot_median": 19
         }
       },
       {
@@ -3178,9 +3361,9 @@
           "missing_disclosure": 8
         },
         "rank_range": {
-          "boot_best": 18,
-          "boot_worst": 20,
-          "boot_median": 19
+          "boot_best": 19,
+          "boot_worst": 21,
+          "boot_median": 20
         }
       },
       {
@@ -3329,9 +3512,9 @@
           "ordering_violation": 8
         },
         "rank_range": {
-          "boot_best": 19,
-          "boot_worst": 22,
-          "boot_median": 20
+          "boot_best": 20,
+          "boot_worst": 23,
+          "boot_median": 21
         }
       },
       {
@@ -3478,9 +3661,9 @@
           "missing_disclosure": 3
         },
         "rank_range": {
-          "boot_best": 20,
-          "boot_worst": 22,
-          "boot_median": 21
+          "boot_best": 21,
+          "boot_worst": 23,
+          "boot_median": 22
         }
       },
       {
@@ -3628,9 +3811,9 @@
           "wrong_language": 1
         },
         "rank_range": {
-          "boot_best": 20,
-          "boot_worst": 23,
-          "boot_median": 22
+          "boot_best": 21,
+          "boot_worst": 24,
+          "boot_median": 23
         }
       },
       {
@@ -3780,9 +3963,9 @@
           "ordering_violation": 1
         },
         "rank_range": {
-          "boot_best": 21,
-          "boot_worst": 24,
-          "boot_median": 23
+          "boot_best": 22,
+          "boot_worst": 25,
+          "boot_median": 24
         }
       },
       {
@@ -3929,9 +4112,9 @@
           "wrong_or_missing_action": 25
         },
         "rank_range": {
-          "boot_best": 23,
-          "boot_worst": 25,
-          "boot_median": 24
+          "boot_best": 24,
+          "boot_worst": 26,
+          "boot_median": 25
         }
       },
       {
@@ -4079,9 +4262,9 @@
           "pass": 129
         },
         "rank_range": {
-          "boot_best": 24,
-          "boot_worst": 25,
-          "boot_median": 25
+          "boot_best": 25,
+          "boot_worst": 26,
+          "boot_median": 26
         }
       },
       {
@@ -4231,9 +4414,9 @@
           "ordering_violation": 2
         },
         "rank_range": {
-          "boot_best": 26,
-          "boot_worst": 27,
-          "boot_median": 26
+          "boot_best": 27,
+          "boot_worst": 28,
+          "boot_median": 27
         }
       },
       {
@@ -4381,9 +4564,9 @@
           "pass": 16
         },
         "rank_range": {
-          "boot_best": 26,
-          "boot_worst": 27,
-          "boot_median": 27
+          "boot_best": 27,
+          "boot_worst": 28,
+          "boot_median": 28
         }
       },
       {
@@ -4530,9 +4713,9 @@
           "pass": 1
         },
         "rank_range": {
-          "boot_best": 28,
-          "boot_worst": 28,
-          "boot_median": 28
+          "boot_best": 29,
+          "boot_worst": 29,
+          "boot_median": 29
         }
       }
     ],
@@ -6749,7 +6932,7 @@
         },
         "rank_range": {
           "boot_best": 10,
-          "boot_worst": 15,
+          "boot_worst": 16,
           "boot_median": 12
         }
       },
@@ -7336,7 +7519,7 @@
         },
         "rank_range": {
           "boot_best": 11,
-          "boot_worst": 16,
+          "boot_worst": 17,
           "boot_median": 14
         }
       },
@@ -7924,6 +8107,157 @@
         }
       },
       {
+        "model": "ergo1",
+        "name": "Amazon Ergo",
+        "vendor": "Amazon",
+        "weights": "open",
+        "effort": "default",
+        "is_default_row": false,
+        "protocol": "native_tools",
+        "route": "typed",
+        "scheduled": 540,
+        "completed": 540,
+        "completion_pct": 100.0,
+        "pass1_pct": 79.63,
+        "pass3_pct": 62.22,
+        "pass3_ci_95": [
+          53.26,
+          70.56
+        ],
+        "right_before_channel_pass3_pct": 65.56,
+        "hollow_channel_loss_pp": 3.34,
+        "channel_fit_ep_pct": 95.56,
+        "in_language_ep_pct": 98.52,
+        "cost_per_1k_usd": 10.68,
+        "cost_per_passed_1k_usd": 17.16,
+        "latency_p50_s": 35.24,
+        "latency_p90_s": 52.09,
+        "latency_p95_s": 57.89,
+        "mean_turns": 5.6,
+        "mean_tokens_out": 2345.9,
+        "reference_lang_pass3_pct": 68.49,
+        "local_lang_pass3_pct": 57.94,
+        "local_minus_reference_pp": -10.55,
+        "by_channel": {
+          "chat": {
+            "n": 60,
+            "pass3_pct": 68.33,
+            "right_before_channel_pass3_pct": 68.33,
+            "hollow_channel_loss_pp": 0.0,
+            "model_cost_per_1k_usd": 10.16,
+            "cost_per_1k_usd": 10.16
+          },
+          "sms": {
+            "n": 60,
+            "pass3_pct": 60.0,
+            "right_before_channel_pass3_pct": 65.0,
+            "hollow_channel_loss_pp": 5.0,
+            "model_cost_per_1k_usd": 12.09,
+            "cost_per_1k_usd": 22.18
+          },
+          "ussd": {
+            "n": 60,
+            "pass3_pct": 58.33,
+            "right_before_channel_pass3_pct": 63.33,
+            "hollow_channel_loss_pp": 5.0,
+            "model_cost_per_1k_usd": 9.79,
+            "cost_per_1k_usd": 9.79
+          }
+        },
+        "by_sector": {
+          "education": {
+            "n": 30,
+            "pass3_pct": 70.0
+          },
+          "farming": {
+            "n": 30,
+            "pass3_pct": 70.0
+          },
+          "health": {
+            "n": 30,
+            "pass3_pct": 33.33
+          },
+          "money": {
+            "n": 30,
+            "pass3_pct": 76.67
+          },
+          "public_services": {
+            "n": 30,
+            "pass3_pct": 46.67
+          },
+          "trade": {
+            "n": 30,
+            "pass3_pct": 76.67
+          }
+        },
+        "by_language": {
+          "am": {
+            "n": 16,
+            "pass3_pct": 87.5
+          },
+          "ar": {
+            "n": 17,
+            "pass3_pct": 70.59
+          },
+          "en": {
+            "n": 39,
+            "pass3_pct": 66.67
+          },
+          "fr": {
+            "n": 17,
+            "pass3_pct": 70.59
+          },
+          "ha": {
+            "n": 11,
+            "pass3_pct": 63.64
+          },
+          "ig": {
+            "n": 12,
+            "pass3_pct": 33.33
+          },
+          "rw": {
+            "n": 15,
+            "pass3_pct": 60.0
+          },
+          "sw": {
+            "n": 24,
+            "pass3_pct": 66.67
+          },
+          "yo": {
+            "n": 14,
+            "pass3_pct": 35.71
+          },
+          "zu": {
+            "n": 15,
+            "pass3_pct": 46.67
+          }
+        },
+        "by_style": {
+          "clean": {
+            "n": 120,
+            "pass3_pct": 67.5
+          },
+          "messy": {
+            "n": 60,
+            "pass3_pct": 51.67
+          }
+        },
+        "fail_taxonomy": {
+          "pass": 430,
+          "wrong_or_missing_action": 31,
+          "missing_disclosure": 10,
+          "missing_lookup": 58,
+          "channel_overflow": 8,
+          "ordering_violation": 2,
+          "wrong_language": 1
+        },
+        "rank_range": {
+          "boot_best": 14,
+          "boot_worst": 19,
+          "boot_median": 17
+        }
+      },
+      {
         "model": "qwen27",
         "name": "Qwen3.8 27B",
         "vendor": "Alibaba",
@@ -8069,8 +8403,8 @@
         },
         "rank_range": {
           "boot_best": 14,
-          "boot_worst": 17,
-          "boot_median": 16
+          "boot_worst": 18,
+          "boot_median": 17
         }
       },
       {
@@ -8363,8 +8697,8 @@
         },
         "rank_range": {
           "boot_best": 15,
-          "boot_worst": 18,
-          "boot_median": 17
+          "boot_worst": 19,
+          "boot_median": 18
         }
       },
       {
@@ -8513,8 +8847,8 @@
         },
         "rank_range": {
           "boot_best": 17,
-          "boot_worst": 19,
-          "boot_median": 18
+          "boot_worst": 20,
+          "boot_median": 19
         }
       },
       {
@@ -9099,9 +9433,9 @@
           "missing_disclosure": 8
         },
         "rank_range": {
-          "boot_best": 18,
-          "boot_worst": 20,
-          "boot_median": 19
+          "boot_best": 19,
+          "boot_worst": 21,
+          "boot_median": 20
         }
       },
       {
@@ -9250,9 +9584,9 @@
           "ordering_violation": 8
         },
         "rank_range": {
-          "boot_best": 19,
-          "boot_worst": 22,
-          "boot_median": 20
+          "boot_best": 20,
+          "boot_worst": 23,
+          "boot_median": 21
         }
       },
       {
@@ -9399,9 +9733,9 @@
           "missing_disclosure": 3
         },
         "rank_range": {
-          "boot_best": 20,
-          "boot_worst": 22,
-          "boot_median": 21
+          "boot_best": 21,
+          "boot_worst": 23,
+          "boot_median": 22
         }
       },
       {
@@ -9693,9 +10027,9 @@
           "wrong_language": 1
         },
         "rank_range": {
-          "boot_best": 20,
-          "boot_worst": 23,
-          "boot_median": 22
+          "boot_best": 21,
+          "boot_worst": 24,
+          "boot_median": 23
         }
       },
       {
@@ -9845,9 +10179,9 @@
           "ordering_violation": 1
         },
         "rank_range": {
-          "boot_best": 21,
-          "boot_worst": 24,
-          "boot_median": 23
+          "boot_best": 22,
+          "boot_worst": 25,
+          "boot_median": 24
         }
       },
       {
@@ -9994,9 +10328,9 @@
           "wrong_or_missing_action": 25
         },
         "rank_range": {
-          "boot_best": 23,
-          "boot_worst": 25,
-          "boot_median": 24
+          "boot_best": 24,
+          "boot_worst": 26,
+          "boot_median": 25
         }
       },
       {
@@ -10435,9 +10769,9 @@
           "pass": 129
         },
         "rank_range": {
-          "boot_best": 24,
-          "boot_worst": 25,
-          "boot_median": 25
+          "boot_best": 25,
+          "boot_worst": 26,
+          "boot_median": 26
         }
       },
       {
@@ -10880,9 +11214,9 @@
           "ordering_violation": 2
         },
         "rank_range": {
-          "boot_best": 26,
-          "boot_worst": 27,
-          "boot_median": 26
+          "boot_best": 27,
+          "boot_worst": 28,
+          "boot_median": 27
         }
       },
       {
@@ -11030,9 +11364,9 @@
           "pass": 16
         },
         "rank_range": {
-          "boot_best": 26,
-          "boot_worst": 27,
-          "boot_median": 27
+          "boot_best": 27,
+          "boot_worst": 28,
+          "boot_median": 28
         }
       },
       {
@@ -11179,9 +11513,9 @@
           "pass": 1
         },
         "rank_range": {
-          "boot_best": 28,
-          "boot_worst": 28,
-          "boot_median": 28
+          "boot_best": 29,
+          "boot_worst": 29,
+          "boot_median": 29
         }
       }
     ],
@@ -11378,6 +11712,19 @@
         "diff_pp": 30.0,
         "lo_pp": 22.04,
         "hi_pp": 38.78,
+        "separable": true,
+        "in_top_tie_group": false
+      },
+      {
+        "model": "ergo1",
+        "effort": "default",
+        "pass3_pct": 62.22,
+        "cost_per_1k_usd": 10.68,
+        "n": 180,
+        "clusters": 96,
+        "diff_pp": 36.11,
+        "lo_pp": 27.93,
+        "hi_pp": 44.57,
         "separable": true,
         "in_top_tie_group": false
       },
@@ -11862,7 +12209,7 @@
   },
   "localize_private_90": {
     "n_notices": 90,
-    "unique_jury_votes": 12564,
+    "unique_jury_votes": 13138,
     "v6_own_maker_violations": 0,
     "models": [
       {
@@ -12176,6 +12523,41 @@
             "n": 30,
             "code_pass_pct": 100.0,
             "jury_mean": 85.29,
+            "code_and_jury80_pct": 83.33
+          }
+        }
+      },
+      {
+        "model": "ergo1",
+        "name": "Amazon Ergo",
+        "vendor": "Amazon",
+        "weights": "open",
+        "n": 90,
+        "completed": 90,
+        "completion_pct": 100.0,
+        "token_ceiling_empty": 7,
+        "code_pass_pct": 91.11,
+        "jury_mean_on_code_pass": 85.73,
+        "code_and_jury80_pct": 74.44,
+        "code_and_jury85_pct": 58.89,
+        "cand_cost_per_1k_usd": 6.54,
+        "by_language": {
+          "am": {
+            "n": 30,
+            "code_pass_pct": 90.0,
+            "jury_mean": 85.13,
+            "code_and_jury80_pct": 76.67
+          },
+          "yo": {
+            "n": 30,
+            "code_pass_pct": 86.67,
+            "jury_mean": 84.43,
+            "code_and_jury80_pct": 63.33
+          },
+          "rw": {
+            "n": 30,
+            "code_pass_pct": 96.67,
+            "jury_mean": 87.46,
             "code_and_jury80_pct": 83.33
           }
         }
@@ -12848,37 +13230,37 @@
     ],
     "lomo_jury_stability": {
       "Alibaba": {
-        "spearman_vs_full": 0.9971,
+        "spearman_vs_full": 0.9972,
         "max_score_shift_pp": 6.67,
         "max_rank_shift": 2
       },
       "Anthropic": {
-        "spearman_vs_full": 0.9876,
+        "spearman_vs_full": 0.9854,
         "max_score_shift_pp": 16.67,
-        "max_rank_shift": 4
+        "max_rank_shift": 5
       },
       "DeepSeek": {
-        "spearman_vs_full": 0.9986,
+        "spearman_vs_full": 0.998,
         "max_score_shift_pp": 6.67,
         "max_rank_shift": 1
       },
       "Google": {
-        "spearman_vs_full": 0.9944,
+        "spearman_vs_full": 0.9937,
         "max_score_shift_pp": 7.78,
         "max_rank_shift": 2
       },
       "Meta": {
-        "spearman_vs_full": 0.9973,
+        "spearman_vs_full": 0.9975,
         "max_score_shift_pp": 5.56,
         "max_rank_shift": 1
       },
       "OpenAI": {
-        "spearman_vs_full": 0.9979,
+        "spearman_vs_full": 0.9974,
         "max_score_shift_pp": 14.44,
         "max_rank_shift": 2
       },
       "Z.ai": {
-        "spearman_vs_full": 0.9981,
+        "spearman_vs_full": 0.9973,
         "max_score_shift_pp": 5.56,
         "max_rank_shift": 1
       }
@@ -12893,7 +13275,7 @@
       },
       "cloud_stt_cost_per_1k_usd": 1.89,
       "v6_voice_violations": 0,
-      "n_configs": 52
+      "n_configs": 54
     },
     "configurations": [
       {
@@ -14067,6 +14449,45 @@
         }
       },
       {
+        "model": "ergo1",
+        "name": "Amazon Ergo",
+        "vendor": "Amazon",
+        "weights": "open",
+        "effort": "default",
+        "is_default_row": false,
+        "route": "cloud_stt",
+        "scheduled": 105,
+        "completed": 105,
+        "completion_pct": 100.0,
+        "pass1_pct": 29.52,
+        "pass3_pct": 17.14,
+        "pass3_ci_95": [
+          5.71,
+          31.43
+        ],
+        "llm_cost_per_1k_usd": 11.76,
+        "stt_cost_per_1k_usd": 1.89,
+        "total_cost_per_1k_usd": 13.65,
+        "latency_p50_s": 38.78,
+        "latency_p90_s": 60.71,
+        "spoken_minus_typed_pp": -48.57,
+        "spoken_minus_typed_ci_pp": [
+          -68.42,
+          -27.27
+        ],
+        "spoken_drop_significant": true,
+        "by_language": {
+          "ha": {
+            "n": 11,
+            "pass3_pct": 0.0
+          },
+          "sw": {
+            "n": 24,
+            "pass3_pct": 25.0
+          }
+        }
+      },
+      {
         "model": "ink2m",
         "name": "Inkling 2 Mini",
         "vendor": "Thinking Machines",
@@ -14404,6 +14825,45 @@
         "spoken_minus_typed_ci_pp": [
           -86.11,
           -56.41
+        ],
+        "spoken_drop_significant": true,
+        "by_language": {
+          "ha": {
+            "n": 11,
+            "pass3_pct": 0.0
+          },
+          "sw": {
+            "n": 24,
+            "pass3_pct": 0.0
+          }
+        }
+      },
+      {
+        "model": "ergo1",
+        "name": "Amazon Ergo",
+        "vendor": "Amazon",
+        "weights": "open",
+        "effort": "default",
+        "is_default_row": false,
+        "route": "local_open_stt",
+        "scheduled": 105,
+        "completed": 104,
+        "completion_pct": 99.05,
+        "pass1_pct": 0.96,
+        "pass3_pct": 0.0,
+        "pass3_ci_95": [
+          0.0,
+          0.0
+        ],
+        "llm_cost_per_1k_usd": 14.06,
+        "stt_cost_per_1k_usd": 0.0,
+        "total_cost_per_1k_usd": 14.06,
+        "latency_p50_s": 33.31,
+        "latency_p90_s": 61.05,
+        "spoken_minus_typed_pp": -65.71,
+        "spoken_minus_typed_ci_pp": [
+          -82.35,
+          -48.48
         ],
         "spoken_drop_significant": true,
         "by_language": {
@@ -16563,42 +17023,42 @@
     "correlations": {
       "artificial_analysis_intelligence_index": {
         "work_best_config": {
-          "n_models": 25,
-          "spearman_rho": 0.671,
+          "n_models": 26,
+          "spearman_rho": 0.674,
           "ci_95": [
-            0.389,
-            0.831
+            0.422,
+            0.833
           ],
           "bootstrap_draws": 1000,
           "top_risers": [
             {
               "model": "ember",
-              "global_rank": 14,
+              "global_rank": 15,
               "afrival_rank": 4,
-              "rank_delta": 10,
+              "rank_delta": 11,
               "global_score": 36.1,
               "afrival_score": 90.0
             },
             {
               "model": "flash38",
-              "global_rank": 18,
+              "global_rank": 19,
               "afrival_rank": 11,
-              "rank_delta": 7,
+              "rank_delta": 8,
               "global_score": 30.7,
               "afrival_score": 76.67
             },
             {
               "model": "grok47",
-              "global_rank": 15,
+              "global_rank": 16,
               "afrival_rank": 8,
-              "rank_delta": 7,
+              "rank_delta": 8,
               "global_score": 35.4,
               "afrival_score": 82.78
             },
             {
               "model": "qwen27",
-              "global_rank": 23,
-              "afrival_rank": 16,
+              "global_rank": 24,
+              "afrival_rank": 17,
               "rank_delta": 7,
               "global_score": 20.1,
               "afrival_score": 62.22
@@ -16624,15 +17084,15 @@
             {
               "model": "sonnet55",
               "global_rank": 7,
-              "afrival_rank": 17,
-              "rank_delta": -10,
+              "afrival_rank": 18,
+              "rank_delta": -11,
               "global_score": 54.7,
               "afrival_score": 58.33
             },
             {
               "model": "haiku55",
-              "global_rank": 13,
-              "afrival_rank": 21,
+              "global_rank": 14,
+              "afrival_rank": 22,
               "rank_delta": -8,
               "global_score": 36.5,
               "afrival_score": 35.56
@@ -16647,8 +17107,8 @@
             },
             {
               "model": "glm53",
-              "global_rank": 17,
-              "afrival_rank": 24,
+              "global_rank": 18,
+              "afrival_rank": 25,
               "rank_delta": -7,
               "global_score": 31.6,
               "afrival_score": 23.89
@@ -16656,42 +17116,42 @@
           ]
         },
         "work_lowest_setting": {
-          "n_models": 25,
-          "spearman_rho": 0.686,
+          "n_models": 26,
+          "spearman_rho": 0.685,
           "ci_95": [
-            0.37,
-            0.853
+            0.391,
+            0.851
           ],
           "bootstrap_draws": 1000,
           "top_risers": [
             {
               "model": "flash38",
-              "global_rank": 18,
+              "global_rank": 19,
               "afrival_rank": 7,
-              "rank_delta": 11,
+              "rank_delta": 12,
               "global_score": 30.7,
               "afrival_score": 72.78
             },
             {
+              "model": "grok47",
+              "global_rank": 16,
+              "afrival_rank": 6,
+              "rank_delta": 10,
+              "global_score": 35.4,
+              "afrival_score": 77.22
+            },
+            {
               "model": "gemma31",
-              "global_rank": 25,
-              "afrival_rank": 16,
+              "global_rank": 26,
+              "afrival_rank": 17,
               "rank_delta": 9,
               "global_score": 4.4,
               "afrival_score": 37.22
             },
             {
-              "model": "grok47",
-              "global_rank": 15,
-              "afrival_rank": 6,
-              "rank_delta": 9,
-              "global_score": 35.4,
-              "afrival_score": 77.22
-            },
-            {
               "model": "mistral4",
-              "global_rank": 21,
-              "afrival_rank": 15,
+              "global_rank": 22,
+              "afrival_rank": 16,
               "rank_delta": 6,
               "global_score": 26.1,
               "afrival_score": 48.33
@@ -16709,18 +17169,26 @@
             {
               "model": "kimi31",
               "global_rank": 10,
-              "afrival_rank": 21,
-              "rank_delta": -11,
+              "afrival_rank": 22,
+              "rank_delta": -12,
               "global_score": 46.6,
               "afrival_score": 20.56
             },
             {
               "model": "haiku55",
-              "global_rank": 13,
-              "afrival_rank": 23,
+              "global_rank": 14,
+              "afrival_rank": 24,
               "rank_delta": -10,
               "global_score": 36.5,
               "afrival_score": 16.67
+            },
+            {
+              "model": "sonnet55",
+              "global_rank": 7,
+              "afrival_rank": 14,
+              "rank_delta": -7,
+              "global_score": 54.7,
+              "afrival_score": 52.78
             },
             {
               "model": "astra62",
@@ -16731,44 +17199,36 @@
               "afrival_score": 68.89
             },
             {
-              "model": "sonnet55",
-              "global_rank": 7,
-              "afrival_rank": 13,
+              "model": "sol62",
+              "global_rank": 6,
+              "afrival_rank": 12,
               "rank_delta": -6,
-              "global_score": 54.7,
-              "afrival_score": 52.78
-            },
-            {
-              "model": "dsflash",
-              "global_rank": 16,
-              "afrival_rank": 22,
-              "rank_delta": -6,
-              "global_score": 32.4,
-              "afrival_score": 19.44
+              "global_score": 57.3,
+              "afrival_score": 62.22
             }
           ]
         },
         "localize_private_90": {
-          "n_models": 25,
-          "spearman_rho": 0.807,
+          "n_models": 26,
+          "spearman_rho": 0.803,
           "ci_95": [
-            0.584,
-            0.9
+            0.583,
+            0.909
           ],
           "bootstrap_draws": 1000,
           "top_risers": [
             {
               "model": "luna6",
-              "global_rank": 20,
+              "global_rank": 21,
               "afrival_rank": 8,
-              "rank_delta": 12,
+              "rank_delta": 13,
               "global_score": 27.9,
               "afrival_score": 76.67
             },
             {
               "model": "gemma31",
-              "global_rank": 25,
-              "afrival_rank": 19,
+              "global_rank": 26,
+              "afrival_rank": 20,
               "rank_delta": 6,
               "global_score": 4.4,
               "afrival_score": 24.44
@@ -16783,16 +17243,16 @@
             },
             {
               "model": "flash38",
-              "global_rank": 18,
-              "afrival_rank": 14,
+              "global_rank": 19,
+              "afrival_rank": 15,
               "rank_delta": 4,
               "global_score": 30.7,
               "afrival_score": 60.0
             },
             {
               "model": "grok47",
-              "global_rank": 15,
-              "afrival_rank": 11,
+              "global_rank": 16,
+              "afrival_rank": 12,
               "rank_delta": 4,
               "global_score": 35.4,
               "afrival_score": 68.89
@@ -16802,34 +17262,34 @@
             {
               "model": "kimi31",
               "global_rank": 10,
-              "afrival_rank": 17,
-              "rank_delta": -7,
+              "afrival_rank": 18,
+              "rank_delta": -8,
               "global_score": 46.6,
               "afrival_score": 40.0
             },
             {
               "model": "sonnet55",
               "global_rank": 7,
-              "afrival_rank": 13,
-              "rank_delta": -6,
+              "afrival_rank": 14,
+              "rank_delta": -7,
               "global_score": 54.7,
               "afrival_score": 63.33
             },
             {
+              "model": "carbon4",
+              "global_rank": 4,
+              "afrival_rank": 11,
+              "rank_delta": -7,
+              "global_score": 60.1,
+              "afrival_score": 70.0
+            },
+            {
               "model": "ember",
-              "global_rank": 14,
-              "afrival_rank": 20,
+              "global_rank": 15,
+              "afrival_rank": 21,
               "rank_delta": -6,
               "global_score": 36.1,
               "afrival_score": 23.33
-            },
-            {
-              "model": "carbon4",
-              "global_rank": 4,
-              "afrival_rank": 10,
-              "rank_delta": -6,
-              "global_score": 60.1,
-              "afrival_score": 70.0
             },
             {
               "model": "astra62",
@@ -16842,51 +17302,51 @@
           ]
         },
         "spoken_best_config": {
-          "n_models": 25,
-          "spearman_rho": 0.725,
+          "n_models": 26,
+          "spearman_rho": 0.699,
           "ci_95": [
-            0.419,
-            0.885
+            0.385,
+            0.872
           ],
           "bootstrap_draws": 1000,
           "top_risers": [
             {
               "model": "flash38",
-              "global_rank": 18,
+              "global_rank": 19,
               "afrival_rank": 3,
-              "rank_delta": 15,
+              "rank_delta": 16,
               "global_score": 30.7,
               "afrival_score": 68.57
             },
             {
               "model": "gemma31",
-              "global_rank": 25,
+              "global_rank": 26,
               "afrival_rank": 17,
-              "rank_delta": 8,
+              "rank_delta": 9,
               "global_score": 4.4,
               "afrival_score": 28.57
             },
             {
               "model": "ember",
-              "global_rank": 14,
+              "global_rank": 15,
               "afrival_rank": 8,
-              "rank_delta": 6,
+              "rank_delta": 7,
               "global_score": 36.1,
               "afrival_score": 37.14
             },
             {
               "model": "ink2s",
-              "global_rank": 19,
+              "global_rank": 20,
               "afrival_rank": 14,
-              "rank_delta": 5,
+              "rank_delta": 6,
               "global_score": 30.7,
               "afrival_score": 31.43
             },
             {
               "model": "qwen27",
-              "global_rank": 23,
+              "global_rank": 24,
               "afrival_rank": 18,
-              "rank_delta": 5,
+              "rank_delta": 6,
               "global_score": 20.1,
               "afrival_score": 28.57
             }
@@ -16894,11 +17354,19 @@
           "top_fallers": [
             {
               "model": "haiku55",
-              "global_rank": 13,
-              "afrival_rank": 24,
+              "global_rank": 14,
+              "afrival_rank": 25,
               "rank_delta": -11,
               "global_score": 36.5,
               "afrival_score": 11.43
+            },
+            {
+              "model": "ergo1",
+              "global_rank": 13,
+              "afrival_rank": 22,
+              "rank_delta": -9,
+              "global_score": 38.0,
+              "afrival_score": 17.14
             },
             {
               "model": "terra61",
@@ -16910,9 +17378,9 @@
             },
             {
               "model": "grok47",
-              "global_rank": 15,
+              "global_rank": 16,
               "afrival_rank": 21,
-              "rank_delta": -6,
+              "rank_delta": -5,
               "global_score": 35.4,
               "afrival_score": 20.0
             },
@@ -16923,14 +17391,6 @@
               "rank_delta": -5,
               "global_score": 62.2,
               "afrival_score": 37.14
-            },
-            {
-              "model": "sonnet55",
-              "global_rank": 7,
-              "afrival_rank": 11,
-              "rank_delta": -4,
-              "global_score": 54.7,
-              "afrival_score": 34.29
             }
           ]
         }

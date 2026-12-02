@@ -42,6 +42,10 @@ WORK_CASES_PATH = STAGE2 / "step3_work/work_private_180.json"
 S1_ANALYSIS_PATH = S1_W3 / "study1_final_analysis.json"
 S1_SYSA_EPS_PATH = S1_W3 / "sysa/sysa_work_private_180_episodes.jsonl"
 COMPARATORS_PATH = REPO / "benchmark/v1/freeze/comparators_v1.json"
+COMP_ADDITIONS_PATH = STAGE2 / "step4_freeze/comparators_v1_additions.json"
+ROSTER_PATH = STAGE2 / "step4_freeze/frozen_roster_v1.json"
+ROSTER_ADDITIONS_PATH = STAGE2 / "step4_freeze/roster_additions.json"
+READER_FE_ANCHOR_PATH = STAGE2 / "step4_freeze/reader_fe_v1.json"
 FLUENCY_SUMMARY_PATH = HERE / "fluency_audit/work_fluency_summary.json"
 FLUENCY_JURY_PATH = HERE / "fluency_audit/work_fluency_jury.jsonl"
 FLUENCY_LEDGER_PATH = HERE / "fluency_audit/fluency_audit_ledger.jsonl"
@@ -171,8 +175,31 @@ def _pct_q(vals: list[float], q: float) -> float | None:
     return round(s[idx], 2)
 
 
+def _load_anchored_fe(section: str) -> tuple[dict[str, float], dict[str, float]] | None:
+    """Load frozen v1.0 reader fixed effects (Decision V38) for strict 0.00 retroactive score invariance."""
+    if not READER_FE_ANCHOR_PATH.exists():
+        return None
+    doc = json.loads(READER_FE_ANCHOR_PATH.read_text(encoding="utf-8"))
+    sec = doc.get(section)
+    if not sec or not sec.get("reader_fixed_effects_exact"):
+        return None
+    return sec["reader_fixed_effects"], sec["reader_fixed_effects_exact"]
+
+
+def _apply_anchored_fe(
+    item_reader_scores: dict[str, dict[str, float]],
+    b_round: dict[str, float],
+    b_exact: dict[str, float],
+) -> tuple[dict[str, float], dict[str, float]]:
+    mu = {
+        it: sum(sc - b_exact[r] for r, sc in rm.items()) / len(rm)
+        for it, rm in item_reader_scores.items()
+    }
+    return dict(b_round), mu
+
+
 def compute_localize_calibration() -> dict[str, Any]:
-    """Compute exact additive reader-offset calibration on `c7_localize_jury.jsonl`."""
+    """Compute exact additive reader-offset calibration on `c7_localize_jury.jsonl` (anchored to v1.0 b_r when present)."""
     code_pass: dict[tuple[str, str], bool] = {}
     for c in _load_jsonl(V1_LOC_CAND_PATH):
         code_pass[(c["model"], c["notice_id"])] = bool((c.get("code") or {}).get("code_pass"))
@@ -181,6 +208,7 @@ def compute_localize_calibration() -> dict[str, Any]:
     reader_err: dict[str, int] = collections.Counter()
     item_meta: dict[str, tuple[str, str]] = {}
     loc_rows = _load_jsonl(V1_LOC_JURY_PATH)
+    err_slots: set[tuple[str, str]] = set()
     for row in loc_rows:
         rid = row["reader_id"]
         ik = row["item_key"]
@@ -188,9 +216,16 @@ def compute_localize_calibration() -> dict[str, Any]:
         if row.get("score") is not None and not row.get("error"):
             item_scores[ik][rid] = float(row["score"])
         else:
+            err_slots.add((rid, ik))
+    for rid, ik in err_slots:
+        if rid not in item_scores.get(ik, {}):
             reader_err[rid] += 1
 
-    b_r, mu_cal = _fit_additive_reader_fe(item_scores)
+    anc = _load_anchored_fe("localize")
+    if anc is not None:
+        b_r, mu_cal = _apply_anchored_fe(item_scores, anc[0], anc[1])
+    else:
+        b_r, mu_cal = _fit_additive_reader_fe(item_scores)
 
     by_model_cal: dict[str, dict[str, Any]] = {}
     models = sorted({m for m, _ in item_meta.values()})
@@ -239,15 +274,23 @@ def compute_fluency_calibration(fluency: dict[str, Any] | None) -> dict[str, Any
     item_scores: dict[str, dict[str, float]] = collections.defaultdict(dict)
     reader_err: dict[str, int] = collections.Counter()
     jury_rows = _load_jsonl(FLUENCY_JURY_PATH)
+    err_slots_f: set[tuple[str, str]] = set()
     for row in jury_rows:
         rid = row["reader_id"]
         ik = row["item_key"]
         if row.get("score") is not None and not row.get("error"):
             item_scores[ik][rid] = float(row["score"])
         else:
+            err_slots_f.add((rid, ik))
+    for rid, ik in err_slots_f:
+        if rid not in item_scores.get(ik, {}):
             reader_err[rid] += 1
 
-    b_r, mu_cal = _fit_additive_reader_fe(item_scores)
+    anc = _load_anchored_fe("fluency_v34")
+    if anc is not None:
+        b_r, mu_cal = _apply_anchored_fe(item_scores, anc[0], anc[1])
+    else:
+        b_r, mu_cal = _fit_additive_reader_fe(item_scores)
 
     # Group by (tag, case_id) -> {ridx: (raw_mean, cal_mean, common5_mean)}
     by_tag: dict[str, dict[str, dict[int, tuple[float, float, float | None]]]] = collections.defaultdict(
@@ -551,6 +594,17 @@ def main() -> None:
     v1 = json.loads(V1_RESULTS_PATH.read_text(encoding="utf-8"))
     s1 = json.loads(S1_ANALYSIS_PATH.read_text(encoding="utf-8"))
     comp = json.loads(COMPARATORS_PATH.read_text(encoding="utf-8"))
+    if COMP_ADDITIONS_PATH.exists():
+        _cadd = json.loads(COMP_ADDITIONS_PATH.read_text(encoding="utf-8"))
+        comp = dict(comp)
+        comp["rows"] = list(comp.get("rows") or []) + list(_cadd.get("rows") or [])
+    roster_meta: dict[str, dict[str, Any]] = {}
+    if ROSTER_PATH.exists():
+        for mid, mrec in (json.loads(ROSTER_PATH.read_text(encoding="utf-8")).get("models") or {}).items():
+            roster_meta[mid] = {"release_wave": "v1.0", "evaluated_date": "2026-11-28", **mrec}
+    if ROSTER_ADDITIONS_PATH.exists():
+        for mid, mrec in (json.loads(ROSTER_ADDITIONS_PATH.read_text(encoding="utf-8")).get("models") or {}).items():
+            roster_meta[mid] = dict(mrec)
     hear_v2 = json.loads(V2_HEAR_PATH.read_text(encoding="utf-8"))
 
     fluency = json.loads(FLUENCY_SUMMARY_PATH.read_text(encoding="utf-8")) if FLUENCY_SUMMARY_PATH.exists() else None
@@ -651,7 +705,8 @@ def main() -> None:
         usc = ussd_screen_lat.get(m, [])
         urd = ussd_round_lat.get(m, [])
 
-        name_clean = "GPT-6.2 Luna" if m == "luna6" else r["name"]
+        name_clean = "GPT-6 Luna" if m == "luna6" else r["name"]
+        rmeta = roster_meta.get(m, {})
         fl_row = fl_v1_map.get(m)
         if fl_row and fl_cal:
             fl_row = dict(fl_row)
@@ -663,6 +718,8 @@ def main() -> None:
             "vendor": r["vendor"],
             "weights": r["weights"],
             "best_effort": r["effort"],
+            "release_wave": rmeta.get("release_wave", "v1.0"),
+            "evaluated_date": rmeta.get("evaluated_date", "2026-11-28"),
             "aa_index": aa_map.get(m),
             "epoch_eci": ep_map.get(m),
             "work_pass3_pct": w,
@@ -712,8 +769,11 @@ def main() -> None:
 
     aa_rows = [x for x in master_28 if x["aa_index"] is not None]
     ep_rows = [x for x in master_28 if x["epoch_eci"] is not None]
+    aa_key = f"aa_v502_n{len(aa_rows)}"
+    ep_key = f"epoch_eci_n{len(ep_rows)}"
     correlations = {
-        "aa_v502_n25": {
+        aa_key: {
+            "n": len(aa_rows),
             "work": _spearman([x["aa_index"] for x in aa_rows], [x["work_pass3_pct"] for x in aa_rows]),
             "localize": _spearman([x["aa_index"] for x in aa_rows], [x["localize_jury80_pct"] for x in aa_rows]),
             "localize_cal": _spearman([x["aa_index"] for x in aa_rows], [x["localize_cal_jury80_pct"] for x in aa_rows]),
@@ -722,7 +782,8 @@ def main() -> None:
             "weakest_link_cal_3pillar": _spearman([x["aa_index"] for x in aa_rows], [x["weakest_link_cal_3pillar_pct"] for x in aa_rows]),
             "weakest_link_4channel": _spearman([x["aa_index"] for x in aa_rows], [x["weakest_link_4channel_pct"] for x in aa_rows]),
         },
-        "epoch_eci_n19": {
+        ep_key: {
+            "n": len(ep_rows),
             "work": _spearman([x["epoch_eci"] for x in ep_rows], [x["work_pass3_pct"] for x in ep_rows]),
             "localize": _spearman([x["epoch_eci"] for x in ep_rows], [x["localize_jury80_pct"] for x in ep_rows]),
             "spoken": _spearman([x["epoch_eci"] for x in ep_rows], [x["spoken_pass3_pct"] for x in ep_rows]),
@@ -778,6 +839,7 @@ def main() -> None:
         }
 
     v1_usd = float(v1["spend_reconciliation_usd"]["cumulative_v1_usd"])
+    v12_add_usd = float(v1["spend_reconciliation_usd"].get("v12_model_additions_usd") or 0.0)
     s1_usd = float(s1["spend_ledger"]["cumulative_total_usd"])
     v34_sanity_usd = float(sanity["cost_usd"]) if sanity else 0.0
     v34_full_usd = float(fluency["total_audit_spend_usd"]) if fluency else 0.0
@@ -789,15 +851,22 @@ def main() -> None:
             v34_sanity_usd = round(step_usd.get("v34_fluency_sanity", v34_sanity_usd), 4)
             v34_full_usd = round(step_usd.get("v34_fluency_full", 0.0) + step_usd.get("v34_fluency_cal_exact_5", 0.0), 4)
     pilot_usd = 158.0
-    audited_usd = round(v1_usd + s1_usd + v34_sanity_usd + v34_full_usd, 2)
+    audited_usd = round(v1_usd + v12_add_usd + s1_usd + v34_sanity_usd + v34_full_usd, 2)
     verified_recounts = compute_verified_recounts(master_28, hear_summary, dedup_ep, loc_cal, fl_cal)
 
+    open_rows = [x for x in master_28 if x["weights"] == "open"]
+    local_voice_scores = [
+        float(c["pass3_pct"])
+        for c in v1["spoken_work_private"]["configurations"]
+        if c.get("route") == "local_open_stt"
+    ]
     bundle = {
-        "schema_version": "afrival-v34-facts-part2-1.2",
+        "schema_version": "afrival-v38-facts-part2-2.0",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "spend_summary_usd": {
             "pilot_v0_1_approx_usd": pilot_usd,
             "v1_stage1_to_stage3_usd": round(v1_usd, 2),
+            "v12_model_additions_usd": round(v12_add_usd, 2),
             "adaptation_study1_usd": round(s1_usd, 2),
             "v34_fluency_sanity_usd": round(v34_sanity_usd, 4),
             "v34_fluency_full_usd": round(v34_full_usd, 2),
@@ -807,8 +876,10 @@ def main() -> None:
             "grand_total_incl_pilot_usd": round(pilot_usd + audited_usd, 2),
         },
         "headline_counts": {
-            "n_models": 28,
-            "n_open_weight": sum(1 for x in master_28 if x["weights"] == "open"),
+            "n_models": len(master_28),
+            "n_makers": len({x["vendor"] for x in master_28}),
+            "n_open_weight": len(open_rows),
+            "work_ge_80": sum(1 for x in master_28 if x["work_pass3_pct"] >= 80),
             "work_ge_90": sum(1 for x in master_28 if x["work_pass3_pct"] >= 90),
             "work_raw_ge_90": sum(1 for x in master_28 if x["work_raw_before_channel_pass3_pct"] >= 90),
             "weakest_link_ge_90_raw": sum(1 for x in master_28 if x["weakest_link_3pillar_pct"] >= 90),
@@ -819,8 +890,15 @@ def main() -> None:
             "weakest_link_ge_50": sum(1 for x in master_28 if x["weakest_link_3pillar_pct"] >= 50),
             "weakest_link_lt_50": sum(1 for x in master_28 if x["weakest_link_3pillar_pct"] < 50),
             "weakest_link_lt_50_cal": sum(1 for x in master_28 if x["weakest_link_cal_3pillar_pct"] < 50),
-            "open_weight_ge_90_any_full_pillar": 0,
-            "open_weight_local_voice_pass3_max_pct": 0.0,
+            "open_weight_ge_80_any_full_pillar": sum(
+                1 for x in open_rows
+                if x["work_pass3_pct"] >= 80 or x["localize_cal_jury80_pct"] >= 80 or x["spoken_pass3_pct"] >= 80
+            ),
+            "open_weight_ge_90_any_full_pillar": sum(
+                1 for x in open_rows
+                if x["work_pass3_pct"] >= 90 or x["localize_cal_jury80_pct"] >= 90 or x["spoken_pass3_pct"] >= 90
+            ),
+            "open_weight_local_voice_pass3_max_pct": max(local_voice_scores) if local_voice_scores else 0.0,
             "spoken_effort_mismatch_count": sum(1 for x in master_28 if x["spoken_effort_mismatch"]),
         },
         "correlations": correlations,
@@ -829,7 +907,7 @@ def main() -> None:
             "fluency_v34": fl_cal,
         },
         "verified_recounts": verified_recounts,
-        "master_28_models": master_28,
+        "master_models": master_28,
         "v33_sensitivity": v33_by_model,
         "hear_10_languages": hear_summary,
         "spoken_top_15": sorted(v1["spoken_work_private"]["configurations"], key=lambda x: -x["pass3_pct"])[:15],

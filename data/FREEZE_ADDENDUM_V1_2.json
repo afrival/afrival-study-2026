@@ -1,0 +1,26 @@
+{
+  "schema_version": "afrival-v1-freeze-addendum-1.2",
+  "addendum_id": "FREEZE_ADDENDUM_V1_2",
+  "created_utc": "2026-12-02T07:12:15Z",
+  "decision_ref": "docs/decisions.md (V38)",
+  "parent_freeze_v1_sha256": "81432566b089c8ce8ce79781c059f237fb2dd746c5ba12548461d66cb6084356",
+  "parent_freeze_v1_1_sha256": "3f228ce8c0fcf5fc823c37856c26e71fa0b3a284e9993fd30b4e0e7bfbf1625b",
+  "added_models": [
+    "ergo1"
+  ],
+  "note": "Pre-run cryptographic commitment for post-freeze model addition(s) under unchanged v1 tasks, grader, transcripts, and anchored v1.0 reader fixed effects.",
+  "artifact_hashes": {
+    "roster_additions_json": {
+      "path": "data/roster_additions.json",
+      "sha256": "5138141b425be87e2a8ca5dcd3b2af5f739bfcf6110267630f7438f22fec5933"
+    },
+    "comparators_v1_additions_json": {
+      "path": "data/comparators_v1_additions.json",
+      "sha256": "63221aedf07216bb674a1e03818b01a34f57fe075e5b8939463871b989189233"
+    },
+    "reader_fe_v1_json": {
+      "path": "data/reader_fe_v1.json",
+      "sha256": "3e3d31add72393da5f52694fb747a374ad4c8a404e946aac512ddc03e22f974b"
+    }
+  }
+}

@@ -77,7 +77,7 @@ def check_freeze_integrity() -> dict[str, Any]:
     errors: list[str] = []
     checked = 0
 
-    for stem in ("FREEZE_MANIFEST_V1", "FREEZE_MANIFEST_V1_1"):
+    for stem in ("FREEZE_MANIFEST_V1", "FREEZE_MANIFEST_V1_1", "FREEZE_ADDENDUM_V1_2"):
         m_path = ROOT / "data" / f"{stem}.json"
         s_path = ROOT / "data" / f"{stem}.sha256"
         expected = s_path.read_text(encoding="utf-8").strip().split()[0]
@@ -99,8 +99,25 @@ def check_freeze_integrity() -> dict[str, Any]:
         if actual != expected:
             errors.append(f"Frozen artifact {rel} ({key}) SHA-256 mismatch: expected {expected}, got {actual}")
 
+    add_manifest = json.loads((ROOT / "data/FREEZE_ADDENDUM_V1_2.json").read_text(encoding="utf-8"))
+    add_hashes = add_manifest.get("artifact_hashes", {})
+    for key, rel in (
+        ("roster_additions_json", "data/roster_additions.json"),
+        ("comparators_v1_additions_json", "data/comparators_v1_additions.json"),
+        ("reader_fe_v1_json", "data/reader_fe_v1.json"),
+    ):
+        fp = ROOT / rel
+        if not fp.is_file():
+            errors.append(f"Missing addendum artifact: {rel}")
+            continue
+        expected = add_hashes.get(key, {}).get("sha256")
+        actual = sha256_file(fp)
+        checked += 1
+        if actual != expected:
+            errors.append(f"Addendum artifact {rel} ({key}) SHA-256 mismatch: expected {expected}, got {actual}")
+
     return {
-        "name": "Pre-run cryptographic freeze (manifests + 9 artifacts)",
+        "name": "Pre-run cryptographic freeze (3 manifests + 12 artifacts)",
         "ok": not errors,
         "detail": f"{checked - len(errors)}/{checked} SHA-256 hashes matched",
         "errors": errors,
@@ -266,6 +283,11 @@ def check_summaries_and_non_own_maker() -> dict[str, Any]:
         vendor_by_tag = {tag: rec["vendor"] for tag, rec in raw_models.items()}
     else:
         vendor_by_tag = {m["tag"]: m["vendor"] for m in raw_models}
+    add_path = ROOT / "data/roster_additions.json"
+    if add_path.is_file():
+        adds = json.loads(add_path.read_text(encoding="utf-8")).get("models", {})
+        for tag, rec in adds.items():
+            vendor_by_tag[tag] = rec["vendor"]
 
     total_jury_rows = 0
     own_maker_violations = 0
@@ -286,27 +308,29 @@ def check_summaries_and_non_own_maker() -> dict[str, Any]:
 
     # 5. Headline counts consistency in facts_part2.json
     facts = json.loads((ROOT / "data/facts_part2.json").read_text(encoding="utf-8"))
-    models28 = facts["master_28_models"]
+    master = facts.get("master_models") or facts["master_28_models"]
     hc = facts["headline_counts"]
-    if len(models28) != 28 or hc["n_models"] != 28:
-        errors.append(f"Expected 28 models in facts_part2.json, got {len(models28)}")
-    if sum(1 for m in models28 if m["weights"] == "open") != 12:
-        errors.append("Expected 12 open-weight models in facts_part2.json")
-    if sum(1 for m in models28 if m["work_pass3_pct"] >= 80.0) != 9:
-        errors.append("Expected 9 models clearing >=80% typed Work")
-    if sum(1 for m in models28 if m["work_pass3_pct"] >= 90.0) != hc["work_ge_90"]:
+    n_models = len(master)
+    if n_models != hc["n_models"] or n_models != 29:
+        errors.append(f"Expected 29 models in facts_part2.json, got {n_models} (hc={hc['n_models']})")
+    if sum(1 for m in master if m["weights"] == "open") != hc["n_open_weight"]:
+        errors.append("Mismatch in open-weight model count in facts_part2.json")
+    if sum(1 for m in master if m["work_pass3_pct"] >= 80.0) != hc["work_ge_80"]:
+        errors.append("Mismatch in work_ge_80 headline count")
+    if sum(1 for m in master if m["work_pass3_pct"] >= 90.0) != hc["work_ge_90"]:
         errors.append("Mismatch in work_ge_90 headline count")
-    if sum(1 for m in models28 if m["weakest_link_cal_3pillar_pct"] >= 80.0) != 1:
-        errors.append("Expected 1 model clearing >=80% weakest-link floor")
-    if sum(1 for m in models28 if m["weakest_link_cal_3pillar_pct"] < 50.0) != 23:
-        errors.append("Expected 23 models below 50% weakest-link floor")
+    if sum(1 for m in master if m["weakest_link_cal_3pillar_pct"] >= 80.0) != hc["weakest_link_ge_80_cal"]:
+        errors.append("Mismatch in weakest_link_ge_80_cal headline count")
+    if sum(1 for m in master if m["weakest_link_cal_3pillar_pct"] < 50.0) != hc["weakest_link_lt_50_cal"]:
+        errors.append("Mismatch in weakest_link_lt_50_cal headline count")
 
+    n_summary_rows = len(typed_sum["models"]) + len(def_sum["full_rows"]) + len(sp_sum["routes"])
     return {
         "name": "Summary re-aggregation, non-own-maker & headline counts",
         "ok": not errors,
         "detail": (
-            f"89 open summary rows reconciled, {total_jury_rows:,} jury votes checked "
-            f"({own_maker_violations} own-maker violations), 28-model facts verified"
+            f"{n_summary_rows} open summary rows reconciled, {total_jury_rows:,} jury votes checked "
+            f"({own_maker_violations} own-maker violations), {n_models}-model facts verified"
         ),
         "errors": errors,
     }

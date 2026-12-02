@@ -173,6 +173,22 @@
       "median_latency_s": 10.4
     },
     {
+      "model": "ergo1",
+      "name": "Amazon Ergo",
+      "vendor": "Amazon",
+      "weights": "open",
+      "protocol": "native_tools",
+      "effort": null,
+      "scheduled": 162,
+      "completed": 162,
+      "completion_pct": 100.0,
+      "pass1_pct": 80.86,
+      "pass3_pct": 66.67,
+      "cost_usd": 1.6998,
+      "cost_per_1k_usd": 10.49,
+      "median_latency_s": 35.25
+    },
+    {
       "model": "qwen4max",
       "name": "Qwen4 Max",
       "vendor": "Alibaba",

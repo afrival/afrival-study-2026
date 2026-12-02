@@ -28,7 +28,7 @@ import pub_figs  # noqa: E402
 E = html.escape
 
 TITLE = "Stress-Testing Frontier AI for Africa"
-PAPER_SUBTITLE = "A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation"
+PAPER_SUBTITLE = "A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation"
 PAPER_FULL_TITLE = f"{TITLE}: {PAPER_SUBTITLE}"
 SLUG = "stress-testing-frontier-ai-for-africa"
 CANONICAL = f"https://njenga.ai/writing/{SLUG}/"
@@ -38,12 +38,13 @@ REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png?v=4"
+OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png?v=5"
 OG_ALT = (
     "Title card for the essay Stress-Testing Frontier AI for Africa by Njenga Kariuki, November 2026. "
-    "1 of 28 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. 23 fell below 50%."
+    "1 of 29 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. 24 fell below 50%."
 )
 DATE_ISO = "2026-11-29"
+DATE_MODIFIED = "2026-12-02"
 DATE_LONG = "29 November 2026"
 ARTICLE_TAGS = [
     "Africa AI",
@@ -66,15 +67,15 @@ ARTICLE_TAGS = [
     "RLVR fine-tuning",
 ]
 STANDFIRST = (
-    "1 of 28 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. "
-    "23 fell below 50%. Across six African economic sectors, ten languages, and four channels, this is what US$1,500 of independent "
+    "1 of 29 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. "
+    "24 fell below 50%. Across six African economic sectors, ten languages, and four channels, this is what US$1,500 of independent "
     "testing and targeted post-training shows — and what a benchmark people can trust would take."
 )
 META_DESC = (
-    "1 of 28 frontier and open AI models cleared 80% across what African work requires: "
-    "text, local languages, and phone calls. 23 fell below 50%."
+    "1 of 29 frontier and open AI models cleared 80% across what African work requires: "
+    "text, local languages, and phone calls. 24 fell below 50%."
 )
-BRIEF_KICKER = "The findings in brief · 28 AI models tested across 10 languages and 4 channels"
+BRIEF_KICKER = "The findings in brief · 29 AI models tested across 10 languages and 4 channels"
 
 GAPS = [
     (
@@ -187,7 +188,7 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "wordCount": words,
                 "timeRequired": f"PT{minutes}M",
                 "datePublished": DATE_ISO,
-                "dateModified": DATE_ISO,
+                "dateModified": DATE_MODIFIED,
                 "author": {"@id": "https://njenga.ai/#person"},
                 "publisher": {"@id": "https://njenga.ai/#person"},
                 "isPartOf": {"@id": "https://njenga.ai/#website"},
@@ -318,9 +319,9 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "@type": "Dataset",
                 "@id": f"{CANONICAL}#dataset",
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
-                "description": "Open evaluation harness, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 reader-panel fluency audit ratings, 10-language speech recognition results on 956 native recordings, and RLVR/GEPA adaptation scripts across 28 AI models and 6 African economic sectors.",
+                "description": "Open evaluation harness, 54 open multi-turn text tasks, 45 open outbound SMS notices, 8,472 reader-panel fluency audit ratings, 10-language speech recognition results on 956 native recordings, and RLVR/GEPA adaptation scripts across 29 AI models and 6 African economic sectors.",
                 "url": REPO_URL,
-                "sameAs": [f"{REPO_URL}/releases/tag/v1.1.3", HF_URL, DOI_URL],
+                "sameAs": [f"{REPO_URL}/releases/tag/v1.2.0", HF_URL, DOI_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
@@ -416,7 +417,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
     plate_html = field_plate.render_field_plate(
         D,
         variant="essay",
-        download_href="field-plate-28-models.png",
+        download_href="field-plate-29-models.png",
     )
     tags_html = "\n".join(f'<meta property="article:tag" content="{E(t)}">' for t in ARTICLE_TAGS)
 
@@ -444,7 +445,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{E(OG_ALT)}">
 <meta property="article:published_time" content="{DATE_ISO}">
-<meta property="article:modified_time" content="{DATE_ISO}">
+<meta property="article:modified_time" content="{DATE_MODIFIED}">
 <meta property="article:author" content="Njenga Kariuki">
 <meta property="article:section" content="AI Strategy &amp; Africa">
 {tags_html}
@@ -472,7 +473,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
             'font-weight:100 900;font-style:normal;font-display:swap;}\n'
         )
         header_html = f'''<a class="skip" href="#main">Skip to content</a>
-<header class="hd" id="hd"><div class="wrap"><a class="hd-name" href="../../">Njenga Kariuki</a><div class="hd-crumb"><a href="../" style="text-decoration:none;color:inherit">Writing</a><i>/</i><b>{E(TITLE)}</b></div><nav class="hd-nav" aria-label="Site"><a href="../../#work">Work</a><a href="../../#career">Career</a><a href="../../#lead">Approach</a><a href="../" aria-current="page">Writing</a><a href="../../about/">About</a><a href="https://www.linkedin.com/in/njengakariuki/" rel="me noopener">LinkedIn ↗</a></nav></div><div class="hd-progress" id="prog"></div></header>'''
+<header class="hd" id="hd"><div class="wrap"><a class="hd-name" href="../../">Njenga Kariuki</a><span class="hd-crumb"><a href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Writing</span></a><i class="sep" aria-hidden="true">/</i><b>{E(TITLE)}</b></span><nav class="hd-nav" aria-label="Site"><a href="../../#work">Work</a><a href="../../#career">Career</a><a href="../" aria-current="page">Writing</a><a href="../../#lead">Approach</a><a href="../../about/">About</a><a class="hd-li" href="https://www.linkedin.com/in/njengakariuki/" rel="me noopener">LinkedIn ↗</a></nav></div><div class="hd-progress" id="prog"></div></header>'''
         toc_extra = (
             f'<div class="es-toc-links">'
             f'<a href="working-paper/">Technical paper</a>'
@@ -485,10 +486,10 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
         companions_html = f'''<nav class="es-companions" aria-label="Related pieces">
 <a class="es-comp-link" href="../africa-ai-bottleneck/"><div><p class="es-comp-k">Part 1 · Essay · 7 min read</p><p class="es-comp-t">Africa’s Hidden AI Bottleneck</p><p class="es-comp-d">The strategic thesis behind this study: why a shared, testable definition of good AI turns interest into demand across the five-layer stack.</p></div><span class="es-comp-go">Read Part 1 →</span></a>
 <a class="es-comp-link" href="../the-test-is-the-teacher/"><div><p class="es-comp-k">Companion · Technical note · 11 min read</p><p class="es-comp-t">The Test Is the Teacher</p><p class="es-comp-d">How modern post-training turned evaluations into teachers, and why owning the test shapes sustainable African AI unit economics.</p></div><span class="es-comp-go">Read note →</span></a>
-<a class="es-comp-link" href="working-paper/"><div><p class="es-comp-k">Working paper · v1.1</p><p class="es-comp-t">{E(PAPER_FULL_TITLE)}</p><p class="es-comp-d">All 28-model tables with confidence intervals, reader-panel adjustment, speech recognition tables, training study, cost ledger, and 29 references.</p></div><span class="es-comp-go">Read paper →</span></a>
+<a class="es-comp-link" href="working-paper/"><div><p class="es-comp-k">Working paper · v1.2</p><p class="es-comp-t">{E(PAPER_FULL_TITLE)}</p><p class="es-comp-d">All 29-model tables with confidence intervals, reader-panel adjustment, speech recognition tables, training study, cost ledger, and 29 references.</p></div><span class="es-comp-go">Read paper →</span></a>
 </nav>'''
         footer_html = '''<footer class="ft"><div class="wrap ft-in"><span>Njenga Kariuki · <a href="mailto:hello@afrival.ai">hello@afrival.ai</a></span><nav class="ft-nav" aria-label="Footer"><a href="../../about/">About</a><a href="../../about/#how-i-work">Approach</a><a href="../" aria-current="page">Writing</a><a href="../../credits/">Sources</a><a href="https://github.com/afrival/afrival-study-2026" rel="noopener">GitHub</a></nav></div></footer>
-<script>(function(){var p=document.getElementById("prog");if(!p)return;var u=function(){var h=document.documentElement.scrollHeight-window.innerHeight;p.style.width=(h>0?Math.min(100,Math.max(0,window.scrollY/h*100)):0)+"%";};window.addEventListener("scroll",u,{passive:true});u();})();</script>'''
+<script>(function(){var p=document.getElementById("prog"),hd=document.getElementById("hd"),h1=document.querySelector(".es-h1");var u=function(){var h=document.documentElement.scrollHeight-window.innerHeight;if(p)p.style.width=(h>0?Math.min(100,Math.max(0,window.scrollY/h*100)):0)+"%";if(hd&&h1)hd.classList.toggle("rh",h1.getBoundingClientRect().bottom<56);};window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u,{passive:true});u();})();</script>'''
     else:
         site_head = '<meta name="author" content="Njenga Kariuki">'
         font_links = (
@@ -496,7 +497,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;500;600&family=Chivo+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&display=swap">'
         )
         font_face = ""
-        header_html = f'''<header class="hd"><div class="wrap"><span class="hd-name">Njenga Kariuki</span><div class="hd-crumb"><span>Writing</span><i>/</i><b>{E(TITLE)}</b></div></div></header>'''
+        header_html = f'''<header class="hd" id="hd"><div class="wrap"><span class="hd-name">Njenga Kariuki</span><span class="hd-crumb"><a href="#main"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Writing</span></a><i class="sep" aria-hidden="true">/</i><b>{E(TITLE)}</b></span></div></header>'''
         toc_extra = ""
         companions_html = ""
         footer_html = ""
@@ -522,7 +523,7 @@ def build_html(D: dict, *, dropin: bool) -> tuple[str, int, int]:
 {header_html}
 <main class="wrap" id="main">
 <div class="es-hero">
-<div class="es-kicker"><span class="dot"></span><span>Essay</span><span class="sep">·</span><span>Njenga Kariuki</span><span class="sep">·</span><span>{DATE_LONG}</span><span class="sep">·</span><span>Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/">Africa’s Hidden AI Bottleneck</a></span><span class="sep">·</span><span>{minutes} min read</span></div>
+<div class="es-kicker"><span class="ek-item ek-first"><span class="dot"></span><span>Essay</span></span><span class="ek-item">{DATE_LONG}</span><span class="ek-item">Part 2 of&nbsp;<a href="https://njenga.ai/writing/africa-ai-bottleneck/">Africa’s Hidden AI Bottleneck</a></span><span class="ek-item">{minutes} min read</span></div>
 <h1 class="es-h1">{E(TITLE)}</h1>
 <p class="es-standfirst">{E(STANDFIRST)}</p>
 {plate_html}
@@ -575,8 +576,8 @@ def build_markdown(D: dict, words: int, minutes: int) -> str:
     ))
     fig_notes = {
         "language": "*[Figure 1: Language audit on 45 text tasks in Amharic, Yoruba and Kinyarwanda — exact 3-run calibrated counts: Gemini 4 Neon 45 → 38, Claude Fable 5.2 44 → 38, Muse Ember 40 → 3, DeepSeek V4.1 Flash 33 → 12, Kimi K3.1 Pro 30 → 10, Qwen3.8 27B 20 → 0.]*",
-        "weakest": "*[Figure 2: 1 of 28 models (Gemini 4 Neon, weakest 91%) cleared 80% on all three measures; 4 landed between 51% and 73%; 23 fell below 50% on at least one.]*",
-        "ranks": "*[Figure 3: Global rankings shift on African work — Artificial Analysis Intelligence Index vs. 180 text tasks (n = 25, Spearman ρ = 0.67). GPT-6.2 Astra: 2nd → 14th; Claude Sonnet 5.5: 7th → 17th; Muse Ember: 14th → 4th=; Muse Wonder: 11th → 4th=.]*",
+        "weakest": "*[Figure 2: 1 of 29 models (Gemini 4 Neon, weakest 91%) cleared 80% on all three measures; 4 landed between 51% and 73%; 24 fell below 50% on at least one.]*",
+        "ranks": "*[Figure 3: Global rankings shift on African work — Artificial Analysis Intelligence Index vs. 180 text tasks (n = 26, Spearman ρ = 0.67). GPT-6.2 Astra: 2nd → 14th; Claude Sonnet 5.5: 7th → 18th; Muse Ember: 15th → 4th=; Muse Wonder: 11th → 4th=.]*",
         "speech": "*[Figure 4: Word error rate on 956 real native recordings across 10 languages — best system tested vs. Whisper large-v3.]*",
         "phone": "*[Figure 5: 35 phone-call tasks in Hausa and Swahili — direct audio beats transcripts by 11–29 pts on all 4 audio-capable models; strong transcript-route models drop 34–57 pts vs. the same 35 tasks in text.]*",
         "sms": "*[Figure 6: Carrier share of total cost per 1,000 SMS conversations — 9% on Claude Fable 5.2 ($109) flipping to 83% on Muse Ember ($11) and 90% on DeepSeek V4.1 Flash ($12).]*",
@@ -601,7 +602,7 @@ def build_markdown(D: dict, words: int, minutes: int) -> str:
         f'subtitle: "{META_DESC}"\n'
         f'author: "Njenga Kariuki"\n'
         f'date: "{DATE_ISO}"\n'
-        f'updated: "{DATE_ISO}"\n'
+        f'updated: "{DATE_MODIFIED}"\n'
         f'url: "{CANONICAL}"\n'
         f'part_1: "https://njenga.ai/writing/africa-ai-bottleneck/"\n'
         f'working_paper_url: "{PAPER_URL}"\n'
@@ -617,12 +618,12 @@ def build_markdown(D: dict, words: int, minutes: int) -> str:
         f"# {TITLE}\n\n"
         f"*Essay · Njenga Kariuki · {DATE_LONG} · Part 2 of [Africa's Hidden AI Bottleneck](https://njenga.ai/writing/africa-ai-bottleneck/) · {minutes} min read ({words:,} words)*\n\n"
         f"> {STANDFIRST}\n\n"
-        f"![1 of 28 AI models passed all three tests under African working conditions. The one that passed text, local language, and phone calls was too slow for USSD.]({CANONICAL}field-plate-28-models.png)\n\n"
-        f"**The 28-model field plate · Cumulative survival across three African tests and USSD speed (≥ 80% on tests 1–3; ≤ 10s/screen on USSD)**\n"
-        "- **Test 1 — Text tasks (180 tasks: chat, SMS, USSD):** **9 of 28** models passed at ≥ 80% (5 passed ≥ 90% before language grading; best: Gemini 4 Neon at 98%).\n"
-        "- **+ Test 2 — Local language (90 SMS notices in Amharic, Yoruba, and Kinyarwanda):** **4 of 28** still standing. Muse Ember passed 90% of text tasks at US$1.64/1k but fell to 23% on local language (40 → 3 on the 45-task language audit; one passing reply addressed a pregnant woman as “not pregnant”).\n"
-        "- **+ Test 3 — Phone calls (35 noisy calls in Hausa and Swahili):** **1 of 28** passed all 3 (Gemini 4 Neon: 98% text, 91% local language, 91% phone calls). 23 of 28 fell below 50% on at least one of tests 1–3; **0 of 12** open-weight models passed any of tests 1–3. Strong transcript-route models dropped 34–57 pts vs. text.\n"
-        "- **+ USSD speed (≤ 10s median per screen):** **0 of 28** also stayed within 10s on USSD. Gemini 4 Neon took a median 12.7s/screen before any network delay (operators typically drop at 10–15s). **The right architecture is a router, not one model.**\n"
+        f"![1 of 29 AI models passed all three tests under African working conditions. The one that passed text, local language, and phone calls was too slow for USSD.]({CANONICAL}field-plate-29-models.png)\n\n"
+        f"**The 29-model field plate · Cumulative survival across three African tests and USSD speed (≥ 80% on tests 1–3; ≤ 10s/screen on USSD)**\n"
+        "- **Test 1 — Text tasks (180 tasks: chat, SMS, USSD):** **9 of 29** models passed at ≥ 80% (5 passed ≥ 90% before language grading; best: Gemini 4 Neon at 98%).\n"
+        "- **+ Test 2 — Local language (90 SMS notices in Amharic, Yoruba, and Kinyarwanda):** **4 of 29** still standing. Muse Ember passed 90% of text tasks at US$1.64/1k but fell to 23% on local language (40 → 3 on the 45-task language audit; one passing reply addressed a pregnant woman as “not pregnant”).\n"
+        "- **+ Test 3 — Phone calls (35 noisy calls in Hausa and Swahili):** **1 of 29** passed all 3 (Gemini 4 Neon: 98% text, 91% local language, 91% phone calls). 24 of 29 fell below 50% on at least one of tests 1–3; **0 of 13** open-weight models passed any of tests 1–3. Strong transcript-route models dropped 34–57 pts vs. text.\n"
+        "- **+ USSD speed (≤ 10s median per screen):** **0 of 29** also stayed within 10s on USSD. Gemini 4 Neon took a median 12.7s/screen before any network delay (operators typically drop at 10–15s). **The right architecture is a router, not one model.**\n"
         "- **Post-training:** US$9.38 of on-policy RL lifted a 3.4B-active open model (Inkling-2-Mini) from 47% → 70% on text workflows (74% with optimized prompt), beating an untuned 27B model (62%), while local-language fluency did not move.\n\n---\n\n"
     )
     footer = (

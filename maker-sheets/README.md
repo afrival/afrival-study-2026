@@ -1,8 +1,8 @@
 # Results sheets for model makers
 
-One results sheet for each of the 12 model makers in *Stress-Testing Frontier AI for Africa* (working paper v1.1), in the same form for all 12.
+One results sheet for each of the 13 model makers in *Stress-Testing Frontier AI for Africa* (working paper v1.2), in the same form for all 13.
 
-Each sheet shows how that maker's models were called (version, endpoint and reasoning setting, from the frozen roster recorded before any run) and what they scored (Tables 1 and 4 of the paper). Each maker is sent its sheet with the same note. No maker saw results before publication.
+Each sheet shows how that maker's models were called (version, endpoint and reasoning setting, from the frozen roster or pre-run roster addendum recorded before any run) and what they scored (Tables 1 and 4 of the paper). Each maker is sent its sheet with the same note. No maker saw results before publication.
 
 | Maker | Sheet |
 | --- | --- |
@@ -18,6 +18,7 @@ Each sheet shows how that maker's models were called (version, endpoint and reas
 | Thinking Machines | [10_Thinking_Machines.pdf](10_Thinking_Machines.pdf) |
 | xAI | [11_xAI.pdf](11_xAI.pdf) |
 | Z.ai | [12_Zai.pdf](12_Zai.pdf) |
+| Amazon | [13_Amazon.pdf](13_Amazon.pdf) |
 
 ## If something on a sheet is wrong
 

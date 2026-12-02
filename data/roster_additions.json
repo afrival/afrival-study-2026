@@ -1,0 +1,70 @@
+{
+  "schema_version": "afrival-v1-roster-additions-1.0",
+  "parent_roster_sha256": "1b72de036dc6a2d96ca68e9c20c8f79be4ba0dfc79b1841f94aef1a6138c0ac0",
+  "parent_freeze_v1_sha256": "81432566b089c8ce8ce79781c059f237fb2dd746c5ba12548461d66cb6084356",
+  "parent_freeze_v1_1_sha256": "3f228ce8c0fcf5fc823c37856c26e71fa0b3a284e9993fd30b4e0e7bfbf1625b",
+  "rule_ref": "docs/decisions.md (V38)",
+  "models": {
+    "ergo1": {
+      "id": "ergo1",
+      "name": "Amazon Ergo",
+      "vendor": "Amazon",
+      "weights": "open",
+      "host_class": "cluster",
+      "licence": "Amazon Ergo Open-Weights License",
+      "hf_repo": "Amazon-FMR/Ergo",
+      "params_total_b": 1100.0,
+      "params_active_b": 55.0,
+      "context_length": 1048568,
+      "max_completion_tokens": 131072,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "or_id": "amazon/ergo-1.0",
+      "canonical_slug": "amazon/ergo-1.0-20261201",
+      "provider": "Amazon Bedrock",
+      "endpoint_tag": "amazon-bedrock/global",
+      "quantization": "unknown",
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.000003",
+        "input_cache_read": "0.00000003"
+      },
+      "price_in_per_m": 1.0,
+      "price_out_per_m": 3.0,
+      "reasoning": {
+        "mandatory": true,
+        "default_enabled": true,
+        "supported_efforts": [],
+        "default_effort": null
+      },
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "top_k",
+        "stop",
+        "tools",
+        "tool_choice",
+        "response_format",
+        "structured_outputs"
+      ],
+      "supports_temperature": false,
+      "is_reasoning_model": true,
+      "effort_headline": null,
+      "effort_default": null,
+      "effort_batch": null,
+      "explicit_cache_control": false,
+      "supports_implicit_caching": true,
+      "live_on_openrouter": true,
+      "pinnable_single_provider": true,
+      "live_verified_utc": "2026-12-02T07:02:00Z",
+      "release_wave": "v1.2.0",
+      "evaluated_date": "2026-12-02",
+      "added_reason": "Decision V38: Amazon FMR flagship open-weight MoE release (AWS re:Invent, 1 Dec 2026), added pre-arXiv v1 under frozen v1 instrument."
+    }
+  }
+}

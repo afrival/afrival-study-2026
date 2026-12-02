@@ -35,8 +35,9 @@ def _iter_jsonl(rel: str):
 
 def cmd_list_models() -> int:
     facts = _load_json("data/facts_part2.json")
+    master = facts.get("master_models") or facts["master_28_models"]
     rows = sorted(
-        facts["master_28_models"],
+        master,
         key=lambda m: (-m["weakest_link_cal_3pillar_pct"], -m["work_pass3_pct"]),
     )
     print(f"{'Tag':14s} {'Model':22s} {'Wts':6s} {'Text%':6s} {'Loc%':6s} {'Call%':6s} {'Floor%':7s} {'USSD s':7s} {'$/1k':7s}")
@@ -122,7 +123,7 @@ def cmd_fluency_failures(model: str | None, lang: str | None, limit: int) -> int
     summary = _load_json("fluency_audit/work_fluency_summary.json")
     facts = _load_json("data/facts_part2.json")
     cal_by_tag: dict[str, dict[str, Any]] = {}
-    for m in facts.get("master_28_models") or []:
+    for m in (facts.get("master_models") or facts.get("master_28_models") or []):
         fa = m.get("fluency_audit_3lang") or {}
         if isinstance(fa.get("calibrated"), dict):
             cal_by_tag[m["model"]] = fa["calibrated"]
@@ -189,7 +190,7 @@ def main() -> int:
             except Exception:
                 pass
     ap = argparse.ArgumentParser(description="Browse AfriVal 2026 models, open tasks, transcripts, and fluency errors.")
-    ap.add_argument("--list-models", action="store_true", help="Print all 28 models ordered by weakest-link floor.")
+    ap.add_argument("--list-models", action="store_true", help="Print all evaluated models ordered by weakest-link floor.")
     ap.add_argument("--list-cases", action="store_true", help="List the 54 open Work tasks.")
     ap.add_argument("--case", help="Inspect one open task and model transcripts (e.g. W_O001).")
     ap.add_argument("--models", help="Comma-separated model tags for --case (default: neon4,ember).")

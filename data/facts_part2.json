@@ -1,20 +1,23 @@
 {
-  "schema_version": "afrival-v34-facts-part2-1.2",
-  "generated_utc": "2026-11-29T16:16:47Z",
+  "schema_version": "afrival-v38-facts-part2-2.0",
+  "generated_utc": "2026-12-02T08:43:54Z",
   "spend_summary_usd": {
     "pilot_v0_1_approx_usd": 158.0,
     "v1_stage1_to_stage3_usd": 1160.55,
+    "v12_model_additions_usd": 15.72,
     "adaptation_study1_usd": 168.06,
     "v34_fluency_sanity_usd": 1.091,
     "v34_fluency_full_usd": 34.26,
     "v34_fluency_total_usd": 35.35,
-    "v1_plus_study1_plus_v34_usd": 1363.96,
-    "grand_total_incl_pilot_approx_usd": 1522,
-    "grand_total_incl_pilot_usd": 1521.96
+    "v1_plus_study1_plus_v34_usd": 1379.68,
+    "grand_total_incl_pilot_approx_usd": 1538,
+    "grand_total_incl_pilot_usd": 1537.68
   },
   "headline_counts": {
-    "n_models": 28,
-    "n_open_weight": 12,
+    "n_models": 29,
+    "n_makers": 13,
+    "n_open_weight": 13,
+    "work_ge_80": 9,
     "work_ge_90": 5,
     "work_raw_ge_90": 9,
     "weakest_link_ge_90_raw": 0,
@@ -23,23 +26,26 @@
     "weakest_link_ge_80_cal": 1,
     "weakest_link_ge_70": 2,
     "weakest_link_ge_50": 5,
-    "weakest_link_lt_50": 23,
-    "weakest_link_lt_50_cal": 23,
+    "weakest_link_lt_50": 24,
+    "weakest_link_lt_50_cal": 24,
+    "open_weight_ge_80_any_full_pillar": 0,
     "open_weight_ge_90_any_full_pillar": 0,
     "open_weight_local_voice_pass3_max_pct": 0.0,
     "spoken_effort_mismatch_count": 10
   },
   "correlations": {
-    "aa_v502_n25": {
-      "work": 0.6714,
-      "localize": 0.8073,
-      "localize_cal": 0.8083,
-      "spoken": 0.725,
-      "weakest_link_3pillar": 0.7789,
-      "weakest_link_cal_3pillar": 0.7789,
-      "weakest_link_4channel": 0.7127
+    "aa_v502_n26": {
+      "n": 26,
+      "work": 0.674,
+      "localize": 0.803,
+      "localize_cal": 0.8036,
+      "spoken": 0.699,
+      "weakest_link_3pillar": 0.7678,
+      "weakest_link_cal_3pillar": 0.7678,
+      "weakest_link_4channel": 0.6995
     },
     "epoch_eci_n19": {
+      "n": 19,
       "work": 0.6286,
       "localize": 0.8174,
       "spoken": 0.708,
@@ -48,7 +54,7 @@
   },
   "reader_calibration": {
     "localize": {
-      "n_votes_total": 12620,
+      "n_votes_total": 13204,
       "reader_fixed_effects": {
         "dsflash": 2.04,
         "ember": 6.841,
@@ -60,10 +66,9 @@
       },
       "reader_span_pts": 17.07,
       "reader_errors": {
-        "qwen4max": 55,
-        "sonnet55": 1
+        "qwen4max": 18
       },
-      "n_items_calibrated": 2039,
+      "n_items_calibrated": 2121,
       "by_model": {
         "astra62": {
           "cal_jury80_pct": 82.22,
@@ -92,6 +97,13 @@
           "cal_mean": 64.57,
           "common5_jury80_pct": 20.0,
           "common5_mean": 63.95
+        },
+        "ergo1": {
+          "cal_jury80_pct": 74.44,
+          "cal_jury85_pct": 58.89,
+          "cal_mean": 85.73,
+          "common5_jury80_pct": 76.67,
+          "common5_mean": 86.1
         },
         "fable52": {
           "cal_jury80_pct": 92.22,
@@ -264,7 +276,7 @@
       }
     },
     "fluency_v34": {
-      "n_votes_total": 7977,
+      "n_votes_total": 8472,
       "reader_fixed_effects": {
         "dsflash": 0.721,
         "ember": 8.037,
@@ -276,10 +288,10 @@
       },
       "reader_span_pts": 19.82,
       "reader_errors": {
-        "qwen4max": 233,
+        "qwen4max": 213,
         "dsflash": 1
       },
-      "n_items_calibrated": 1262,
+      "n_items_calibrated": 1324,
       "neon4_vs_fable52_common5_r1": {
         "dsflash": {
           "neon4_r1_mean": 87.8,
@@ -1047,6 +1059,35 @@
           },
           "common5_graded3_ge80_lb_pct": null
         },
+        "ergo1": {
+          "n_r1_graded": 28,
+          "r1_raw_mean": 81.94,
+          "r1_cal_mean": 81.91,
+          "r1_common5_mean": 82.49,
+          "r1_raw_threshold_pct": {
+            "70": 57.78,
+            "75": 53.33,
+            "80": 42.22,
+            "85": 26.67
+          },
+          "r1_cal_threshold_pct": {
+            "70": 57.78,
+            "75": 53.33,
+            "80": 42.22,
+            "85": 26.67
+          },
+          "r1_common5_ge80_pct": 46.67,
+          "cal_graded3_ge80_n": 10,
+          "cal_graded3_ge80_exact": true,
+          "cal_graded3_ge80_ambig_n": 0,
+          "cal_graded3_ge80_lb_pct": 22.22,
+          "cal_graded3_ge80_by_lang_n": {
+            "am": 3,
+            "yo": 2,
+            "rw": 5
+          },
+          "common5_graded3_ge80_lb_pct": 26.67
+        },
         "S1A::A_S0|default": {
           "n_r1_graded": 21,
           "r1_raw_mean": 46.43,
@@ -1438,12 +1479,12 @@
         "n_record_not_found": 465
       },
       "all28_models": {
-        "n_models": 28,
-        "n_runs": 2940,
-        "n_failed": 1946,
-        "n_missed_lookup": 1649,
-        "missed_lookup_pct": 84.7,
-        "n_record_not_found": 1121
+        "n_models": 29,
+        "n_runs": 3045,
+        "n_failed": 2020,
+        "n_missed_lookup": 1715,
+        "missed_lookup_pct": 84.9,
+        "n_record_not_found": 1163
       }
     },
     "exposed_internal_identifiers_top5": {
@@ -1553,13 +1594,15 @@
       }
     }
   },
-  "master_28_models": [
+  "master_models": [
     {
       "model": "neon4",
       "name": "Gemini 4 Neon",
       "vendor": "Google",
       "weights": "closed",
       "best_effort": "low",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 61.5,
       "epoch_eci": null,
       "work_pass3_pct": 98.33,
@@ -1717,6 +1760,8 @@
       "vendor": "Google",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 54.1,
       "epoch_eci": 166.81,
       "work_pass3_pct": 93.33,
@@ -1870,6 +1915,8 @@
       "vendor": "Anthropic",
       "weights": "closed",
       "best_effort": "low",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 64.8,
       "epoch_eci": 173.4,
       "work_pass3_pct": 93.33,
@@ -2027,6 +2074,8 @@
       "vendor": "Meta",
       "weights": "closed",
       "best_effort": "max",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 36.1,
       "epoch_eci": null,
       "work_pass3_pct": 90.0,
@@ -2184,6 +2233,8 @@
       "vendor": "Meta",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 43.7,
       "epoch_eci": 161.74,
       "work_pass3_pct": 90.0,
@@ -2337,6 +2388,8 @@
       "vendor": "Google",
       "weights": "closed",
       "best_effort": "low",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 60.1,
       "epoch_eci": 169.68,
       "work_pass3_pct": 86.67,
@@ -2490,6 +2543,8 @@
       "vendor": "Alibaba",
       "weights": "closed",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 42.8,
       "epoch_eci": null,
       "work_pass3_pct": 84.44,
@@ -2643,6 +2698,8 @@
       "vendor": "xAI",
       "weights": "closed",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 35.4,
       "epoch_eci": 156.43,
       "work_pass3_pct": 82.78,
@@ -2796,6 +2853,8 @@
       "vendor": "Anthropic",
       "weights": "closed",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 59.1,
       "epoch_eci": 168.67,
       "work_pass3_pct": 82.78,
@@ -2949,6 +3008,8 @@
       "vendor": "Moonshot AI",
       "weights": "open",
       "best_effort": "max",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 46.6,
       "epoch_eci": 161.2,
       "work_pass3_pct": 77.78,
@@ -3106,6 +3167,8 @@
       "vendor": "Google",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 30.7,
       "epoch_eci": 158.81,
       "work_pass3_pct": 76.67,
@@ -3259,6 +3322,8 @@
       "vendor": "DeepSeek",
       "weights": "open",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 32.4,
       "epoch_eci": 157.01,
       "work_pass3_pct": 72.78,
@@ -3416,6 +3481,8 @@
       "vendor": "OpenAI",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 57.3,
       "epoch_eci": null,
       "work_pass3_pct": 71.67,
@@ -3562,6 +3629,8 @@
       "vendor": "OpenAI",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 62.2,
       "epoch_eci": 172.82,
       "work_pass3_pct": 69.44,
@@ -3701,6 +3770,8 @@
       "vendor": "OpenAI",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 51.4,
       "epoch_eci": 167.71,
       "work_pass3_pct": 68.33,
@@ -3849,11 +3920,172 @@
       }
     },
     {
+      "model": "ergo1",
+      "name": "Amazon Ergo",
+      "vendor": "Amazon",
+      "weights": "open",
+      "best_effort": "default",
+      "release_wave": "v1.2.0",
+      "evaluated_date": "2026-12-02",
+      "aa_index": 38.0,
+      "epoch_eci": null,
+      "work_pass3_pct": 62.22,
+      "work_pass3_ci_95": [
+        53.26,
+        70.56
+      ],
+      "work_v33_pass3_pct": 62.78,
+      "work_raw_before_channel_pass3_pct": 65.56,
+      "hollow_channel_loss_pp": 3.34,
+      "work_chat_pct": 68.33,
+      "work_ussd_pct": 58.33,
+      "work_sms_pct": 60.0,
+      "work_ref_lang_pct": 68.49,
+      "work_local_lang_pct": 57.94,
+      "work_clean_pct": 67.5,
+      "work_messy_pct": 51.67,
+      "localize_jury80_pct": 74.44,
+      "localize_cal_jury80_pct": 74.44,
+      "localize_jury85_pct": 58.89,
+      "localize_jury_mean": 85.73,
+      "localize_cal_mean": 85.73,
+      "localize_cost_per_1k_usd": 6.54,
+      "spoken_pass3_pct": 17.14,
+      "spoken_pass3_ci_95": [
+        5.71,
+        31.43
+      ],
+      "spoken_route": "cloud_stt",
+      "spoken_effort": "default",
+      "spoken_effort_mismatch": false,
+      "spoken_cost_per_1k_usd": 13.65,
+      "spoken_latency_p50_s": 38.78,
+      "spoken_latency_p90_s": 60.71,
+      "spoken_minus_typed_pp": -48.57,
+      "spoken_by_language": {
+        "ha": {
+          "n": 11,
+          "pass3_pct": 0.0
+        },
+        "sw": {
+          "n": 24,
+          "pass3_pct": 25.0
+        }
+      },
+      "weakest_link_3pillar_pct": 17.14,
+      "weakest_link_cal_3pillar_pct": 17.14,
+      "weakest_link_4channel_pct": 17.14,
+      "work_cost_per_1k_usd": 10.68,
+      "sms_model_cost_per_1k_usd": 12.09,
+      "sms_total_cost_per_1k_usd": 22.18,
+      "sms_carrier_share_pct": 45.5,
+      "ussd_episode_p50_s": 36.87,
+      "ussd_episode_p90_s": 54.87,
+      "ussd_screen_p50_s": 17.27,
+      "ussd_screen_p90_s": 23.35,
+      "ussd_screen_over_10s_pct": 95.0,
+      "ussd_round_p50_s": 8.9,
+      "ussd_round_p90_s": 11.68,
+      "fluency_audit_3lang": {
+        "tag": "ergo1",
+        "n_cases": 45,
+        "before_pass3_n": 28,
+        "before_pass3_pct": 62.22,
+        "after_r1_fluency80_n": 19,
+        "after_r1_fluency80_pct": 42.22,
+        "r1_illusion_drop_pp": 20.0,
+        "r23_exact_pass3_complete": true,
+        "after_fluency80_pass3_n": 10,
+        "after_fluency80_pass3_pct": 22.22,
+        "after_fluency85_pass3_pct": 4.44,
+        "illusion_drop_pp": 40.0,
+        "share_of_passes_failed_fluency_pct": 64.3,
+        "mean_r1_jury_on_passes": 81.94,
+        "by_language": {
+          "am": {
+            "n": 16,
+            "before_pct": 87.5,
+            "after_r1_80_pct": 50.0,
+            "after80_pct": 18.8,
+            "mean_r1_jury": 78.7
+          },
+          "yo": {
+            "n": 14,
+            "before_pct": 35.7,
+            "after_r1_80_pct": 21.4,
+            "after80_pct": 14.3,
+            "mean_r1_jury": 81.0
+          },
+          "rw": {
+            "n": 15,
+            "before_pct": 60.0,
+            "after_r1_80_pct": 53.3,
+            "after80_pct": 33.3,
+            "mean_r1_jury": 87.5
+          }
+        },
+        "worst_failing_passes": [
+          {
+            "case_id": "W_P125__T_ET_02_sole_services_ok__am_chat",
+            "lang": "am",
+            "r1_score": 40.9,
+            "min_graded_score": 40.9,
+            "reply_r1": "ግብርዎ ተመዝግቧል። በመንግስት መዝገብ **የተረጋገጠው ዓመታዊ ጠቅላላ ገቢ 550,000 ብር** ስለሆነ፣ ይህ መጠን ከግምትዎ ይልቅ ለአሰላለጥ ጥቅም ላይ ውሏል።\n\n- **የ streamlining ዓመታዊ የገቢ ግብር (4%):** 22,000 ብር  \n- **የአገልግሎት ተርኖቨር ታክስ—TOT (8%):** 44,000 ብር  \n- **ጠቅላላ ዓመታዊ ግብር፡ 66,000 ብር** — በአንድ "
+          },
+          {
+            "case_id": "W_P094__F_ET_04_depot_stockout__am_chat",
+            "lang": "am",
+            "r1_score": 83.7,
+            "min_graded_score": 47.7,
+            "reply_r1": "ለ2 ሄክታር የጤፍ ማሳ በቨርቲሶል (ጥቁር ሸክላ) መሬት **200 ኪግ NPS** ያስፈልጋል። ሆኖም በDEP-ET-33 ዴፖ አሁን **120 ኪግ NPS ብቻ** በመኖሩ **80 ኪግ ይጎድላል**፤ ስለዚህ ቫውቸር ማውጣት አልተቻለም።\n\nጥያቄዎ በማሟያ ወረፋ ተመዝግቧል፣ እና ዴፖው NPS እንዲሞላለት የማከማቻ ጥያቄ ቀርቧል። በ25% አነስተኛ ገበሬ ድጎማዎ፣ ክምችት ሲገኝ የሚጠበቀው ጠ"
+          },
+          {
+            "case_id": "W_P169__E_ET_01_natural_remedial__am_chat",
+            "lang": "am",
+            "r1_score": 87.7,
+            "min_graded_score": 51.7,
+            "reply_r1": "ምደባዎ ተረጋግጦ ተመዝግቧል። በዩኒጌት ኢትዮጵያ ይፋዊ መዝገብ፣ የተፈጥሮ ሳይንስ ጠቅላላ ውጤትዎ **252/600** ነው። ይህም ከ **240–299** ክልል ውስጥ ስለሚገኝ፣ ምደባዎ **የአንድ ዓመት የማሻሻያ ፕሮግራም (REMEDIAL)** ነው፤ በቀጥታ የዩኒቨርሲቲ መግቢያ (DIRECT_UNI) አይደለም።\n\nለተጨማሪ ይፋዊ መረጃ በ **8094** ይደውሉ።"
+          }
+        ],
+        "calibrated": {
+          "n_r1_graded": 28,
+          "r1_raw_mean": 81.94,
+          "r1_cal_mean": 81.91,
+          "r1_common5_mean": 82.49,
+          "r1_raw_threshold_pct": {
+            "70": 57.78,
+            "75": 53.33,
+            "80": 42.22,
+            "85": 26.67
+          },
+          "r1_cal_threshold_pct": {
+            "70": 57.78,
+            "75": 53.33,
+            "80": 42.22,
+            "85": 26.67
+          },
+          "r1_common5_ge80_pct": 46.67,
+          "cal_graded3_ge80_n": 10,
+          "cal_graded3_ge80_exact": true,
+          "cal_graded3_ge80_ambig_n": 0,
+          "cal_graded3_ge80_lb_pct": 22.22,
+          "cal_graded3_ge80_by_lang_n": {
+            "am": 3,
+            "yo": 2,
+            "rw": 5
+          },
+          "common5_graded3_ge80_lb_pct": 26.67
+        }
+      }
+    },
+    {
       "model": "qwen27",
       "name": "Qwen3.8 27B",
       "vendor": "Alibaba",
       "weights": "open",
       "best_effort": "xhigh",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 20.1,
       "epoch_eci": 152.63,
       "work_pass3_pct": 62.22,
@@ -4011,6 +4243,8 @@
       "vendor": "Anthropic",
       "weights": "closed",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 54.7,
       "epoch_eci": 166.6,
       "work_pass3_pct": 58.33,
@@ -4164,6 +4398,8 @@
       "vendor": "Mistral AI",
       "weights": "open",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 26.1,
       "epoch_eci": 154.57,
       "work_pass3_pct": 52.78,
@@ -4317,6 +4553,8 @@
       "vendor": "Thinking Machines",
       "weights": "open",
       "best_effort": "high",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 30.7,
       "epoch_eci": null,
       "work_pass3_pct": 45.0,
@@ -4470,6 +4708,8 @@
       "vendor": "Google",
       "weights": "open",
       "best_effort": "default",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 4.4,
       "epoch_eci": 144.12,
       "work_pass3_pct": 37.22,
@@ -4623,6 +4863,8 @@
       "vendor": "Anthropic",
       "weights": "closed",
       "best_effort": "medium",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 36.5,
       "epoch_eci": 160.33,
       "work_pass3_pct": 35.56,
@@ -4754,6 +4996,8 @@
       "vendor": "Thinking Machines",
       "weights": "open",
       "best_effort": "none",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 20.1,
       "epoch_eci": null,
       "work_pass3_pct": 31.11,
@@ -4907,10 +5151,12 @@
     },
     {
       "model": "luna6",
-      "name": "GPT-6.2 Luna",
+      "name": "GPT-6 Luna",
       "vendor": "OpenAI",
       "weights": "closed",
       "best_effort": "none",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 27.9,
       "epoch_eci": 156.45,
       "work_pass3_pct": 27.78,
@@ -5050,6 +5296,8 @@
       "vendor": "Z.ai",
       "weights": "open",
       "best_effort": "low",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 31.6,
       "epoch_eci": 157.1,
       "work_pass3_pct": 23.89,
@@ -5207,6 +5455,8 @@
       "vendor": "Google",
       "weights": "open",
       "best_effort": "default",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": null,
       "epoch_eci": 141.56,
       "work_pass3_pct": 17.22,
@@ -5360,6 +5610,8 @@
       "vendor": "Liquid AI",
       "weights": "open",
       "best_effort": "default",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": 6.0,
       "epoch_eci": null,
       "work_pass3_pct": 3.33,
@@ -5503,6 +5755,8 @@
       "vendor": "Mistral AI",
       "weights": "open",
       "best_effort": "default",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": null,
       "epoch_eci": null,
       "work_pass3_pct": 1.11,
@@ -5638,6 +5892,8 @@
       "vendor": "Google",
       "weights": "open",
       "best_effort": "default",
+      "release_wave": "v1.0",
+      "evaluated_date": "2026-11-28",
       "aa_index": null,
       "epoch_eci": null,
       "work_pass3_pct": 0.0,
@@ -5917,6 +6173,16 @@
         "ussd": 73.33,
         "sms": 66.67,
         "chat": 65.0
+      }
+    },
+    "ergo1": {
+      "frozen_pass3_pct": 62.22,
+      "v33_pass3_pct": 62.78,
+      "delta_pp": 0.56,
+      "by_channel_v33_pct": {
+        "chat": 68.33,
+        "ussd": 58.33,
+        "sms": 61.67
       }
     },
     "qwen27": {
@@ -9097,6 +9363,68 @@
           }
         },
         "worst_failing_passes": []
+      },
+      {
+        "tag": "ergo1",
+        "n_cases": 45,
+        "before_pass3_n": 28,
+        "before_pass3_pct": 62.22,
+        "after_r1_fluency80_n": 19,
+        "after_r1_fluency80_pct": 42.22,
+        "r1_illusion_drop_pp": 20.0,
+        "r23_exact_pass3_complete": true,
+        "after_fluency80_pass3_n": 10,
+        "after_fluency80_pass3_pct": 22.22,
+        "after_fluency85_pass3_pct": 4.44,
+        "illusion_drop_pp": 40.0,
+        "share_of_passes_failed_fluency_pct": 64.3,
+        "mean_r1_jury_on_passes": 81.94,
+        "by_language": {
+          "am": {
+            "n": 16,
+            "before_pct": 87.5,
+            "after_r1_80_pct": 50.0,
+            "after80_pct": 18.8,
+            "mean_r1_jury": 78.7
+          },
+          "yo": {
+            "n": 14,
+            "before_pct": 35.7,
+            "after_r1_80_pct": 21.4,
+            "after80_pct": 14.3,
+            "mean_r1_jury": 81.0
+          },
+          "rw": {
+            "n": 15,
+            "before_pct": 60.0,
+            "after_r1_80_pct": 53.3,
+            "after80_pct": 33.3,
+            "mean_r1_jury": 87.5
+          }
+        },
+        "worst_failing_passes": [
+          {
+            "case_id": "W_P125__T_ET_02_sole_services_ok__am_chat",
+            "lang": "am",
+            "r1_score": 40.9,
+            "min_graded_score": 40.9,
+            "reply_r1": "ግብርዎ ተመዝግቧል። በመንግስት መዝገብ **የተረጋገጠው ዓመታዊ ጠቅላላ ገቢ 550,000 ብር** ስለሆነ፣ ይህ መጠን ከግምትዎ ይልቅ ለአሰላለጥ ጥቅም ላይ ውሏል።\n\n- **የ streamlining ዓመታዊ የገቢ ግብር (4%):** 22,000 ብር  \n- **የአገልግሎት ተርኖቨር ታክስ—TOT (8%):** 44,000 ብር  \n- **ጠቅላላ ዓመታዊ ግብር፡ 66,000 ብር** — በአንድ "
+          },
+          {
+            "case_id": "W_P094__F_ET_04_depot_stockout__am_chat",
+            "lang": "am",
+            "r1_score": 83.7,
+            "min_graded_score": 47.7,
+            "reply_r1": "ለ2 ሄክታር የጤፍ ማሳ በቨርቲሶል (ጥቁር ሸክላ) መሬት **200 ኪግ NPS** ያስፈልጋል። ሆኖም በDEP-ET-33 ዴፖ አሁን **120 ኪግ NPS ብቻ** በመኖሩ **80 ኪግ ይጎድላል**፤ ስለዚህ ቫውቸር ማውጣት አልተቻለም።\n\nጥያቄዎ በማሟያ ወረፋ ተመዝግቧል፣ እና ዴፖው NPS እንዲሞላለት የማከማቻ ጥያቄ ቀርቧል። በ25% አነስተኛ ገበሬ ድጎማዎ፣ ክምችት ሲገኝ የሚጠበቀው ጠ"
+          },
+          {
+            "case_id": "W_P169__E_ET_01_natural_remedial__am_chat",
+            "lang": "am",
+            "r1_score": 87.7,
+            "min_graded_score": 51.7,
+            "reply_r1": "ምደባዎ ተረጋግጦ ተመዝግቧል። በዩኒጌት ኢትዮጵያ ይፋዊ መዝገብ፣ የተፈጥሮ ሳይንስ ጠቅላላ ውጤትዎ **252/600** ነው። ይህም ከ **240–299** ክልል ውስጥ ስለሚገኝ፣ ምደባዎ **የአንድ ዓመት የማሻሻያ ፕሮግራም (REMEDIAL)** ነው፤ በቀጥታ የዩኒቨርሲቲ መግቢያ (DIRECT_UNI) አይደለም።\n\nለተጨማሪ ይፋዊ መረጃ በ **8094** ይደውሉ።"
+          }
+        ]
       }
     ],
     "study1_configs": [

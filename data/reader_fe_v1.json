@@ -1,0 +1,51 @@
+{
+  "schema_version": "afrival-v1.0-reader-fe-anchor-1.0",
+  "anchor_basis": "v1.0 initial 28-model cohort (frozen per Decision V38 for strict 0.00 retroactive score invariance)",
+  "created_utc": "2026-12-02T07:05:00Z",
+  "localize": {
+    "n_votes_anchor": 12620,
+    "n_items_anchor": 2039,
+    "reader_fixed_effects": {
+      "dsflash": 2.04,
+      "ember": 6.841,
+      "glm53": 4.42,
+      "hydro4": 7.663,
+      "qwen4max": -5.849,
+      "sol62": -5.708,
+      "sonnet55": -9.405
+    },
+    "reader_fixed_effects_exact": {
+      "dsflash": 2.0399283220501685,
+      "ember": 6.840872896086368,
+      "glm53": 4.419675871310958,
+      "hydro4": 7.662525226289055,
+      "qwen4max": -5.849069322016175,
+      "sol62": -5.7084941936951985,
+      "sonnet55": -9.405438800025177
+    },
+    "reader_span_pts": 17.07
+  },
+  "fluency_v34": {
+    "n_votes_anchor": 7977,
+    "n_items_anchor": 1262,
+    "reader_fixed_effects": {
+      "dsflash": 0.721,
+      "ember": 8.037,
+      "glm53": 5.882,
+      "hydro4": 7.403,
+      "qwen4max": -5.052,
+      "sol62": -5.206,
+      "sonnet55": -11.786
+    },
+    "reader_fixed_effects_exact": {
+      "dsflash": 0.7214366492348429,
+      "ember": 8.037025188260507,
+      "glm53": 5.882382289213181,
+      "hydro4": 7.402908948225528,
+      "qwen4max": -5.051673861358758,
+      "sol62": -5.206321122555684,
+      "sonnet55": -11.785758091019618
+    },
+    "reader_span_pts": 19.82
+  }
+}

@@ -328,7 +328,7 @@ def fig_weakest(D: dict, num: int = 2, label: str = "Figure") -> str:
     cap = (
         "Share of tasks passed on all three runs. Text tasks: 180. Outbound notices: 90 SMS notices in Amharic, Yoruba and Kinyarwanda, passed at 80 or more from the reader panel, "
         "adjusted for reader strictness. Phone calls: 35 tasks in Hausa and Swahili. Only Google’s four models accepted audio directly; the others worked from a transcript. "
-        "Ten of the 28 models ran the phone tasks at a lower reasoning setting than on the text tasks."
+        f"Ten of the {n} models ran the phone tasks at a lower reasoning setting than on the text tasks."
     )
     hdr = ["Model", "Text tasks", "Notices", "Phone calls", "Weakest"]
     trs = [
@@ -386,9 +386,9 @@ def fig_ranks(D: dict, num: int = 3, label: str = "Figure") -> str:
         '<div class="fx-slope-hd l">Artificial Analysis Index</div><div></div><div class="fx-slope-hd r">Rank on text tasks</div>'
         f'<div class="fx-slope-col l">{lcol}</div><div class="fx-slope-mid">{svg}</div><div class="fx-slope-col">{rcol}</div></div>'
     )
-    rho = D["facts"]["correlations"]["aa_v502_n25"]["work"]
+    rho = D["aa_corr"]["work"]
     cap = (
-        f"The {n} tested models that have a score on the Artificial Analysis Intelligence Index (version 5.0.2, retrieved 26 November 2026), ranked on that index and on the share of "
+        f"The {n} tested models that have a score on the Artificial Analysis Intelligence Index (version 5.0.2), ranked on that index and on the share of "
         f"the 180 text tasks passed on all three runs. Rank correlation {rho:.2f}. “=” marks a tie."
     )
     hdr = ["Model", "Index score", "Index rank", "Text tasks", "Text rank"]

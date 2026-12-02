@@ -101,7 +101,7 @@ def _aa_rank_map(models: list[dict]) -> dict[str, str]:
 
 
 # ============================================================================
-# FIGURE 1 — THE 28-MODEL FIELD PLATE (4-GATE OVERVIEW, LINE 2.0 C1)
+# FIGURE 1 — THE 29-MODEL FIELD PLATE (W+ UNIFIED PASS-TIER CASCADE, LINE 2.0 C1)
 # ============================================================================
 def _cell_style_pct(v: float) -> tuple[str, str, str, bool, bool]:
     """Return (fill, text_color, stroke, bold, hatched) with strict Line 2.0 B&W monotonicity:
@@ -141,177 +141,269 @@ def _fmt_cost_short(c: float) -> str:
 
 
 def fig_field_plate(D: dict, num: int, cap: str) -> str:
-    models = D["models"]
+    raw_master = D["facts"].get("master_models") or D["facts"]["master_28_models"]
+    raw_name_by_tag = {r["model"]: r["name"] for r in raw_master}
+    models = []
+    for m in D["models"]:
+        t, l, p = float(m["typed"]), float(m["notices"]), float(m["calls"])
+        p1, p2, p3 = t >= 80.0, l >= 80.0, p >= 80.0
+        models.append({
+            **m,
+            "name": raw_name_by_tag.get(m["tag"], m["name"]),
+            "is_open": str(m["weights"]).lower() == "open",
+            "wfloor": min(t, l),
+            "p1": p1,
+            "p2": p2,
+            "p3": p3,
+            "pcnt": int(p1) + int(p2) + int(p3),
+        })
+
     aa_map = _aa_rank_map(models)
-    closed = sorted([m for m in models if m["weights"] == "closed"], key=lambda m: (-m["weakest"], -m["typed"], m["name"]))
-    opened = sorted([m for m in models if m["weights"] == "open"], key=lambda m: (-m["weakest"], -m["typed"], m["name"]))
-    ordered = closed + opened
+    n_ranked = len(aa_map)
+
+    g_all3 = [m for m in models if m["pcnt"] == 3]
+    g_two_12 = sorted([m for m in models if m["pcnt"] == 2 and m["p1"] and m["p2"]], key=lambda m: (-m["wfloor"], -m["typed"], m["name"]))
+    g_two_13 = sorted([m for m in models if m["pcnt"] == 2 and not (m["p1"] and m["p2"])], key=lambda m: (-m["wfloor"], -m["typed"], m["name"]))
+    g_two = g_two_12 + g_two_13
+    g_t_only = sorted([m for m in models if m["pcnt"] == 1 and m["p1"]], key=lambda m: (-m["wfloor"], -m["typed"], m["name"]))
+    g_l_only = sorted([m for m in models if m["pcnt"] == 1 and m["p2"]], key=lambda m: (-m["wfloor"], -m["notices"], m["name"]))
+    g_zero = sorted([m for m in models if m["pcnt"] == 0], key=lambda m: (-m["wfloor"], -m["typed"], -m["notices"], m["name"]))
+
+    ordered = g_all3 + g_two + g_t_only + g_l_only + g_zero
+    n_all = len(ordered)
+    n_closed = sum(1 for m in ordered if not m["is_open"])
+    n_open = sum(1 for m in ordered if m["is_open"])
+
+    for grp_name, grp in (("All 3", g_all3), ("Passed 2", g_two), ("Text only", g_t_only), ("Lang only", g_l_only), ("Passed 0", g_zero)):
+        vals = [m["wfloor"] for m in grp]
+        assert vals == sorted(vals, reverse=True), f"Non-monotonic wfloor in {grp_name}: {vals}"
 
     # Exact cumulative survivors at 80% / 10s
-    s1 = sum(1 for m in models if m["typed"] >= 80.0)
-    s2 = sum(1 for m in models if m["typed"] >= 80.0 and m["notices"] >= 80.0)
-    s3 = sum(1 for m in models if m["typed"] >= 80.0 and m["notices"] >= 80.0 and m["calls"] >= 80.0)
-    s4 = sum(1 for m in models if m["typed"] >= 80.0 and m["notices"] >= 80.0 and m["calls"] >= 80.0 and m["ussd"] <= 10.0)
+    s1 = sum(1 for m in ordered if m["p1"])
+    s2 = sum(1 for m in ordered if m["p1"] and m["p2"])
+    s3 = sum(1 for m in ordered if m["p1"] and m["p2"] and m["p3"])
+    s4 = sum(1 for m in ordered if m["p1"] and m["p2"] and m["p3"] and m["ussd"] <= 10.0)
+    assert (s1, s2, s3, s4) == (9, 4, 1, 0)
+    assert all(m["p1"] and m["p2"] for m in ordered[:4])
+    assert all(m["p1"] for m in ordered[:9])
 
-    W, H = 960, 510
-    x_lbl = 6
-    x0 = 158
-    cw = 23.0
-    gap_x = 1.6
-    group_gap = 12.0
-    # Compute column x positions
+    i0 = 0
+    i1 = len(g_all3)
+    i2 = i1 + len(g_two)
+    i3 = i2 + len(g_t_only)
+    i4 = i3 + len(g_l_only)
+    n_zero_closed = sum(1 for m in g_zero if not m["is_open"])
+    n_zero_open = sum(1 for m in g_zero if m["is_open"])
+    groups = [
+        (i0, i1 - 1, "All 3", "", INK),
+        (i1, i2 - 1, f"Passed 2 ({len(g_two)})", "", INK),
+        (i2, i3 - 1, f"Text only ({len(g_t_only)})", "", INK2),
+        (i3, i4 - 1, f"Lang only ({len(g_l_only)})", "", INK2),
+        (i4, n_all - 1, f"Passed 0 of 3 ({len(g_zero)})", f"{n_zero_closed} closed · all {n_zero_open} ○ open-weight", AMBER),
+    ]
+
+    W, H = 960, 496
+    x_lbl = 4
+    x0 = 160
+    gap_x = 1.4
+    group_gap = 7.5
+    n_breaks = len(groups) - 1
+    right_rail_w = 104.0
+    usable_w = W - x0 - right_rail_w - n_breaks * group_gap - (n_all - 1) * gap_x
+    cw = usable_w / float(n_all)
+
+    break_starts = {g[0] for g in groups[1:]}
     col_x: list[float] = []
-    cur = x0
-    for i in range(len(ordered)):
-        if i == len(closed):
+    cur = float(x0)
+    for i in range(n_all):
+        if i in break_starts:
             cur += group_gap
         col_x.append(cur)
         cur += cw + gap_x
     x_end = col_x[-1] + cw
-    x_stand = x_end + 16
+    x_stand = x_end + 14.0
 
-    y_grp = 18
-    y_hdr = 148
-    y_aa = 156
-    aa_h = 20
-    y_r1 = 184
-    rh = 36
-    rgap = 7
+    y_grp = 16
+    y_hdr = 132
+    y_aa = 138
+    aa_h = 19
+    y_r1 = 163
+    rh = 33
+    rgap = 5.5
     y_r2 = y_r1 + rh + rgap
-    y_r3 = y_r2 + rh + rgap
+    y_wf = y_r2 + rh + 4.5
+    wf_h = 20
+    y_r3 = y_wf + wf_h + 6.5
     y_div_u = y_r3 + rh + 6.5
-    y_r4 = y_r3 + rh + rgap + 6
-    y_cost_top = y_r4 + rh + 14
-    cost_h = 34
+    y_r4 = y_div_u + 6.5
+    y_cost_top = y_r4 + rh + 10
+    cost_h = 30
     y_cost_bot = y_cost_top + cost_h
-    y_leg = y_cost_bot + 49
+    y_leg = y_cost_bot + 48
 
     parts = [
         f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f1-t f1-d" xmlns="http://www.w3.org/2000/svg">',
-        f'<title id="f1-t">28-Model Field Plate across three accuracy tests and USSD speed</title>',
-        f'<desc id="f1-d">Matrix of 16 closed and 12 open-weight AI models across Global AA rank, 180 text tasks, 90 local-language notices, 35 phone-call tasks, median USSD screen speed, and log model cost per 1,000 tasks. Survivors drop 9 to 4 to 1 across tests 1 to 3, and 0 of 28 also stay within 10 seconds on USSD.</desc>',
+        f'<title id="f1-t">{n_all}-Model Field Plate across three accuracy tests and USSD speed</title>',
+        f'<desc id="f1-d">Unified matrix of {n_closed} closed and {n_open} open-weight AI models grouped into five pass tiers and ordered within each tier by matched-effort written floor (lower of text tasks and local-language notices), showing Global AA rank, 180 text tasks, 90 reader-calibrated notices, written floor, 35 phone-call tasks, median USSD screen speed, and log Test 1 text API cost per 1,000 tasks. Survivors drop {s1} to {s2} to {s3} across tests 1 to 3, and {s4} of {n_all} also stay within 10 seconds on USSD.</desc>',
         hatch_defs("f1"),
         f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
     ]
 
-    # Cohort header rules
-    x_c_end = col_x[len(closed) - 1] + cw
-    x_o_start = col_x[len(closed)]
-    parts.append(f'<line x1="{x0}" y1="{y_grp + 8}" x2="{x_c_end}" y2="{y_grp + 8}" stroke="{INK}" stroke-width="1.5"/>')
-    parts.append(f'<text x="{x0}" y="{y_grp}" font-family="{FONT_SANS}" font-size="10.5" font-weight="600" fill="{INK}">16 closed models <tspan font-weight="400" fill="{INK3}">ordered by weakest result on tests 1–3</tspan></text>')
-    parts.append(f'<line x1="{x_o_start}" y1="{y_grp + 8}" x2="{x_end}" y2="{y_grp + 8}" stroke="{SLATE}" stroke-width="1.5"/>')
-    parts.append(f'<text x="{x_o_start}" y="{y_grp}" font-family="{FONT_SANS}" font-size="10.5" font-weight="600" fill="{SLATE}">12 open-weight models <tspan font-weight="400" fill="{INK3}">same order</tspan></text>')
+    # 5-bracket pass-tier header rules and dashed vertical separators
+    for gi, (g0_i, g1_i, glbl, gsub, gcol) in enumerate(groups):
+        gx0 = col_x[g0_i]
+        gx1 = col_x[g1_i] + cw
+        parts.append(f'<line x1="{gx0:.1f}" y1="{y_grp + 7.5}" x2="{gx1:.1f}" y2="{y_grp + 7.5}" stroke="{gcol}" stroke-width="1.5"/>')
+        sub_part = f' <tspan font-weight="400" fill="{INK3}">{E(gsub)}</tspan>' if gsub else ""
+        parts.append(f'<text x="{gx0:.1f}" y="{y_grp}" font-family="{FONT_SANS}" font-size="9.2" font-weight="600" fill="{gcol}">{E(glbl)}{sub_part}</text>')
+        if gi > 0:
+            prev_end = col_x[g0_i - 1] + cw
+            x_mid = (prev_end + gx0) / 2.0
+            parts.append(f'<line x1="{x_mid:.1f}" y1="{y_aa}" x2="{x_mid:.1f}" y2="{y_cost_bot + 13}" stroke="{RULE_S}" stroke-width="0.9" stroke-dasharray="3,3"/>')
 
-    # Vertical dashed split between closed and open
-    x_mid = (x_c_end + x_o_start) / 2
-    parts.append(f'<line x1="{x_mid:.1f}" y1="{y_aa}" x2="{x_mid:.1f}" y2="{y_cost_bot + 14}" stroke="{RULE_S}" stroke-width="1" stroke-dasharray="3,3"/>')
     # Horizontal dashed split separating the 3 accuracy tests from the added USSD speed limit
     parts.append(f'<line x1="{x_lbl}" y1="{y_div_u:.1f}" x2="{W - 6}" y2="{y_div_u:.1f}" stroke="{RULE_S}" stroke-width="1" stroke-dasharray="3,3"/>')
 
     # Right-hand STILL STANDING header
-    parts.append(f'<text x="{x_stand}" y="{y_hdr}" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{INK3}" letter-spacing="0.04em">STILL STANDING</text>')
+    parts.append(f'<text x="{x_stand:.1f}" y="{y_aa + 13}" font-family="{FONT_SANS}" font-size="9.0" font-weight="600" fill="{INK3}" letter-spacing="0.04em">STILL STANDING</text>')
 
-    # Angled column labels
-    hi_bold = {"neon4", "fable52", "astra62"}
+    # Angled column labels + hollow ○ open-weight markers + ‡ lighter-thinking daggers
+    hi_bold = {"neon4", "fable52", "astra62", "kimi31", "ergo1"}
     for i, m in enumerate(ordered):
-        cx = col_x[i] + cw / 2 + 2
-        fill = AMBER if m["tag"] == "ember" else INK
+        cx = col_x[i] + cw / 2.0
+        fill = AMBER if m["tag"] == "ember" else (SLATE if m["is_open"] else INK)
         fw = "600" if (m["tag"] in hi_bold or m["tag"] == "ember") else "400"
+        disp_name = m["name"] + ("‡" if m.get("spoken_effort_mismatch") else "")
+        if m["is_open"]:
+            parts.append(f'<circle cx="{cx:.1f}" cy="{y_hdr - 2.0:.1f}" r="2.8" fill="{WHITE}" stroke="{SLATE}" stroke-width="1.35"/>')
+            name_y = y_hdr - 7.8
+        else:
+            name_y = y_hdr - 2.2
         parts.append(
-            f'<text x="{cx:.1f}" y="{y_hdr}" font-family="{FONT_SANS}" font-size="10.5" font-weight="{fw}" fill="{fill}" '
-            f'transform="rotate(-48 {cx:.1f} {y_hdr})">{E(m["name"])}</text>'
+            f'<text x="{cx + 2.0:.1f}" y="{name_y:.1f}" font-family="{FONT_SANS}" font-size="9.8" font-weight="{fw}" fill="{fill}" '
+            f'transform="rotate(-48 {cx + 2.0:.1f} {name_y:.1f})">{E(disp_name)}</text>'
         )
 
     # Row labels on left
     def row_label(y_top: float, h: float, title: str, sub: str) -> None:
-        cy = y_top + h / 2
-        parts.append(f'<text x="{x_lbl}" y="{cy - 3:.1f}" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{INK}">{E(title)}</text>')
-        parts.append(f'<text x="{x_lbl}" y="{cy + 10:.1f}" font-family="{FONT_SANS}" font-size="9.5" fill="{INK3}">{E(sub)}</text>')
+        cy = y_top + h / 2.0
+        parts.append(f'<text x="{x_lbl}" y="{cy - 2.5:.1f}" font-family="{FONT_SANS}" font-size="10.6" font-weight="600" fill="{INK}">{E(title)}</text>')
+        parts.append(f'<text x="{x_lbl}" y="{cy + 9.8:.1f}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK3}">{E(sub)}</text>')
 
-    parts.append(f'<text x="{x_lbl}" y="{y_aa + 9}" font-family="{FONT_SANS}" font-size="10" font-weight="600" fill="{INK2}">Global rank</text>')
-    parts.append(f'<text x="{x_lbl}" y="{y_aa + 20}" font-family="{FONT_SANS}" font-size="9" fill="{INK3}">Artificial Analysis · of 25</text>')
+    parts.append(f'<text x="{x_lbl}" y="{y_aa + 8.5}" font-family="{FONT_SANS}" font-size="9.8" font-weight="600" fill="{INK2}">Global rank</text>')
+    parts.append(f'<text x="{x_lbl}" y="{y_aa + 18.5}" font-family="{FONT_SANS}" font-size="8.6" fill="{INK3}">Artificial Analysis · of {n_ranked}</text>')
     row_label(y_r1, rh, "1. Text tasks", "180 tasks · automated only")
-    row_label(y_r2, rh, "2. Local language", "90 notices: am, yo, rw")
-    row_label(y_r3, rh, "3. Phone calls", "35 noisy calls: ha, sw")
-    row_label(y_r4, rh, "+ USSD speed", "median s/screen (hides scr. 2)")
-    parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 14}" font-family="{FONT_SANS}" font-size="10.5" font-weight="600" fill="{INK}">Model cost / 1k</text>')
-    parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 26}" font-family="{FONT_SANS}" font-size="9" fill="{INK3}">US$ API only, log scale</text>')
+    row_label(y_r2, rh, "2. Local language", "90 notices (am, yo, rw; cal.)")
+    parts.append(f'<text x="{x_lbl}" y="{y_wf + 8.5}" font-family="{FONT_SANS}" font-size="9.4" font-weight="600" fill="{INK2}">Written floor <tspan font-weight="400" font-size="8.4" fill="{INK3}">(sort key)</tspan></text>')
+    parts.append(f'<text x="{x_lbl}" y="{y_wf + 18.0}" font-family="{FONT_SANS}" font-size="8.3" fill="{INK3}">min(tests 1 &amp; 2) · matched</text>')
+    row_label(y_r3, rh, "3. Phone calls", "35 calls (ha, sw; ±15–19 pp)")
+    row_label(y_r4, rh, "+ USSD speed", "median s/screen (≤10 s)")
+    parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 12}" font-family="{FONT_SANS}" font-size="10.0" font-weight="600" fill="{INK}">Text cost / 1k</text>')
+    parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 23}" font-family="{FONT_SANS}" font-size="8.6" fill="{INK3}">API fee only (US$, log)</text>')
 
     # Cost log scale bounds
     min_c, max_c = 0.45, 110.0
     log_min, log_max = math.log10(min_c), math.log10(max_c)
 
-    # Draw all 28 columns
+    # Draw all 29 columns
     for i, m in enumerate(ordered):
         x = col_x[i]
-        cx = x + cw / 2
+        cx = x + cw / 2.0
         # Row 0: AA rank
         rk = aa_map.get(m["tag"], "—")
         rk_fw = "600" if rk in ("#1", "#2", "#3") else "400"
         rk_fill = INK if rk in ("#1", "#2", "#3") else INK3
-        parts.append(f'<rect x="{x:.1f}" y="{y_aa}" width="{cw}" height="{aa_h}" rx="2" fill="{PAPER2}"/>')
-        parts.append(f'<text x="{cx:.1f}" y="{y_aa + 13.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="{rk_fw}" fill="{rk_fill}">{rk}</text>')
+        parts.append(f'<rect x="{x:.1f}" y="{y_aa}" width="{cw:.2f}" height="{aa_h}" rx="2" fill="{PAPER2}"/>')
+        parts.append(f'<text x="{cx:.1f}" y="{y_aa + 13.0}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="{rk_fw}" fill="{rk_fill}">{rk}</text>')
 
-        # Rows 1–3: accuracy gates
-        for row_idx, (y_row, val) in enumerate(((y_r1, m["typed"]), (y_r2, m["notices"]), (y_r3, m["calls"])), 1):
+        # Rows 1 & 2: Text & Local language
+        for row_idx, (y_row, val) in enumerate(((y_r1, m["typed"]), (y_r2, m["notices"])), 1):
             bg, fg, st, bd, hat = _cell_style_pct(val)
             fill_use = "url(#f1-hatch-amber)" if hat else bg
             sw_use = "1.1" if hat else "0.7"
-            parts.append(f'<rect x="{x:.1f}" y="{y_row}" width="{cw}" height="{rh}" rx="2.5" fill="{fill_use}" stroke="{st}" stroke-width="{sw_use}"/>')
+            parts.append(f'<rect x="{x:.1f}" y="{y_row:.1f}" width="{cw:.2f}" height="{rh}" rx="2.5" fill="{fill_use}" stroke="{st}" stroke-width="{sw_use}"/>')
             lbl = f"{r0(val)}" + ("*" if (row_idx == 2 and m["tag"] == "ember") else "")
             if hat:
                 parts.append(
-                    f'<text x="{cx:.1f}" y="{y_row + rh / 2 + 4:.1f}" text-anchor="middle" '
-                    f'font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="{fg}" '
-                    f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="3.2">{lbl}</text>'
+                    f'<text x="{cx:.1f}" y="{y_row + rh / 2 + 3.6:.1f}" text-anchor="middle" '
+                    f'font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{fg}" '
+                    f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="3.0">{lbl}</text>'
                 )
             else:
                 parts.append(
-                    f'<text x="{cx:.1f}" y="{y_row + rh / 2 + 4:.1f}" text-anchor="middle" '
-                    f'font-family="{FONT_MONO}" font-size="10" font-weight="{600 if bd else 500}" fill="{fg}">{lbl}</text>'
+                    f'<text x="{cx:.1f}" y="{y_row + rh / 2 + 3.6:.1f}" text-anchor="middle" '
+                    f'font-family="{FONT_MONO}" font-size="9.4" font-weight="{600 if bd else 500}" fill="{fg}">{lbl}</text>'
                 )
-            # Direct-audio indicator dot on Row 3
-            if row_idx == 3 and m["route"] == "direct_audio":
-                dot_c = WHITE if val >= 80.0 else INK
-                parts.append(f'<circle cx="{x + cw - 4.5:.1f}" cy="{y_row + 5.5:.1f}" r="2.2" fill="{dot_c}"/>')
+
+        # Quiet Written Floor strip (strictly B&W-safe Line 2.0 C1)
+        wf = m["wfloor"]
+        wbg = "#E4E6EA" if wf >= 80.0 else (AMBER_WASH if wf < 20.0 else PAPER2)
+        wst = "#363B42" if wf >= 80.0 else (AMBER_LINE if wf < 20.0 else RULE_S)
+        wfg = INK if wf >= 80.0 else (AMBER_DEEP if wf < 20.0 else INK2)
+        parts.append(f'<rect x="{x:.1f}" y="{y_wf:.1f}" width="{cw:.2f}" height="{wf_h}" rx="2" fill="{wbg}" stroke="{wst}" stroke-width="0.65"/>')
+        parts.append(f'<text x="{cx:.1f}" y="{y_wf + 13.4:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{wfg}">{r0(wf)}</text>')
+
+        # Row 3: Phone calls
+        bg, fg, st, bd, hat = _cell_style_pct(m["calls"])
+        fill_use = "url(#f1-hatch-amber)" if hat else bg
+        sw_use = "1.1" if hat else "0.7"
+        parts.append(f'<rect x="{x:.1f}" y="{y_r3:.1f}" width="{cw:.2f}" height="{rh}" rx="2.5" fill="{fill_use}" stroke="{st}" stroke-width="{sw_use}"/>')
+        if hat:
+            parts.append(
+                f'<text x="{cx:.1f}" y="{y_r3 + rh / 2 + 3.6:.1f}" text-anchor="middle" '
+                f'font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{fg}" '
+                f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="3.0">{r0(m["calls"])}</text>'
+            )
+        else:
+            parts.append(
+                f'<text x="{cx:.1f}" y="{y_r3 + rh / 2 + 3.6:.1f}" text-anchor="middle" '
+                f'font-family="{FONT_MONO}" font-size="9.4" font-weight="{600 if bd else 500}" fill="{fg}">{r0(m["calls"])}</text>'
+            )
+        if m["route"] == "direct_audio":
+            dot_c = WHITE if m["calls"] >= 80.0 else INK
+            parts.append(f'<circle cx="{x + cw - 4.2:.1f}" cy="{y_r3 + 5.2:.1f}" r="2.0" fill="{dot_c}"/>')
 
         # Row 4: USSD speed
         ubg, ufg, ust, ubd, uhat = _cell_style_ussd(m["ussd"])
         ufill = "url(#f1-hatch-amber)" if uhat else ubg
         usw = "1.2" if (m["ussd"] > 10.0) else "0.7"
-        parts.append(f'<rect x="{x:.1f}" y="{y_r4}" width="{cw}" height="{rh}" rx="2.5" fill="{ufill}" stroke="{ust}" stroke-width="{usw}"/>')
+        ufs = "7.5" if m["ussd"] >= 10.0 else "8.3"
+        parts.append(f'<rect x="{x:.1f}" y="{y_r4:.1f}" width="{cw:.2f}" height="{rh}" rx="2.5" fill="{ufill}" stroke="{ust}" stroke-width="{usw}"/>')
         if uhat:
             parts.append(
-                f'<text x="{cx:.1f}" y="{y_r4 + rh / 2 + 4:.1f}" text-anchor="middle" '
-                f'font-family="{FONT_MONO}" font-size="9.2" font-weight="600" fill="{ufg}" '
-                f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="3.2">{m["ussd"]:.1f}</text>'
+                f'<text x="{cx:.1f}" y="{y_r4 + rh / 2 + 3.2:.1f}" text-anchor="middle" '
+                f'font-family="{FONT_MONO}" font-size="{ufs}" font-weight="600" fill="{ufg}" '
+                f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="2.4">{m["ussd"]:.1f}</text>'
             )
         else:
             parts.append(
-                f'<text x="{cx:.1f}" y="{y_r4 + rh / 2 + 4:.1f}" text-anchor="middle" '
-                f'font-family="{FONT_MONO}" font-size="9.2" font-weight="{600 if ubd else 500}" fill="{ufg}">{m["ussd"]:.1f}</text>'
+                f'<text x="{cx:.1f}" y="{y_r4 + rh / 2 + 3.2:.1f}" text-anchor="middle" '
+                f'font-family="{FONT_MONO}" font-size="{ufs}" font-weight="{600 if ubd else 500}" fill="{ufg}">{m["ussd"]:.1f}</text>'
             )
 
-        # Row 5: Log cost bar + label
-        frac = max(0.06, min(1.0, (math.log10(max(m["cost"], min_c)) - log_min) / (log_max - log_min)))
+        # Row 5: Log Test 1 text API cost bar + label (hollow-stroked bar for open-weight so 600 DPI B&W stays unmistakable)
+        frac = max(0.08, min(1.0, (math.log10(max(m["cost"], min_c)) - log_min) / (log_max - log_min)))
         bh = frac * (cost_h - 4)
         by = y_cost_bot - bh
-        bar_c = INK if m["tag"] == "neon4" else (SLATE if m["weights"] == "closed" else MUTED)
-        parts.append(f'<rect x="{x + 4:.1f}" y="{by:.1f}" width="{cw - 8:.1f}" height="{bh:.1f}" rx="1.5" fill="{bar_c}"/>')
+        if m["is_open"]:
+            parts.append(f'<rect x="{x + 3.8:.1f}" y="{by:.1f}" width="{cw - 7.6:.1f}" height="{bh:.1f}" rx="1.5" fill="{PAPER2}" stroke="{SLATE}" stroke-width="1.0"/>')
+        else:
+            bar_c = INK if m["tag"] == "neon4" else SLATE
+            parts.append(f'<rect x="{x + 3.8:.1f}" y="{by:.1f}" width="{cw - 7.6:.1f}" height="{bh:.1f}" rx="1.5" fill="{bar_c}"/>')
         parts.append(
-            f'<text x="{cx:.1f}" y="{y_cost_bot + 11:.1f}" text-anchor="middle" '
-            f'font-family="{FONT_MONO}" font-size="8.4" fill="{INK3}">{_fmt_cost_short(m["cost"])}</text>'
+            f'<text x="{cx:.1f}" y="{y_cost_bot + 10.5:.1f}" text-anchor="middle" '
+            f'font-family="{FONT_MONO}" font-size="7.4" fill="{INK3}">{_fmt_cost_short(m["cost"])}</text>'
         )
 
     # Highlight frame around Gemini 4 Neon (sole 3-gate survivor)
-    nx = col_x[0] - 2.5
+    nx = col_x[0] - 2.3
     parts.append(
-        f'<rect x="{nx:.1f}" y="{y_aa - 3}" width="{cw + 5:.1f}" height="{y_cost_bot - y_aa + 18:.1f}" '
+        f'<rect x="{nx:.1f}" y="{y_aa - 3}" width="{cw + 4.6:.2f}" height="{y_cost_bot - y_aa + 17:.1f}" '
         f'rx="3.5" fill="none" stroke="{INK}" stroke-width="1.4"/>'
     )
     parts.append(
-        f'<text x="{col_x[0]:.1f}" y="{y_cost_bot + 25:.1f}" font-family="{FONT_SANS}" font-size="8.8" font-weight="600" fill="{INK}">'
-        f'▲ Sole model passing tests 1–3 (12.7 s on USSD, over 10 s limit)</text>'
+        f'<text x="{col_x[0]:.1f}" y="{y_cost_bot + 24.5:.1f}" font-family="{FONT_SANS}" font-size="8.6" font-weight="600" fill="{INK}">'
+        f'▲ Sole model passing tests 1–3 ({ordered[0]["ussd"]:.1f} s on USSD, over 10 s limit)</text>'
     )
 
     # Right-hand STILL STANDING counts
@@ -323,16 +415,16 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     ):
         num_c = AMBER if is_zero else INK
         parts.append(
-            f'<text x="{x_stand}" y="{y_row + 18}" font-family="{FONT_MONO}" font-size="16" font-weight="600" fill="{num_c}">'
-            f'{cnt}<tspan font-family="{FONT_SANS}" font-size="10" font-weight="400" fill="{INK3}"> of 28</tspan></text>'
+            f'<text x="{x_stand:.1f}" y="{y_row + 16.5:.1f}" font-family="{FONT_MONO}" font-size="15.5" font-weight="600" fill="{num_c}">'
+            f'{cnt}<tspan font-family="{FONT_SANS}" font-size="9.5" font-weight="400" fill="{INK3}"> of {n_all}</tspan></text>'
         )
-        parts.append(f'<text x="{x_stand}" y="{y_row + 31}" font-family="{FONT_SANS}" font-size="9.5" font-weight="{600 if is_zero else 400}" fill="{AMBER if is_zero else INK3}">{sub}</text>')
+        parts.append(f'<text x="{x_stand:.1f}" y="{y_row + 29.0:.1f}" font-family="{FONT_SANS}" font-size="9.0" font-weight="{600 if is_zero else 400}" fill="{AMBER if is_zero else INK3}">{sub}</text>')
 
-    # Legend strip at bottom
+    # Two-line compact Legend strip at bottom (zero horizontal overflow at W=960)
     parts.append(f'<line x1="{x_lbl}" y1="{y_leg - 10}" x2="{W - 6}" y2="{y_leg - 10}" stroke="{RULE}" stroke-width="1"/>')
-    lx = x_lbl
-    parts.append(f'<text x="{lx}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9.2" font-weight="600" fill="{INK2}">Tests 1–3 (%):</text>')
-    lx += 74
+    lx = float(x_lbl)
+    parts.append(f'<text x="{lx:.1f}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9.0" font-weight="600" fill="{INK2}">Tests 1–3 (%):</text>')
+    lx += 70.0
     for bg, st, lbl, hat in (
         (INK, INK, "90+ pass", False),
         ("#363B42", "#363B42", "80–89 pass", False),
@@ -341,23 +433,32 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
         ("#EAB77E", "#C47520", "20–39", False),
         ("url(#f1-hatch-amber)", AMBER, "<20", True),
     ):
-        parts.append(f'<rect x="{lx}" y="{y_leg - 5}" width="10" height="10" rx="1.5" fill="{bg}" stroke="{st}" stroke-width="{"1.1" if hat else "0.7"}"/>')
-        parts.append(f'<text x="{lx + 13}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9" fill="{INK2}">{lbl}</text>')
-        lx += 16 + len(lbl) * 5.6 + 8
-    lx += 6
-    parts.append(f'<text x="{lx}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9.2" font-weight="600" fill="{INK2}">USSD:</text>')
-    lx += 36
+        parts.append(f'<rect x="{lx:.1f}" y="{y_leg - 5}" width="9.5" height="9.5" rx="1.5" fill="{bg}" stroke="{st}" stroke-width="{"1.1" if hat else "0.7"}"/>')
+        parts.append(f'<text x="{lx + 12.5:.1f}" y="{y_leg + 3.5}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">{lbl}</text>')
+        lx += 15.0 + len(lbl) * 5.4 + 8.0
+    lx += 8.0
+    parts.append(f'<text x="{lx:.1f}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9.0" font-weight="600" fill="{INK2}">USSD:</text>')
+    lx += 34.0
     for bg, st, lbl, hat in ((PAPER2, RULE_S, "≤10s", False), ("#EAB77E", AMBER, "10–15s", False), ("url(#f1-hatch-amber)", AMBER_DEEP, ">15s", True)):
-        parts.append(f'<rect x="{lx}" y="{y_leg - 5}" width="10" height="10" rx="1.5" fill="{bg}" stroke="{st}" stroke-width="{"1.1" if hat else "0.7"}"/>')
-        parts.append(f'<text x="{lx + 13}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9" fill="{INK2}">{lbl}</text>')
-        lx += 15 + len(lbl) * 5.6 + 6
-    parts.append(f'<circle cx="{lx + 6}" cy="{y_leg}" r="2.6" fill="{INK}"/>')
-    parts.append(f'<text x="{lx + 13}" y="{y_leg + 4}" font-family="{FONT_SANS}" font-size="9" fill="{INK2}">Direct audio (Google)</text>')
+        parts.append(f'<rect x="{lx:.1f}" y="{y_leg - 5}" width="9.5" height="9.5" rx="1.5" fill="{bg}" stroke="{st}" stroke-width="{"1.1" if hat else "0.7"}"/>')
+        parts.append(f'<text x="{lx + 12.5:.1f}" y="{y_leg + 3.5}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">{lbl}</text>')
+        lx += 14.5 + len(lbl) * 5.4 + 7.0
+
+    # Legend Row 2: markers (Direct audio, lighter thinking, open-weight)
+    y_leg2 = y_leg + 18
+    lx2 = float(x_lbl)
+    parts.append(f'<circle cx="{lx2 + 4.5:.1f}" cy="{y_leg2 - 0.5}" r="2.5" fill="{INK}"/>')
+    parts.append(f'<text x="{lx2 + 12:.1f}" y="{y_leg2 + 3}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">Direct audio (4 closed Gemini; 24 cloud STT, Gemma 3 4B local open STT)</text>')
+    lx2 += 332.0
+    parts.append(f'<text x="{lx2:.1f}" y="{y_leg2 + 3}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">‡ Lighter thinking on phone calls (10 models)</text>')
+    lx2 += 206.0
+    parts.append(f'<circle cx="{lx2 + 4.5:.1f}" cy="{y_leg2 - 0.5}" r="2.8" fill="{WHITE}" stroke="{SLATE}" stroke-width="1.35"/>')
+    parts.append(f'<text x="{lx2 + 12:.1f}" y="{y_leg2 + 3}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">Open-weight ({n_open} models; 0 cleared 80%; outlined cost bar)</text>')
 
     # Footnote for *Muse Ember
     parts.append(
-        f'<text x="{x_lbl}" y="{y_leg + 20}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK3}">'
-        f'*Muse Ember passed 90% of text tasks at US$1.64/1k but 23% of local-language notices (and 7% after language audit of its passing text replies).</text>'
+        f'<text x="{x_lbl}" y="{y_leg2 + 20}" font-family="{FONT_SANS}" font-size="8.5" fill="{INK3}">'
+        f'*Muse Ember passed 90% of text tasks at US$1.64/1k (Test 1 text API only) but 23% of local-language notices (and 7% after language audit of its passing text replies).</text>'
     )
     parts.append("</svg>")
     return _wrap_fig(num, "".join(parts), cap, cls="wide")
@@ -448,6 +549,9 @@ def fig_language_audit(D: dict, num: int, cap: str) -> str:
 # ============================================================================
 def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
     models = D["models"]
+    n_all = len(models)
+    n_ge80 = sum(1 for m in models if m["weakest"] >= 80.0)
+    n_lt50 = sum(1 for m in models if m["weakest"] < 50.0)
     aa_map = _aa_rank_map(models)
     W, H = 740, 392
     x0, x1 = 56, 718
@@ -464,8 +568,8 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
 
     parts = [
         f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f3-t f3-d" xmlns="http://www.w3.org/2000/svg">',
-        '<title id="f3-t">Cost per 1,000 text tasks against weakest-link reliability across all 28 models</title>',
-        '<desc id="f3-d">Log-scale scatter of all 28 closed and open-weight models plotting model cost against weakest result across text, notices, and phone calls, with vertical drop arrows from unaudited text accuracy for key mirage models and Artificial Analysis global ranks.</desc>',
+        f'<title id="f3-t">Cost per 1,000 text tasks against weakest-link reliability across all {n_all} models</title>',
+        f'<desc id="f3-d">Log-scale scatter of all {n_all} closed and open-weight models plotting model cost against weakest result across text, notices, and phone calls, with vertical drop arrows from unaudited text accuracy for key mirage models and Artificial Analysis global ranks.</desc>',
         hatch_defs("f3"),
         f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
     ]
@@ -473,13 +577,13 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
     # Subtle open-weight ceiling band + 50% / 80% reference lines
     y80 = sy(80)
     y50 = sy(50)
-    y_open_max = sy(37.14)
+    y_open_max = sy(max(m["weakest"] for m in models if m["weights"] == "open"))
     # Horizontal grid
     for tk in (0, 20, 40, 60, 80, 100):
         gy = sy(tk)
         if tk == 80:
             parts.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x1}" y2="{gy:.1f}" stroke="{AMBER}" stroke-width="1.3" stroke-dasharray="5,3"/>')
-            parts.append(f'<text x="{x0 + 6}" y="{gy - 5:.1f}" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{AMBER}">80% reliability horizon (1 of 28 clears)</text>')
+            parts.append(f'<text x="{x0 + 6}" y="{gy - 5:.1f}" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{AMBER}">80% reliability horizon ({n_ge80} of {n_all} clears)</text>')
         elif tk == 0:
             parts.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x1}" y2="{gy:.1f}" stroke="{RULE_S}" stroke-width="1"/>')
         else:
@@ -488,7 +592,7 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
 
     # 50% threshold annotation (placed right of Ember's $1.64 vertical drop arrow)
     parts.append(f'<line x1="{x0}" y1="{y50:.1f}" x2="{x1}" y2="{y50:.1f}" stroke="{RULE_S}" stroke-width="0.9" stroke-dasharray="2,3"/>')
-    parts.append(f'<text x="{sx(2.0):.1f}" y="{y50 - 4:.1f}" font-family="{FONT_SANS}" font-size="8.6" fill="{INK3}" paint-order="stroke" stroke="{WHITE}" stroke-width="3">50% · 23 of 28 models fall below</text>')
+    parts.append(f'<text x="{sx(2.0):.1f}" y="{y50 - 4:.1f}" font-family="{FONT_SANS}" font-size="8.6" fill="{INK3}" paint-order="stroke" stroke="{WHITE}" stroke-width="3">50% · {n_lt50} of {n_all} models fall below</text>')
 
     # Open-weight ceiling line (placed in clear whitespace around $2–$8)
     parts.append(f'<line x1="{x0}" y1="{y_open_max:.1f}" x2="{x1}" y2="{y_open_max:.1f}" stroke="{SLATE}" stroke-width="0.8" stroke-dasharray="1.5,3" opacity="0.65"/>')
@@ -560,7 +664,7 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
         ("astra62", 42.5, 30.0, "start", "GPT-6.2 Astra (AA #2 · calls)", INK, True),
         ("kimi31", 28.0, 43.0, "end", "Kimi K3.1 Pro (open)", SLATE, True),
         ("dsflash", 0.50, 41.5, "start", "DeepSeek V4.1 Flash (open)", SLATE, True),
-        ("ember", 2.05, 22.8, "start", "Muse Ember (AA #14: 90%→23% · lang)", AMBER, False),
+        ("ember", 2.05, 22.8, "start", f"Muse Ember (AA {aa_map['ember']}: 90%→23% · lang)", AMBER, False),
         ("grok47", 41.0, 19.8, "start", "Grok 4.7 (83%→20% · calls)", AMBER, False),
         ("qwen4max", 13.8, 12.5, "start", "Qwen4 Max (84%→31% · calls)", INK2, True),
         ("qwen27", 15.2, 2.2, "start", "Qwen3.8 27B (62%→0% · lang)", AMBER, False),
@@ -590,7 +694,7 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
     px = x0 + 228
     parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="6.5" fill="none" stroke="{INK}" stroke-width="1" opacity="0.45"/>')
     parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="3.8" fill="{INK}"/>')
-    parts.append(f'<text x="{px + 11}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Direct audio (Google)</text>')
+    parts.append(f'<text x="{px + 11}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Direct audio (4 closed Gemini)</text>')
     px = x0 + 365
     parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="3.4" fill="{WHITE}" stroke="{AMBER}" stroke-width="1.4"/>')
     parts.append(f'<line x1="{px + 4}" y1="{ly - 3}" x2="{px + 22}" y2="{ly - 3}" stroke="{AMBER}" stroke-width="1.3" stroke-dasharray="3,2"/>')
@@ -753,7 +857,7 @@ def fig_phone_calls(D: dict, num: int, cap: str) -> str:
     ]
 
     # Panel A header + legend
-    parts.append(f'<text x="{x_lbl}" y="{y_pa_h}" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{INK}">a. Same model, listening two ways (4 Google audio-capable models)</text>')
+    parts.append(f'<text x="{x_lbl}" y="{y_pa_h}" font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{INK}">a. Same model, listening two ways (4 closed Gemini models)</text>')
     parts.append(f'<circle cx="{x0 + 5}" cy="{y_pa_leg - 3}" r="4.2" fill="{WHITE}" stroke="{INK2}" stroke-width="1.6"/>')
     parts.append(f'<text x="{x0 + 14}" y="{y_pa_leg}" font-family="{FONT_SANS}" font-size="9.6" fill="{INK2}">Cloud transcript</text>')
     parts.append(f'<circle cx="{x0 + 114}" cy="{y_pa_leg - 3}" r="4.5" fill="{INK}"/>')
@@ -824,10 +928,11 @@ def fig_phone_calls(D: dict, num: int, cap: str) -> str:
         )
 
     # Local open-weight 0% footer callout
+    n_open_v = sum(1 for m in D["models"] if m["weights"] == "open")
     parts.append(f'<rect x="{x_lbl}" y="{y_pb_bot + 21}" width="{W - 8}" height="20" rx="2.5" fill="{PAPER2}"/>')
     parts.append(
         f'<text x="{x_lbl + 8}" y="{y_pb_bot + 34}" font-family="{FONT_SANS}" font-size="9.3" fill="{INK2}">'
-        f'<tspan font-weight="600" fill="{INK}">Fully local open-weight voice stack (12 models + MMS-1B):</tspan> '
+        f'<tspan font-weight="600" fill="{INK}">Fully local open-weight voice stack ({n_open_v} models + MMS-1B):</tspan> '
         f'<tspan font-family="{FONT_MONO}" font-weight="600" fill="{AMBER}">0.0%</tspan> (0 of 35 phone-call tasks passed).</text>'
     )
     parts.append("</svg>")

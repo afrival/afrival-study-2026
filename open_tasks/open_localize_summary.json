@@ -68,6 +68,18 @@
       "code_and_jury85_pct": 73.33
     },
     {
+      "model": "ergo1",
+      "name": "Amazon Ergo",
+      "vendor": "Amazon",
+      "weights": "open",
+      "n": 45,
+      "completed": 45,
+      "code_pass_pct": 97.78,
+      "jury_mean_on_code_pass": 88.51,
+      "code_and_jury80_pct": 91.11,
+      "cand_cost_per_1k_usd": 5.65
+    },
+    {
       "model": "hydro4",
       "name": "Gemini 4 Hydrogen",
       "vendor": "Google",

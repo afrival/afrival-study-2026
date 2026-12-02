@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this working paper, evaluation code, or open dataset, please cite it as below."
-title: "Stress-Testing Frontier AI for Africa: A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation"
-version: "1.1.3"
+title: "Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation"
+version: "1.2.0"
 doi: "10.5281/zenodo.24658654"
-date-released: "2026-12-01"
+date-released: "2026-12-02"
 authors:
   - family-names: "Kariuki"
     given-names: "Njenga"
@@ -32,4 +32,4 @@ keywords:
   - "SMS"
   - "RLVR"
   - "post-training"
-abstract: "A multi-channel empirical study of 28 AI models (16 closed, 12 open-weight) across 6 African economic sectors, 10 countries, 10 languages, and 4 channels (chat, SMS, USSD, and noisy phone calls), paired with a 7-maker calibrated local-language fluency audit, 10-language speech recognition evaluation on 956 native recordings, and a low-cost RLVR/GEPA open-model adaptation study."
+abstract: "A multi-channel empirical study of 29 AI models (16 closed, 13 open-weight) across 6 African economic sectors, 10 countries, 10 languages, and 4 channels (chat, SMS, USSD, and noisy phone calls), paired with a 7-maker calibrated local-language fluency audit, 10-language speech recognition evaluation on 956 native recordings, and a low-cost RLVR/GEPA open-model adaptation study."

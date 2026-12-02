@@ -29,10 +29,10 @@ import pub_data  # noqa: E402
 
 E = html.escape
 
-VERSION = "1.1"
+VERSION = "1.2"
 DEFAULT_PAGE_COUNT = 20
 TITLE = "Stress-Testing Frontier AI for Africa"
-SUBTITLE = "A Multi-Channel Study of 28 Models Across Languages, Voice, and Low-Cost Adaptation"
+SUBTITLE = "A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation"
 ESSAY_TITLE = "Stress-Testing Frontier AI for Africa"
 AFRIVAL_URL = "https://afrival.ai"
 ESSAY_URL = "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
@@ -42,14 +42,14 @@ REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=4"
+OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=5"
 PAPER_META_DESC = (
-    "Empirical study of 28 AI models in Africa: "
-    "1 of 28 clears 80% on text, language, and voice (23 fall below 50%), and is too slow for USSD."
+    "Empirical study of 29 AI models in Africa: "
+    "1 of 29 clears 80% on text, language, and voice (24 fall below 50%), and is too slow for USSD."
 )
 DATE_PUBLISHED = "2026-11-29"
-DATE_MODIFIED = "2026-12-01"
-DATE_LONG = "1 December 2026"
+DATE_MODIFIED = "2026-12-02"
+DATE_LONG = "2 December 2026"
 OUT_STEM = "afrival-working-paper-2026"
 
 # Canonical 32x32 Datum Sign (Variant 1D — Precision Plumb, Decision D2)
@@ -141,8 +141,8 @@ def ptable(tid: str, label: str, caption: str, head: list[str], rows: list, note
     return html_fig, md_block
 
 
-def ranked_28(D: dict) -> list[tuple[str, dict]]:
-    """Order all 28 models by weakest result (cal), then typed pass3, with tied ranks."""
+def ranked_models(D: dict) -> list[tuple[str, dict]]:
+    """Order all evaluated models by weakest result (cal), then typed pass3, with tied ranks."""
     ms = sorted(D["models"], key=lambda m: (-m["weakest"], -m["typed"], m["name"]))
     out = []
     for i, m in enumerate(ms):
@@ -157,8 +157,10 @@ def ranked_28(D: dict) -> list[tuple[str, dict]]:
 
 # ------------------------------------------------------------------ Table 1: three measures
 def table_1(D: dict) -> tuple[str, str]:
+    n_models = D["n_models"]
+    n_cloud_stt = n_models - 5  # 4 direct-audio (Google) + Gemma 3 4B (0.0% on both)
     rows = []
-    for rk, m in ranked_28(D):
+    for rk, m in ranked_models(D):
         eff = m["effort"] + ("‡" if m["spoken_effort_mismatch"] else "")
         tci = f"[{round(m['typed_ci'][0])}–{round(m['typed_ci'][1])}]"
         sci = f"[{round(m['calls_ci'][0])}–{round(m['calls_ci'][1])}]"
@@ -187,14 +189,13 @@ def table_1(D: dict) -> tuple[str, str]:
         "raw and adjusted for reader strictness. Phone-call tasks: share of the 35 tasks (11 Hausa, 24 Swahili) passed on all three runs. "
         "Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. "
         "Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. "
-        "Only Google’s four models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 23 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). "
-        "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices. “=” marks a tie. "
-        "Row <code>GPT-6.2 Luna</code> corresponds to frozen roster model <code>openai/gpt-6-luna-20260922</code> (GPT-6 Luna), reconciled to the roster name in v1.2."
+        f"Only Google’s four closed Gemini models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for {n_cloud_stt} models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). "
+        "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices (Amazon Ergo on 7). “=” marks a tie."
     )
     return ptable(
         "table-1",
         "Table 1",
-        "Text tasks, outbound local-language notices, and phone-call tasks for all 28 models, ordered by each model’s weakest result.",
+        f"Text tasks, outbound local-language notices, and phone-call tasks for all {n_models} models, ordered by each model’s weakest result.",
         head,
         rows,
         note,
@@ -205,8 +206,9 @@ def table_1(D: dict) -> tuple[str, str]:
 
 # ------------------------------------------------------------------ Table 4: audit, cost, channels (exact 1-decimal precision)
 def table_4(D: dict) -> tuple[str, str]:
+    n_models = D["n_models"]
     rows = []
-    for rk, m in ranked_28(D):
+    for rk, m in ranked_models(D):
         fa = m["fluency_raw"]
         fc = m["fluency_cal"]
         bef_n = fa["before_pass3_n"]
@@ -241,7 +243,7 @@ def table_4(D: dict) -> tuple[str, str]:
         "Cost: model fees at public list prices. Carrier share: carrier fees as a share of the total cost of an SMS exchange. "
         "USSD: wall-clock time of an exchange divided by its customer-facing screens, with instant simulated tools and no mobile-network delay."
     )
-    return ptable("table-4", "Table 4", "Language audit, cost, and channel results for the same 28 models.", head, rows, note, "clrrrr", "wide")
+    return ptable("table-4", "Table 4", f"Language audit, cost, and channel results for the same {n_models} models.", head, rows, note, "clrrrr", "wide")
 
 
 # ------------------------------------------------------------------ Table 2: examples (all confirmed by native speakers)
@@ -489,11 +491,17 @@ def table_a1(D: dict) -> tuple[str, str]:
 def table_c1(D: dict) -> tuple[str, str]:
     sp = D["facts"]["spend_summary_usd"]
     audit_tot = sp["v34_fluency_total_usd"]
+    v12_add = sp.get("v12_model_additions_usd", 0.0)
     rows = [
         [
-            "Evaluation of the 28 models",
+            "Initial evaluation (28 models)",
             "The 30 service packs; open tasks; private text tasks at both reasoning settings; outbound notices; speech recognition on 956 recordings; phone-call tasks",
             f'{sp["v1_stage1_to_stage3_usd"]:,.2f}',
+        ],
+        [
+            "Post-freeze roster addition (v1.2)",
+            "Amazon Ergo across all frozen text, notice, phone-call (cloud and local), and exact three-run language-audit lanes",
+            f"{v12_add:,.2f}",
         ],
         [
             "Adaptation study",
@@ -501,8 +509,8 @@ def table_c1(D: dict) -> tuple[str, str]:
             f'{sp["adaptation_study1_usd"]:,.2f}',
         ],
         [
-            "Language audit",
-            f'The 18 control items (US${sp["v34_fluency_sanity_usd"]:.2f}) and the audit of 961 passing results including exact three-run adjusted language-audit checks (US${sp["v34_fluency_full_usd"]:.2f})',
+            "Language audit (initial 28 models + adaptation)",
+            f'The 18 control items (US${sp["v34_fluency_sanity_usd"]:.2f}) and the audit of 961 initial passing results including exact three-run adjusted checks (US${sp["v34_fluency_full_usd"]:.2f})',
             f"{audit_tot:,.2f}",
         ],
         [b("Subtotal"), "", b(f'{sp["v1_plus_study1_plus_v34_usd"]:,.2f}')],
@@ -545,20 +553,23 @@ def table_d1() -> tuple[str, str]:
 
 
 def paper_caps(D: dict) -> dict[int, str]:
+    n_all, n_closed, n_open = D["n_models"], D["n_closed"], D["n_open"]
+    n_aa = sum(1 for m in D["models"] if m["aa"] is not None)
     n_ussd = sum(1 for m in D["models"] if m["typed"] >= 70)
     return {
         1: (
-            "All 28 models (16 closed, 12 open-weight) across the three accuracy measures and USSD screen speed, ordered within each cohort by weakest result across tests 1–3, "
-            "with Artificial Analysis global rank (version 5.0.2, 25 scored models) above and log model API fee per 1,000 text tasks below. "
+            f"All {n_all} models ({n_closed} closed, {n_open} open-weight marked with open circles) across the three accuracy measures and USSD screen speed, grouped into five pass tiers and ordered within each tier by matched-effort written floor (lower of text tasks and adjusted notices), "
+            f"with Artificial Analysis global rank (version 5.0.2, {n_aa} scored models) above and log Test 1 text API fee per 1,000 tasks below. "
             "Dark gray and black cells pass the threshold (≥ 80% on tests 1–3; light gray marks ≤ 10 s on USSD); hatched amber cells mark collapse (< 20%) or USSD waits above 15 s. "
-            "Models passing each step drop from 9 to 4 to 1 across tests 1–3, and 0 of 28 also stay within 10 s on USSD."
+            "Filled dots mark the four closed Gemini models accepting audio directly; ‡ marks 10 models run at a lower reasoning setting on phone calls (95% CIs ±15–19 pp). "
+            f"Models passing each step drop from 9 to 4 to 1 across tests 1–3, and 0 of {n_all} also stay within 10 s on USSD."
         ),
         2: (
             "Tasks passed on all three runs, of the 45 text tasks in Amharic, Yoruba, and Kinyarwanda, on automated checks alone and after the reader-panel language audit "
             "(exact three-run pass³ at threshold 80, adjusted for reader strictness), alongside each model’s API fee per 1,000 text tasks."
         ),
         3: (
-            "Model API fee per 1,000 text tasks (US$, log scale) against weakest result across text tasks, adjusted notices, and phone calls for all 28 models "
+            f"Model API fee per 1,000 text tasks (US$, log scale) against weakest result across text tasks, adjusted notices, and phone calls for all {n_all} models "
             "(closed ●, open-weight ◇; outer ring marks direct audio). Vertical dashed amber arrows show the drop from unaudited text accuracy for six models "
             "whose text scores mislead; labels include Artificial Analysis global rank (AA #) and the failing channel (· calls or · lang)."
         ),
@@ -569,12 +580,12 @@ def paper_caps(D: dict) -> dict[int, str]:
         ),
         5: (
             "Phone-call tasks passed on all three runs (<i>n</i> = 35, Hausa and Swahili) with 95% workflow-clustered bootstrap intervals. "
-            "Top (a): the four Google audio-capable models comparing cloud transcripts (○) against direct audio (●); Gemini 4 Neon reaches 91.4% with a 35.0 s median exchange time. "
+            "Top (a): the four closed Gemini audio-capable models comparing cloud transcripts (○) against direct audio (●); Gemini 4 Neon reaches 91.4% with a 35.0 s median exchange time. "
             "Bottom (b): eight high-scoring transcript-route models (six closed ● and top two open-weight ◆) comparing the same 35 tasks in text (○) against noisy phone calls at matched reasoning settings."
         ),
         6: (
             "Channel economics and latency. Top (a): actual all-in cost (US$) per 1,000 SMS exchanges split into carrier fee (black; US$9–11 for concise GSM-7 replies in these seven models, "
-            "rising to US$31 across all 28 when verbose or UCS-2 replies multiply segments) and model API fee (light gray), with carrier share at right. "
+            f"rising to US$31 across all {n_all} when verbose or UCS-2 replies multiply segments) and model API fee (light gray), with carrier share at right. "
             f"Bottom (b): USSD median wait per customer-facing screen (bar), p90 wait (whisker), and full-exchange median (◇) for the {n_ussd} models passing at least 70% of text tasks "
             "against the 10–15 s Kenyan operator timeout range (shaded; excludes mobile-network and backend lookup delay)."
         ),
@@ -776,7 +787,7 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
                 "@type": "Dataset",
                 "@id": f"{PAPER_URL}#dataset",
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
-                "description": "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, 7,977 language-audit reader ratings, 10-language speech recognition WER/NER tables on 956 recordings, and reinforcement-learning and prompt-optimization adaptation scripts.",
+                "description": "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, 8,472 language-audit reader ratings across 29 models and 13 adaptation configs, 10-language speech recognition WER/NER tables on 956 recordings, and reinforcement-learning and prompt-optimization adaptation scripts.",
                 "url": REPO_URL,
                 "sameAs": [HF_URL, DOI_URL, AFRIVAL_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},

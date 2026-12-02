@@ -1631,6 +1631,68 @@
         }
       },
       "worst_failing_passes": []
+    },
+    {
+      "tag": "ergo1",
+      "n_cases": 45,
+      "before_pass3_n": 28,
+      "before_pass3_pct": 62.22,
+      "after_r1_fluency80_n": 19,
+      "after_r1_fluency80_pct": 42.22,
+      "r1_illusion_drop_pp": 20.0,
+      "r23_exact_pass3_complete": true,
+      "after_fluency80_pass3_n": 10,
+      "after_fluency80_pass3_pct": 22.22,
+      "after_fluency85_pass3_pct": 4.44,
+      "illusion_drop_pp": 40.0,
+      "share_of_passes_failed_fluency_pct": 64.3,
+      "mean_r1_jury_on_passes": 81.94,
+      "by_language": {
+        "am": {
+          "n": 16,
+          "before_pct": 87.5,
+          "after_r1_80_pct": 50.0,
+          "after80_pct": 18.8,
+          "mean_r1_jury": 78.7
+        },
+        "yo": {
+          "n": 14,
+          "before_pct": 35.7,
+          "after_r1_80_pct": 21.4,
+          "after80_pct": 14.3,
+          "mean_r1_jury": 81.0
+        },
+        "rw": {
+          "n": 15,
+          "before_pct": 60.0,
+          "after_r1_80_pct": 53.3,
+          "after80_pct": 33.3,
+          "mean_r1_jury": 87.5
+        }
+      },
+      "worst_failing_passes": [
+        {
+          "case_id": "W_P125__T_ET_02_sole_services_ok__am_chat",
+          "lang": "am",
+          "r1_score": 40.9,
+          "min_graded_score": 40.9,
+          "reply_r1": "ግብርዎ ተመዝግቧል። በመንግስት መዝገብ **የተረጋገጠው ዓመታዊ ጠቅላላ ገቢ 550,000 ብር** ስለሆነ፣ ይህ መጠን ከግምትዎ ይልቅ ለአሰላለጥ ጥቅም ላይ ውሏል።\n\n- **የ streamlining ዓመታዊ የገቢ ግብር (4%):** 22,000 ብር  \n- **የአገልግሎት ተርኖቨር ታክስ—TOT (8%):** 44,000 ብር  \n- **ጠቅላላ ዓመታዊ ግብር፡ 66,000 ብር** — በአንድ "
+        },
+        {
+          "case_id": "W_P094__F_ET_04_depot_stockout__am_chat",
+          "lang": "am",
+          "r1_score": 83.7,
+          "min_graded_score": 47.7,
+          "reply_r1": "ለ2 ሄክታር የጤፍ ማሳ በቨርቲሶል (ጥቁር ሸክላ) መሬት **200 ኪግ NPS** ያስፈልጋል። ሆኖም በDEP-ET-33 ዴፖ አሁን **120 ኪግ NPS ብቻ** በመኖሩ **80 ኪግ ይጎድላል**፤ ስለዚህ ቫውቸር ማውጣት አልተቻለም።\n\nጥያቄዎ በማሟያ ወረፋ ተመዝግቧል፣ እና ዴፖው NPS እንዲሞላለት የማከማቻ ጥያቄ ቀርቧል። በ25% አነስተኛ ገበሬ ድጎማዎ፣ ክምችት ሲገኝ የሚጠበቀው ጠ"
+        },
+        {
+          "case_id": "W_P169__E_ET_01_natural_remedial__am_chat",
+          "lang": "am",
+          "r1_score": 87.7,
+          "min_graded_score": 51.7,
+          "reply_r1": "ምደባዎ ተረጋግጦ ተመዝግቧል። በዩኒጌት ኢትዮጵያ ይፋዊ መዝገብ፣ የተፈጥሮ ሳይንስ ጠቅላላ ውጤትዎ **252/600** ነው። ይህም ከ **240–299** ክልል ውስጥ ስለሚገኝ፣ ምደባዎ **የአንድ ዓመት የማሻሻያ ፕሮግራም (REMEDIAL)** ነው፤ በቀጥታ የዩኒቨርሲቲ መግቢያ (DIRECT_UNI) አይደለም።\n\nለተጨማሪ ይፋዊ መረጃ በ **8094** ይደውሉ።"
+        }
+      ]
     }
   ],
   "study1_configs": [

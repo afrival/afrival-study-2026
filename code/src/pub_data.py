@@ -22,7 +22,8 @@ def clean_model_name(tag: str, name: str) -> str:
 
 def load() -> dict:
     f = json.loads(FACTS.read_text(encoding="utf-8"))
-    M = {r["model"]: r for r in f["master_28_models"]}
+    master = f.get("master_models") or f["master_28_models"]
+    M = {r["model"]: r for r in master}
     D: dict = {"facts": f, "M": M}
 
     # ---- Exact calibrated 3-run fluency audit: 45 tasks in Amharic, Yoruba and Kinyarwanda ----
@@ -65,9 +66,9 @@ def load() -> dict:
         ],
     )
 
-    # ---- All 28 models: weakest link (reader-adjusted notices) ----
+    # ---- All evaluated models: weakest link (reader-adjusted notices) ----
     rows = []
-    for r in f["master_28_models"]:
+    for r in master:
         tag = r["model"]
         rows.append(
             dict(
@@ -103,6 +104,13 @@ def load() -> dict:
         )
     D["models"] = rows
     D["by"] = {r["tag"]: r for r in rows}
+    D["n_models"] = len(rows)
+    D["n_closed"] = sum(1 for r in rows if r["weights"] == "closed")
+    D["n_open"] = sum(1 for r in rows if r["weights"] == "open")
+    D["n_makers"] = len({r["maker"] for r in rows})
+    corrs = f.get("correlations", {})
+    aa_keys = [k for k in corrs if k.startswith("aa_v502_n")]
+    D["aa_corr"] = corrs[sorted(aa_keys)[-1]] if aa_keys else {}
 
     # ---- Speech recognition on 956 real recordings ----
     h = f["hear_10_languages"]

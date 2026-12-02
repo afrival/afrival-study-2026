@@ -2,6 +2,25 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
+## [1.2.0] — 2026-12-02
+
+*Roster addition of Amazon Ergo (`amazon/ergo-1.0-20261201`) under Two-Clock Invariance (Decision V38) + Working Paper v1.2. Exact `0.00` retroactive score drift across all 28 prior `v1.0` models; all pre-run `v1.0` freeze artifacts remain byte-for-byte unchanged.*
+
+### Added
+- **Amazon Ergo full 7-lane evaluation (`ergo1`):** Evaluated `amazon/ergo-1.0-20261201` via first-party Amazon Bedrock (`amazon-bedrock/global`, fixed always-on reasoning) across all frozen open and private text, outbound notice, spoken phone-call (cloud STT and local `facebook/mms-1b-all`), and exact 3-run `am`/`yo`/`rw` language-audit lanes (`US$15.72` metered spend). Headline results: Text `62.22%` `[53.3–70.6]` (`#3` open-weight, `US$10.68/1k`), Local-Language Notices `74.44%` calibrated (`#1` open-weight, `#10/29` overall; `7/90` empty at 4,096-token cap), Phone Calls `17.14%` cloud STT (`0.0%` local MMS-1B; 1 of 105 local runs hit the 150s wall-clock cap and was kept unretried under Equal Rules, `99.05%` completion), Weakest Link `17.14%`, USSD `17.3s` median/screen, and V34 Fluency Audit `28 → 10` exact 3-run calibrated (`22.2%`).
+- **Append-only freeze provenance (`data/roster_additions.json`, `data/comparators_v1_additions.json`, `data/reader_fe_v1.json`, `data/FREEZE_ADDENDUM_V1_2.{json,sha256}`):** Pre-run cryptographic addendum (`SHA-256: 0d57d6ee…`) and frozen `v1.0` reader fixed effects (`b_r`) ensuring exact `0.000000` retroactive invariance across all 28 prior models. `verify.py` now checks all 3 freeze manifests and 12 frozen/addendum artifacts (`15/15` SHA-256 hashes).
+- **Amazon maker results sheet (`maker-sheets/13_Amazon.pdf`):** Standardized 1-page A4 results sheet matching the 12 existing maker sheets (`13` makers total).
+
+### Changed
+- **Working Paper v1.2 (20 pages, 29 verified references):** Adopted model-count-agnostic subtitle *A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation*; updated all 29-model tables, Line 2.0 SVG figures (including Figure 1's unified 5-bracket pass-tier cascade ordered by matched-effort written floor), mechanical counts (`29` models, `13` open-weight, `24` below `50%`, `54` voice configs, `989` audited passing results, `US$1,538` total spend incl. pilot), and Table C1 spend ledger; added 1-sentence provenance note in §3.1 and `FREEZE_ADDENDUM_V1_2` SHA-256 digest in Appendix E.
+- **Canonical schema (`data/facts_part2.json`):** Renamed `master_28_models` → `master_models` (`schema_version: "afrival-v38-facts-part2-2.0"`), reconciled row `GPT-6.2 Luna` → `GPT-6 Luna` (matching `openai/gpt-6-luna-20260922` in `frozen_roster_v1.json`, as scheduled in v1.1.3), and deduplicated `reader_errors` to unresolved missing votes.
+- **Field Plate & HF Viewer (`assets/field-plate-29-models.png`, `viewer/model_scores.jsonl`):** Upgraded the 29-model Field Plate (Decision D7) from split Closed/Open-weight ordering to a unified 5-bracket pass-tier cascade (`All 3 | Passed 2 | Text only | Lang only | Passed 0 of 3`) sorted strictly within each tier by matched-effort written floor (`min(Text, Local language)`), with inline hollow-circle (`○`) open-weight markers, explicit `±15–19 pp` phone-call CI and reader-calibrated notice labels, Test 1 text API cost scope, and clarified 4 closed Gemini direct-audio attribution; aligned Hugging Face `model_scores` viewer ordering and columns (`pass_tier`, `written_floor_pct`) to match.
+
+### Operational Note (`z-ai/fp8` Outage)
+- During Amazon Ergo's 2 December 2026 jury pass, Z.ai's pinned OpenRouter endpoint (`z-ai/fp8`) suffered an active HTTP 405 outage (`uptime_30m: 0%`), causing 10 notice and 61 fluency `glm53` reader calls to fail. After an empirical 10-item parity check on already-scored `z-ai/fp8` notices verifying Alibaba's mirror of the identical `z-ai/glm-5.3-20260816` checkpoint (`10/10` ok, median diff `0.0` pts, MAE `2.4` pts), those 71 calls plus 1 newly surviving R3 audit item (`72` calls total, `US$0.12`) were backfilled via `alibaba` (logged with `provider_override` metadata in the JSONLs), restoring 100% `7/7` reader coverage parity with all 28 prior models.
+
+---
+
 ## [1.1.3] — 2026-12-01
 
 *Pre-arXiv bibliographic, PDF font-embedding, and model-maker sheet release. Zero changes to any reported score, working paper statistic, or pre-run SHA-256-frozen artifact.*

@@ -1,0 +1,17 @@
+{
+  "schema_version": "afrival-v1-comparators-additions-1.0",
+  "parent_comparators_sha256": "d789903f046aa9086bb0093b9fa9de4c7666957e1ed370216762316f22b54d36",
+  "rows": [
+    {
+      "index_id": "artificial_analysis_intelligence_index",
+      "model_id": "ergo1",
+      "model_name": "Amazon Ergo",
+      "canonical_slug": "amazon/ergo-1.0-20261201",
+      "score": 38.0,
+      "ci_95": null,
+      "retrieval_date": "2026-12-02",
+      "index_version": "v5.0.2",
+      "source_note": "Artificial Analysis Intelligence Index v5.0.2 (artificialanalysis.ai, retrieved 2 Dec 2026)."
+    }
+  ]
+}
