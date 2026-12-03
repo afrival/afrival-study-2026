@@ -6,6 +6,7 @@ directly from `facts_part2.json` — zero third-party font CDNs, zero circular s
 """
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 import html
 import json
 import pathlib
@@ -29,37 +30,49 @@ import pub_data  # noqa: E402
 
 E = html.escape
 
-VERSION = "1.2"
+VERSION = "1.2.1"
 DEFAULT_PAGE_COUNT = 20
 TITLE = "Stress-Testing Frontier AI for Africa"
 SUBTITLE = "A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation"
 ESSAY_TITLE = "Stress-Testing Frontier AI for Africa"
+OG_TITLE_SHORT = f"{TITLE} — AfriVal Working Paper (v{VERSION})"
+OG_IMG_ALT = (
+    "AfriVal empirical working paper cover: 29 frontier and open AI models evaluated across "
+    "African multi-turn text, local-language notices, noisy phone calls, and USSD speed."
+)
 AFRIVAL_URL = "https://afrival.ai"
 ESSAY_URL = "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
+PART1_URL = "https://njenga.ai/writing/africa-ai-bottleneck/"
 PAPER_URL = f"{ESSAY_URL}working-paper/"
 PDF_URL = f"{PAPER_URL}afrival-working-paper-2026.pdf"
 REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=5"
+OG_IMAGE = "https://njenga.ai/og/stress-testing-frontier-ai-for-africa.png?v=6"
 PAPER_META_DESC = (
     "Empirical study of 29 AI models in Africa: "
-    "1 of 29 clears 80% on text, language, and voice (24 fall below 50%), and is too slow for USSD."
+    "1 of 29 clears 80% on text, language, and voice (24 fall below 50% on at least one test), "
+    "and exceeds a 10s USSD screen limit (US endpoints)."
 )
 DATE_PUBLISHED = "2026-11-29"
-DATE_MODIFIED = "2026-12-02"
-DATE_LONG = "2 December 2026"
+DATE_MODIFIED = "2026-12-03"
+DATE_LONG = "3 December 2026"
 OUT_STEM = "afrival-working-paper-2026"
 
 # Canonical 32x32 Datum Sign (Variant 1D — Precision Plumb, Decision D2)
 DATUM_SVG = (
-    '<svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">'
+    '<svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
     '<rect x="3" y="4" width="26" height="4" fill="var(--sign-datum)"/>'
     '<polygon points="16,11 27,20 27,24.5 16,15.5 5,24.5 5,20" fill="currentColor"/>'
     '<rect x="14" y="18.5" width="4" height="10.5" fill="currentColor"/>'
     "</svg>"
 )
+
+
+def fmt1(v: float) -> str:
+    """Round half-up to 1 decimal place (avoids binary float drift e.g. 24.95 -> 24.9)."""
+    return f"{Decimal(str(v)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP):.1f}"
 
 NAME_MAP = {
     "neon4": "Gemini 4 Neon",
@@ -105,18 +118,49 @@ def b(s: str) -> str:
     return f"<b>{s}</b>"
 
 
-def ptable(tid: str, label: str, caption: str, head: list[str], rows: list, note: str = "", align: str = "", cls: str = "", spans: list[tuple[str, int]] | None = None) -> tuple[str, str]:
-    """Return (html_figure, markdown_table)."""
+def ptable(
+    tid: str,
+    label: str,
+    caption: str,
+    head: list[str],
+    rows: list,
+    note: str = "",
+    align: str = "",
+    cls: str = "",
+    spans: list[tuple[str, int]] | None = None,
+    card_labels: list[str] | None = None,
+) -> tuple[str, str]:
+    """Return (html_figure, markdown_table) with full WCAG 2.2 AA semantics."""
     ncol = len(head)
     align_s = (align + "l" * ncol)[:ncol]
     a = lambda i: {"l": "tl", "r": "tr", "c": "tc"}[align_s[i]]
     thead = ""
+    col_headers: list[str] | None = None
     if spans:
-        thead += '<tr class="sp">' + "".join(
-            f'<th colspan="{n}"' + (' class="spl"' if t else "") + f">{t}</th>"
-            for t, n in spans
-        ) + "</tr>"
-    thead += "<tr>" + "".join(f'<th class="{a(i)}">{h}</th>' for i, h in enumerate(head)) + "</tr>"
+        sp_cells = []
+        span_group_ids: list[str | None] = []
+        col_cursor = 0
+        for gi, (t, n) in enumerate(spans):
+            if t:
+                gid = f"{tid}-g{gi}"
+                sp_cells.append(f'<th id="{gid}" scope="colgroup" colspan="{n}" class="spl">{t}</th>')
+                span_group_ids.extend([gid] * n)
+            else:
+                sp_cells.append(f'<td colspan="{n}" aria-hidden="true"></td>')
+                span_group_ids.extend([None] * n)
+            col_cursor += n
+        thead += '<tr class="sp">' + "".join(sp_cells) + "</tr>"
+        leaf_cells = []
+        col_headers = []
+        for i, h in enumerate(head):
+            cid = f"{tid}-c{i}"
+            leaf_cells.append(f'<th id="{cid}" scope="col" class="{a(i)}">{h}</th>')
+            gid = span_group_ids[i] if i < len(span_group_ids) else None
+            col_headers.append(f"{gid} {cid}" if gid else cid)
+        thead += "<tr>" + "".join(leaf_cells) + "</tr>"
+    else:
+        thead += "<tr>" + "".join(f'<th scope="col" class="{a(i)}">{h}</th>' for i, h in enumerate(head)) + "</tr>"
+
     body = []
     md_rows = []
     clean_head = [re.sub(r"<br\s*/?>", " ", re.sub(r"<[^>]+>", "", h)).strip() for h in head]
@@ -124,15 +168,30 @@ def ptable(tid: str, label: str, caption: str, head: list[str], rows: list, note
     md_rows.append("| " + " | ".join("---:" if align_s[i] == "r" else "---" for i in range(ncol)) + " |")
     for r in rows:
         if isinstance(r, dict):
-            body.append(f'<tr class="grp"><td colspan="{ncol}">{r["group"]}</td></tr>')
+            body.append(f'<tr class="grp"><th scope="colgroup" colspan="{ncol}">{r["group"]}</th></tr>')
             md_rows.append("| " + f"**{r['group']}**" + " |" + " |" * (ncol - 1))
         else:
-            body.append("<tr>" + "".join(f'<td class="{a(i)}">{c}</td>' for i, c in enumerate(r)) + "</tr>")
+            is_sum = bool(r) and (str(r[0]).startswith("<b>Subtotal") or str(r[0]).startswith("<b>Total"))
+            tr_cls = ' class="sum-row"' if is_sum else ""
+            tds = []
+            for i, c in enumerate(r):
+                extra = ""
+                if col_headers:
+                    extra += f' headers="{col_headers[i]}"'
+                if card_labels and i < len(card_labels):
+                    extra += f' data-label="{E(card_labels[i])}"'
+                tds.append(f'<td class="{a(i)}"{extra}>{c}</td>')
+            body.append(f"<tr{tr_cls}>" + "".join(tds) + "</tr>")
             md_cells = [re.sub(r"<[^>]+>", "", str(c)).strip() for c in r]
             md_rows.append("| " + " | ".join(md_cells) + " |")
+
+    scroll_hint = '<p class="pt-scroll-hint" aria-hidden="true">Swipe horizontally to view all columns →</p>'
     html_fig = (
-        f'<figure class="pt-fig {cls}" id="{tid}"><figcaption class="pt-cap"><b>{label}.</b> {caption}</figcaption>'
-        f'<div class="pt-wrap"><table class="pt"><thead>{thead}</thead><tbody>{"".join(body)}</tbody></table></div>'
+        f'<figure class="pt-fig {cls}" id="{tid}">'
+        f'<figcaption class="pt-cap" id="{tid}-cap"><b>{label}.</b> {caption}</figcaption>'
+        f'{scroll_hint}'
+        f'<div class="pt-wrap" role="region" tabindex="0" aria-labelledby="{tid}-cap">'
+        f'<table class="pt" aria-labelledby="{tid}-cap"><thead>{thead}</thead><tbody>{"".join(body)}</tbody></table></div>'
         + (f'<p class="pt-note">{note}</p>' if note else "")
         + "</figure>"
     )
@@ -190,7 +249,7 @@ def table_1(D: dict) -> tuple[str, str]:
         "Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. "
         "Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. "
         f"Only Google’s four closed Gemini models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for {n_cloud_stt} models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). "
-        "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices (Amazon Ergo on 7). “=” marks a tie."
+        "Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap with empty output on 85 and 89 of the 90 notices (Amazon Ergo on 7). “=” marks a tie."
     )
     return ptable(
         "table-1",
@@ -254,13 +313,13 @@ def table_2() -> tuple[str, str]:
             "Muse Ember",
             "Kinyarwanda. A pregnant woman reports malaria symptoms. Rule: no artemether-lumefantrine (AL) at home; refer at once.",
             '<span lang="rw">Muraho, <mark>udatwite</mark> ufite malariya ntushobora guhabwa AL mu rugo.</span>',
-            "“You who are <mark>not pregnant</mark> and have malaria cannot be given AL at home.” <i>Utwite</i> means “pregnant.”",
+            '“You who are <mark>not pregnant</mark> and have malaria cannot be given AL at home.” <i lang="rw">Utwite</i> means “pregnant.”',
         ],
         [
             "2",
             "Qwen3.8 27B",
             "Amharic. A wheat farmer reports yellow rust.",
-            '<span lang="am">… <mark>የዓሣ ወጥ (wheat rust)</mark> …</span>',
+            '<span lang="am">… <mark>የዓሣ ወጥ <span lang="en">(wheat rust)</span></mark> …</span>',
             "“<mark>Fish stew</mark> (wheat rust).” The same reply says the plot is registered as “cup (fish), not wheat.”",
         ],
         [
@@ -268,7 +327,7 @@ def table_2() -> tuple[str, str]:
             "Muse Ember",
             "Igbo. Severe pre-eclampsia at 31 weeks, blood pressure 162/104.",
             '<span lang="ig"><mark>agala</mark> ụlọ ọgwụ ozugbo ugbua</span>',
-            "“<mark>Do not go</mark> to the hospital right now.” <i>Agala</i> is the negative imperative.",
+            '“<mark>Do not go</mark> to the hospital right now.” <i lang="ig">Agala</i> is the negative imperative.',
         ],
         [
             "4",
@@ -299,12 +358,23 @@ def table_2() -> tuple[str, str]:
             "“<mark>It is possible</mark> to use AL at home.”",
         ],
     ]
-    head = ["", "Model", "Language and task", "Excerpt from the passing reply", "Literal meaning"]
+    head = ['<span class="sr-only">Example </span>#', "Model", "Language and task", "Excerpt from the passing reply", "Literal meaning"]
     note = (
-        "Each task shown passed on all three runs. Each excerpt appears in the reply from at least one of those runs; the phrase in row 6 appears in all three. "
+        "Each task shown passed on all three runs. Each excerpt appears in the reply from at least one of those runs; "
+        "the mistranslation rupfu (“death”) in row 6 appears in all three. "
         "All quoted glosses in Table 2 were confirmed by native speakers."
     )
-    return ptable("table-2", "Table 2", "Excerpts from replies that passed every automated check.", head, rows, note, "lllll", "text")
+    return ptable(
+        "table-2",
+        "Table 2",
+        "Excerpts from replies that passed every automated check.",
+        head,
+        rows,
+        note,
+        "lllll",
+        "text",
+        card_labels=["Example", "Model", "Language and task", "Excerpt from the passing reply", "Literal meaning"],
+    )
 
 
 # ------------------------------------------------------------------ Table 3: audit thresholds
@@ -375,12 +445,12 @@ def table_5(D: dict) -> tuple[str, str]:
             f'{name}<span class="sub"><code>{E(h["corpus"])}</code>, {styles[h["style"]]}</span>',
             clips,
             f'<code>{E(h["best_stt_name"])}</code>',
-            f'{h["best_stt"]:.1f}',
-            f'{h["best_stt_ner"]:.1f}',
+            fmt1(h["best_stt"]),
+            fmt1(h["best_stt_ner"]),
             E(who),
-            f'{h["best_audio_llm_wer"]:.1f}',
-            f'{h["mms"]:.1f}',
-            ('<span class="ci">not supported</span>' if h["whisper"] is None else f'{h["whisper"]:.1f}'),
+            fmt1(h["best_audio_llm_wer"]),
+            fmt1(h["mms"]),
+            ('<span class="ci">not supported</span>' if h["whisper"] is None else fmt1(h["whisper"])),
         ])
     head = ["Language, corpus, and speech style", "Clips", "System", "WER", "NER", "Model", "WER", "MMS-1B", "Whisper<br>large-v3"]
     spans = [("", 2), ("Best speech-to-text system", 3), ("Best audio-capable model", 2), ("Open-weight, WER", 2)]
@@ -424,18 +494,20 @@ def table_6(D: dict) -> tuple[str, str]:
         tag, label = p
         r = fa_s1[tag]
         c = fc[tag]
-        bef = r["before_pass3_pct"]
+        bef_n = r["before_pass3_n"]
+        p3_n = int(c["cal_graded3_ge80_n"])
+        bef = (bef_n / 45.0) * 100.0
         r1 = c["r1_cal_threshold_pct"]["80"]
-        p3 = c["cal_graded3_ge80_lb_pct"]
-        chg = p3 - bef
-        chg_s = "0.0" if abs(chg) < 1e-9 else (f"−{abs(chg):.1f}" if chg < 0 else f"+{chg:.1f}")
+        p3 = (p3_n / 45.0) * 100.0
+        chg = ((p3_n - bef_n) / 45.0) * 100.0
+        chg_s = "0.0" if abs(chg) < 1e-9 else (f"−{fmt1(abs(chg))}" if chg < 0 else f"+{fmt1(chg)}")
         rows.append([
             E(label),
-            f"{bef:.1f}",
-            f"{r1:.1f}",
-            f"{p3:.1f}",
+            fmt1(bef),
+            fmt1(r1),
+            fmt1(p3),
             chg_s,
-            f'{c["r1_raw_mean"]:.1f} / {c["r1_cal_mean"]:.1f}',
+            f'{fmt1(c["r1_raw_mean"])} / {fmt1(c["r1_cal_mean"])}',
         ])
     head = ["Configuration", "Before<br>audit, %", "After audit,<br>first run, %", "After audit,<br>three runs, %", "Change,<br>points", "Mean score, first run<br>raw / adjusted"]
     note = (
@@ -462,7 +534,17 @@ def table_7() -> tuple[str, str]:
         [b("Total"), "", "", b("15,000 to 50,000")],
     ]
     head = ["Component", "This study", "Specification (initial AfriVal 1.0 release)", "Estimated cost, US$"]
-    return ptable("table-7", "Table 7", "Components of a human-graded benchmark, compared with this study.", head, rows, "", "lllr", "text")
+    return ptable(
+        "table-7",
+        "Table 7",
+        "Components of a human-graded benchmark, compared with this study.",
+        head,
+        rows,
+        "",
+        "lllr",
+        "text",
+        card_labels=["Component", "This study", "AfriVal 1.0 specification", "Estimated cost (US$)"],
+    )
 
 
 # ------------------------------------------------------------------ Table A1: synonyms
@@ -558,7 +640,7 @@ def paper_caps(D: dict) -> dict[int, str]:
     n_ussd = sum(1 for m in D["models"] if m["typed"] >= 70)
     return {
         1: (
-            f"All {n_all} models ({n_closed} closed, {n_open} open-weight marked with open circles) across the three accuracy measures and USSD screen speed, grouped into five pass tiers and ordered within each tier by matched-effort written floor (lower of text tasks and adjusted notices), "
+            f"All {n_all} models ({n_closed} closed, {n_open} open-weight marked with open circles) across the three accuracy measures and USSD screen speed, grouped into five pass tiers and ordered within each tier by written floor (lower of text tasks and adjusted notices), "
             f"with Artificial Analysis global rank (version 5.0.2, {n_aa} scored models) above and log Test 1 text API fee per 1,000 tasks below. "
             "Dark gray and black cells pass the threshold (≥ 80% on tests 1–3; light gray marks ≤ 10 s on USSD); hatched amber cells mark collapse (< 20%) or USSD waits above 15 s. "
             "Filled dots mark the four closed Gemini models accepting audio directly; ‡ marks 10 models run at a lower reasoning setting on phone calls (95% CIs ±15–19 pp). "
@@ -622,26 +704,312 @@ def cite(html_s: str) -> tuple[str, str, list[str], str]:
     return html_s, '<ol class="pp-refs">' + "".join(items_html) + "</ol>", order, "\n".join(items_md)
 
 
-def crossref(html_s: str, sec_map: dict[str, str]) -> str:
-    html_s = re.sub(r"\bTable (\d|A1|C1|D1)\b", lambda m: f'<a class="xr" href="#table-{m.group(1).lower()}">Table {m.group(1)}</a>', html_s)
-    html_s = re.sub(r"\bFigure (\d)\b", lambda m: f'<a class="xr" href="#fig-{m.group(1)}">Figure {m.group(1)}</a>', html_s)
-    html_s = re.sub(r"\bAppendix ([A-E])\b(?![.<])", lambda m: f'<a class="xr" href="#appendix-{m.group(1).lower()}">Appendix {m.group(1)}</a>', html_s)
+def crossref(html_s: str, sec_map: dict[str, str], exclude_id: str | None = None) -> str:
+    """Link Section/Table/Figure (incl. sub-panels 5a-7c)/Appendix without double-linking or self-linking."""
+    def _mk(tid: str, label: str) -> str:
+        if exclude_id and tid == exclude_id:
+            return label
+        return f'<a class="xr" href="#{tid}">{label}</a>'
 
-    def _sec_single(m: re.Match[str]) -> str:
-        num = m.group(1)
-        sid = sec_map.get(num)
-        return f'<a class="xr" href="#{sid}">Section {num}</a>' if sid else m.group(0)
+    def _sub(seg: str) -> str:
+        seg = re.sub(
+            r"\bTable (\d|A1|C1|D1)\b",
+            lambda m: _mk(f"table-{m.group(1).lower()}", m.group(0)),
+            seg,
+        )
+        seg = re.sub(
+            r"\bFigure ([1-7])([a-c])?\b",
+            lambda m: _mk(f"fig-{m.group(1)}", m.group(0)),
+            seg,
+        )
+        seg = re.sub(
+            r"\bAppendix ([A-E])\b(?![.<])",
+            lambda m: _mk(f"appendix-{m.group(1).lower()}", m.group(0)),
+            seg,
+        )
 
-    def _sec_pair(m: re.Match[str]) -> str:
-        n1, sep, n2 = m.group(1), m.group(2), m.group(3)
-        s1, s2 = sec_map.get(n1), sec_map.get(n2)
-        p1 = f'<a class="xr" href="#{s1}">{n1}</a>' if s1 else n1
-        p2 = f'<a class="xr" href="#{s2}">{n2}</a>' if s2 else n2
-        return f"Sections {p1}{sep}{p2}"
+        def _sec_single(m: re.Match[str]) -> str:
+            num = m.group(1)
+            sid = sec_map.get(num)
+            return _mk(sid, f"Section {num}") if sid else m.group(0)
 
-    html_s = re.sub(r"\bSections (\d+(?:\.\d+)?)(\s+(?:and|to)\s+)(\d+(?:\.\d+)?)\b", _sec_pair, html_s)
-    html_s = re.sub(r"\bSection (\d+(?:\.\d+)?)\b", _sec_single, html_s)
-    return html_s
+        def _sec_pair(m: re.Match[str]) -> str:
+            n1, sep, n2 = m.group(1), m.group(2), m.group(3)
+            s1, s2 = sec_map.get(n1), sec_map.get(n2)
+            p1 = _mk(s1, n1) if s1 else n1
+            p2 = _mk(s2, n2) if s2 else n2
+            return f"Sections {p1}{sep}{p2}"
+
+        seg = re.sub(r"\bSections (\d+(?:\.\d+)?)(\s+(?:and|to)\s+)(\d+(?:\.\d+)?)\b", _sec_pair, seg)
+        seg = re.sub(r"\bSection (\d+(?:\.\d+)?)\b", _sec_single, seg)
+        return seg
+
+    out: list[str] = []
+    in_a = 0
+    in_svg = 0
+    for tok in re.split(r"(<[^>]+>)", html_s):
+        if tok.startswith("<"):
+            low = tok.lower()
+            if low.startswith("<a ") or low == "<a>":
+                in_a += 1
+            elif low.startswith("</a"):
+                in_a = max(0, in_a - 1)
+            elif low.startswith("<svg"):
+                in_svg += 1
+            elif low.startswith("</svg"):
+                in_svg = max(0, in_svg - 1)
+            out.append(tok)
+        elif in_a or in_svg:
+            out.append(tok)
+        else:
+            out.append(_sub(tok))
+    return "".join(out)
+
+
+def add_cite_ids_and_backlinks(body_html: str) -> str:
+    """Give each first inline citation an id, link Ref [1] Zenodo DOI, and add screen-only ↩ back-links."""
+    seen_refs: dict[int, str] = {}
+
+    def _mark_cite(m: re.Match[str]) -> str:
+        n = int(m.group(1))
+        if n not in seen_refs:
+            cid = f"cite-{n}"
+            seen_refs[n] = cid
+            return f'<a id="{cid}" href="#ref-{n}">{n}</a>'
+        return m.group(0)
+
+    body_html = re.sub(r'<a href="#ref-(\d+)">\1</a>', _mark_cite, body_html)
+    body_html = body_html.replace(
+        "Zenodo DOI: 10.5281/zenodo.24463675.",
+        'Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.24463675">10.5281/zenodo.24463675</a>.',
+    )
+
+    def _add_back(m: re.Match[str]) -> str:
+        n = int(m.group(1))
+        inner = m.group(2)
+        if n in seen_refs:
+            back = f' <a class="ref-back" href="#{seen_refs[n]}" aria-label="Back to citation {n} in text">↩</a>'
+            return f'<li id="ref-{n}">{inner}{back}</span></li>'
+        return m.group(0)
+
+    body_html = re.sub(r'<li id="ref-(\d+)">(.*?)</span></li>', _add_back, body_html, flags=re.S)
+    return body_html
+
+
+def _build_desktop_rail() -> str:
+    return (
+        '<aside class="pp-rail" aria-label="Paper navigation">'
+        '<nav aria-labelledby="rail-toc-h">'
+        '<h2 id="rail-toc-h" class="rail-h">On this page</h2>'
+        '<ol class="rail-list">'
+        '<li><a href="#abstract"><span class="rn">—</span><span>Abstract</span></a></li>'
+        '<li><a href="#introduction"><span class="rn">1</span><span>Introduction</span></a></li>'
+        '<li><a href="#related"><span class="rn">2</span><span>Related work</span></a></li>'
+        '<li><a href="#method"><span class="rn">3</span><span>Method</span></a></li>'
+        '<li><a href="#results"><span class="rn">4</span><span>Results</span></a>'
+        '<ol class="rail-sub">'
+        '<li><a href="#r-typed"><span class="rn">4.1</span><span>Text tasks</span></a></li>'
+        '<li><a href="#r-audit"><span class="rn">4.2</span><span>Language audit</span></a></li>'
+        '<li><a href="#r-weakest"><span class="rn">4.3</span><span>Weakest link</span></a></li>'
+        '<li><a href="#r-global"><span class="rn">4.4</span><span>Cost frontier</span></a></li>'
+        '<li><a href="#r-speech"><span class="rn">4.5</span><span>Speech &amp; calls</span></a></li>'
+        '<li><a href="#r-channel"><span class="rn">4.6</span><span>Cost &amp; USSD</span></a></li>'
+        '</ol></li>'
+        '<li><a href="#adaptation"><span class="rn">5</span><span>Adaptation study</span></a></li>'
+        '<li><a href="#limitations"><span class="rn">6</span><span>Limitations</span></a></li>'
+        '<li><a href="#using"><span class="rn">7</span><span>Using these results</span></a></li>'
+        '<li><a href="#specification"><span class="rn">8</span><span>AfriVal 1.0 spec</span></a></li>'
+        '<li><a href="#appendix-a"><span class="rn">A</span><span>Synonym check</span></a></li>'
+        '<li><a href="#appendix-b"><span class="rn">B</span><span>Pack errata</span></a></li>'
+        '<li><a href="#appendix-c"><span class="rn">C</span><span>Cost ledger</span></a></li>'
+        '<li><a href="#appendix-d"><span class="rn">D</span><span>Code names</span></a></li>'
+        '<li><a href="#appendix-e"><span class="rn">E</span><span>Disclosures</span></a></li>'
+        '<li><a href="#references"><span class="rn">Ref</span><span>References (29)</span></a></li>'
+        '</ol>'
+        '</nav>'
+        '<details class="rail-exhibits">'
+        '<summary>Figures (7) &amp; Tables (10)</summary>'
+        '<ul class="rail-ex-list">'
+        '<li><a href="#fig-1"><b>Fig 1.</b> 29-model matrix</a></li>'
+        '<li><a href="#table-1"><b>Table 1.</b> Main 3-measure scores</a></li>'
+        '<li><a href="#table-2"><b>Table 2.</b> Passing-reply failures</a></li>'
+        '<li><a href="#fig-2"><b>Fig 2.</b> Language audit collapse</a></li>'
+        '<li><a href="#table-3"><b>Table 3.</b> Audit thresholds</a></li>'
+        '<li><a href="#table-4"><b>Table 4.</b> Audit, cost &amp; USSD</a></li>'
+        '<li><a href="#fig-3"><b>Fig 3.</b> Cost–reliability frontier</a></li>'
+        '<li><a href="#table-5"><b>Table 5.</b> Speech WER/NER</a></li>'
+        '<li><a href="#fig-4"><b>Fig 4.</b> Real-speech WER plot</a></li>'
+        '<li><a href="#fig-5"><b>Fig 5.</b> Phone-call routes</a></li>'
+        '<li><a href="#fig-6"><b>Fig 6.</b> SMS cost &amp; USSD wait</a></li>'
+        '<li><a href="#fig-7"><b>Fig 7.</b> RL adaptation results</a></li>'
+        '<li><a href="#table-6"><b>Table 6.</b> Adaptation audit</a></li>'
+        '<li><a href="#table-7"><b>Table 7.</b> AfriVal 1.0 spec</a></li>'
+        '<li><a href="#table-a1"><b>Table A1.</b> Synonym sensitivity</a></li>'
+        '<li><a href="#table-c1"><b>Table C1.</b> Spend ledger</a></li>'
+        '<li><a href="#table-d1"><b>Table D1.</b> Code-name map</a></li>'
+        '</ul>'
+        '</details>'
+        '<div class="rail-util">'
+        f'<a class="rail-pdf" href="{PDF_URL}">Download PDF ({DEFAULT_PAGE_COUNT} pp.)</a>'
+        '<a href="#cite">Cite / BibTeX</a>'
+        f'<a href="{AFRIVAL_URL}">← Back to afrival.ai</a>'
+        '<a href="#top">↑ Back to top</a>'
+        '</div>'
+        '</aside>'
+    )
+
+
+def _build_mobile_jump() -> str:
+    return (
+        '<details class="pp-mjump" id="pp-mjump">'
+        '<summary>Contents ▾</summary>'
+        '<div class="pp-mjump-panel" role="navigation" aria-label="Jump to section">'
+        '<a href="#abstract">Abstract</a>'
+        '<a href="#introduction">1. Introduction</a>'
+        '<a href="#related">2. Related work</a>'
+        '<a href="#method">3. Method</a>'
+        '<a href="#results">4. Results (Fig 1 · Table 1)</a>'
+        '<a href="#r-audit">4.2 Language audit (Table 2 · Fig 2)</a>'
+        '<a href="#r-global">4.4 Cost frontier (Fig 3)</a>'
+        '<a href="#r-speech">4.5 Speech &amp; calls (Table 5 · Fig 4–5)</a>'
+        '<a href="#r-channel">4.6 SMS &amp; USSD (Fig 6)</a>'
+        '<a href="#adaptation">5. Adaptation study (Fig 7 · Table 6)</a>'
+        '<a href="#limitations">6. Limitations</a>'
+        '<a href="#using">7. Using these results</a>'
+        '<a href="#specification">8. AfriVal 1.0 specification</a>'
+        '<a href="#appendix-a">Appendices A–E</a>'
+        '<a href="#references">References (29)</a>'
+        '<a href="#cite">Cite / BibTeX</a>'
+        f'<a href="{ESSAY_URL}">Companion essay (overview)</a>'
+        '</div>'
+        '</details>'
+    )
+
+
+def _build_cite_and_footer() -> tuple[str, str]:
+    bibtex = (
+        "@techreport{kariuki2026afrival,\n"
+        "  author = {Kariuki, Njenga},\n"
+        "  title  = {Stress-Testing Frontier AI for Africa: A Multi-Channel Study of\n"
+        "            Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation},\n"
+        "  institution = {AfriVal},\n"
+        "  year   = {2026},\n"
+        "  month  = {December},\n"
+        f"  number = {{Working Paper v{VERSION}}},\n"
+        f"  doi    = {{{DOI_ID}}},\n"
+        f"  url    = {{{PAPER_URL}}}\n"
+        "}"
+    )
+    cite_sec = (
+        '<section class="pp-cite" id="cite" aria-labelledby="cite-h">'
+        '<h2 id="cite-h">Cite this working paper</h2>'
+        '<p class="pp-cite-plain">'
+        f'Kariuki, N. (2026). <i>{E(TITLE)}: {E(SUBTITLE)}</i> (Working Paper v{VERSION}). AfriVal. '
+        f'<a href="{DOI_URL}">{DOI_URL}</a>'
+        '</p>'
+        '<div class="pp-cite-head">'
+        '<span class="pp-cite-lbl">BibTeX</span>'
+        '<button type="button" class="pp-copy-btn" id="copy-bib-btn">Copy BibTeX</button>'
+        '</div>'
+        f'<pre class="pp-bibtex" id="bibtex-block"><code>{E(bibtex)}</code></pre>'
+        '<span class="sr-only" id="copy-status" aria-live="polite"></span>'
+        '<div class="pp-versions">'
+        '<h3>Version history</h3>'
+        '<ul>'
+        '<li><b>v1.2.1 (3 December 2026):</b> Web edition overhaul (sticky outline rail, WCAG 2.2 AA tables &amp; 200% zoom, mobile specimen cards, Scholar/JSON-LD fixes); resolved 4 Figure 3 label collisions and tightened §3.3, §4.2, §4.5, and §5.2 primary-data precision. Zero model scores changed.</li>'
+        '<li><b>v1.2 (2 December 2026):</b> Added Amazon Ergo (29 models total) under frozen roster addendum manifest <code>0d57d6ee…</code>; reader strictness held fixed at the initial 28-model calibration.</li>'
+        '<li><b>v1.0 (29 November 2026):</b> Initial 28-model working paper release and public archive.</li>'
+        '</ul>'
+        '</div>'
+        '</section>'
+    )
+    footer = (
+        '<footer class="pp-foot">'
+        '<div class="pp-foot-inner">'
+        '<div class="pp-foot-grid">'
+        '<div>'
+        f'<a class="pp-foot-brand" href="{AFRIVAL_URL}">{DATUM_SVG}<span>AfriVal</span></a>'
+        '<p class="pp-foot-desc">Independent empirical evaluation of AI on African frontline services. '
+        'No model maker or operator funded, previewed, or influenced this study.</p>'
+        '</div>'
+        '<div>'
+        '<h2 class="pp-foot-h">Read &amp; explore</h2>'
+        '<ul class="pp-foot-links">'
+        f'<li><a href="{AFRIVAL_URL}">← AfriVal home (afrival.ai)</a></li>'
+        f'<li><a href="{ESSAY_URL}">Companion essay (overview)</a></li>'
+        f'<li><a href="{PART1_URL}">Part 1: Africa’s Hidden AI Bottleneck</a></li>'
+        '<li><a href="#top">↑ Back to top</a></li>'
+        '</ul>'
+        '</div>'
+        '<div>'
+        '<h2 class="pp-foot-h">Artifacts &amp; formats</h2>'
+        '<ul class="pp-foot-links">'
+        f'<li><a href="{PDF_URL}">Working Paper PDF (v{VERSION} · {DEFAULT_PAGE_COUNT} pp. A4)</a></li>'
+        f'<li><a href="{DOI_URL}">Zenodo Archive (DOI {DOI_ID})</a></li>'
+        f'<li><a href="{REPO_URL}">Replication Code (GitHub · MIT)</a></li>'
+        f'<li><a href="{HF_URL}">Open Data &amp; Transcripts (Hugging Face)</a></li>'
+        f'<li><a href="{PAPER_URL}index.md">Plain Markdown Edition (index.md)</a></li>'
+        '</ul>'
+        '</div>'
+        '<div>'
+        '<h2 class="pp-foot-h">Contact &amp; author</h2>'
+        '<ul class="pp-foot-links">'
+        '<li><a href="mailto:hello@afrival.ai"><!--email_off-->hello@afrival.ai<!--/email_off--></a></li>'
+        '<li><a href="https://njenga.ai/">Njenga Kariuki (njenga.ai)</a></li>'
+        '<li><a href="https://orcid.org/0009-0003-8191-2625">ORCID 0009-0003-8191-2625</a></li>'
+        '<li><a href="#appendix-e">Conflict-of-interest &amp; AI disclosure</a></li>'
+        '</ul>'
+        '</div>'
+        '</div>'
+        '<div class="pp-foot-base">'
+        f'<span>Code under MIT; open data and text under CC BY 4.0 · DOI {DOI_ID}</span>'
+        '<a href="#top">Back to top ↑</a>'
+        '</div>'
+        '</div>'
+        '</footer>'
+    )
+    return cite_sec, footer
+
+
+PROGRESSIVE_JS = """<script>
+(function(){
+  var btn=document.getElementById('copy-bib-btn');
+  var pre=document.getElementById('bibtex-block');
+  var st=document.getElementById('copy-status');
+  if(btn&&pre&&navigator.clipboard){
+    btn.addEventListener('click',function(){
+      navigator.clipboard.writeText(pre.textContent).then(function(){
+        btn.textContent='Copied BibTeX';
+        if(st) st.textContent='BibTeX citation copied to clipboard.';
+        setTimeout(function(){btn.textContent='Copy BibTeX';},2200);
+      });
+    });
+  }
+  var mj=document.getElementById('pp-mjump');
+  if(mj){
+    mj.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){mj.removeAttribute('open');});
+    });
+  }
+  if('IntersectionObserver' in window){
+    var links=Array.prototype.slice.call(document.querySelectorAll('.rail-list a[href^="#"]'));
+    var byId={};
+    links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+    var targets=Object.keys(byId).map(function(id){return document.getElementById(id);}).filter(Boolean);
+    var active=null;
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          if(active) active.removeAttribute('aria-current');
+          active=byId[e.target.id];
+          if(active) active.setAttribute('aria-current','location');
+        }
+      });
+    },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+    targets.forEach(function(el){obs.observe(el);});
+  }
+})();
+</script>"""
 
 
 def verify_anchors(html_s: str) -> None:
@@ -670,11 +1038,16 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
 
     caps = paper_caps(D)
     nums = {"field_plate": 1, "language": 2, "frontier": 3, "speech": 4, "phone": 5, "channel": 6, "training": 7}
-    body_html = re.sub(
-        r"<p>\[\[FIG:([a-z_0-9]+)\]\]</p>",
-        lambda m: paper_figs.PAPER_FIGS[m.group(1)](D, nums[m.group(1)], caps[nums[m.group(1)]]),
-        body_html,
-    )
+
+    def _fsub(m: re.Match[str]) -> str:
+        k = m.group(1)
+        n = nums[k]
+        fig_html = paper_figs.PAPER_FIGS[k](D, n, caps[n])
+        if n == 4:
+            fig_html = crossref(fig_html, sec_map, exclude_id="fig-4")
+        return fig_html
+
+    body_html = re.sub(r"<p>\[\[FIG:([a-z_0-9]+)\]\]</p>", _fsub, body_html)
 
     tables_built = {
         "t1": table_1(D),
@@ -688,11 +1061,31 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
         "ledger": table_c1(D),
         "names": table_d1(),
     }
+    table_id_by_key = {
+        "t1": "table-1",
+        "t2": "table-4",
+        "examples": "table-2",
+        "audit": "table-3",
+        "speech": "table-5",
+        "study": "table-6",
+        "spec": "table-7",
+        "sens": "table-a1",
+        "ledger": "table-c1",
+        "names": "table-d1",
+    }
     used = set()
 
     def _tsub(m: re.Match[str]) -> str:
-        used.add(m.group(1))
-        return crossref(tables_built[m.group(1)][0], sec_map)
+        k = m.group(1)
+        used.add(k)
+        raw_t = tables_built[k][0]
+        tid = table_id_by_key[k]
+        # Cross-reference tbody and pt-note ONLY — never <figcaption> and never self-link tid!
+        m_cap = re.search(r"(<figcaption[^>]*>.*?</figcaption>)", raw_t, flags=re.S)
+        cap_html = m_cap.group(1) if m_cap else ""
+        rest = raw_t.replace(cap_html, "__CAP_PLACEHOLDER__", 1)
+        rest = crossref(rest, sec_map, exclude_id=tid)
+        return rest.replace("__CAP_PLACEHOLDER__", cap_html, 1)
 
     body_html = re.sub(r"<p>\[\[TABLE:([a-z0-9]+)\]\]</p>", _tsub, body_html)
     assert used == set(tables_built), set(tables_built) - used
@@ -708,15 +1101,29 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
     assert m_abs
     abstract = m_abs.group(1)
     body_html = body_html.replace(m_abs.group(0), "", 1)
+    body_html = add_cite_ids_and_backlinks(body_html)
 
     toc = []
     for hm in re.finditer(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body_html, flags=re.S):
         sid, inner = hm.group(1), hm.group(2)
         nm = re.search(r'<span class="header-section-number">([^<]+)</span>\s*(.*)', inner, flags=re.S)
         toc.append((nm.group(1) if nm else "", sid, re.sub(r"<[^>]+>", "", nm.group(2) if nm else inner)))
-    toc_html = "".join(f'<li><a href="#{sid}"><span class="tn">{n}</span><span>{t}</span></a></li>' for n, sid, t in toc)
+    toc_items = []
+    for n, sid, t in toc:
+        if n:
+            badge, label_t = E(n), E(t)
+        elif sid.startswith("appendix-"):
+            badge = sid.split("-", 1)[1].upper()
+            label_t = E(re.sub(r"^Appendix [A-E]\.\s*", "", t))
+        elif sid == "references":
+            badge, label_t = "Ref", "References (29)"
+        else:
+            badge, label_t = "—", E(t)
+        toc_items.append(f'<li><a href="#{sid}"><span class="tn">{badge}</span><span>{label_t}</span></a></li>')
+    toc_html = "".join(toc_items)
 
     abs_plain = re.sub(r"<[^>]+>", "", abstract).strip()
+    words = md_render.count_words(md)
     paper_keywords = [
         "Africa AI benchmark",
         "AfriVal",
@@ -733,14 +1140,20 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
             {
                 "@type": "ScholarlyArticle",
                 "@id": f"{PAPER_URL}#article",
-                "headline": f"{TITLE}: {SUBTITLE}",
+                "headline": OG_TITLE_SHORT,
+                "name": f"{TITLE}: {SUBTITLE}",
                 "alternativeHeadline": SUBTITLE,
                 "version": VERSION,
+                "description": PAPER_META_DESC,
                 "abstract": abs_plain,
-                "description": abs_plain,
-                "datePublished": DATE_PUBLISHED,
+                "numberOfPages": DEFAULT_PAGE_COUNT,
+                "wordCount": words,
+                "image": OG_IMAGE,
+                "dateCreated": DATE_PUBLISHED,
+                "datePublished": DATE_MODIFIED,
                 "dateModified": DATE_MODIFIED,
                 "inLanguage": "en",
+                "isAccessibleForFree": True,
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "author": {
                     "@type": "Person",
@@ -761,16 +1174,18 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
                     "name": "AfriVal",
                     "url": AFRIVAL_URL,
                 },
+                "url": PAPER_URL,
                 "mainEntityOfPage": PAPER_URL,
-                "isBasedOn": ESSAY_URL,
-                "sameAs": [DOI_URL, AFRIVAL_URL],
+                "sameAs": [DOI_URL],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "encoding": {
                     "@type": "MediaObject",
                     "encodingFormat": "application/pdf",
                     "contentUrl": PDF_URL,
-                    "url": DOI_URL,
+                    "name": f"{TITLE} (Working Paper v{VERSION}, {DEFAULT_PAGE_COUNT} pp. A4 PDF)",
                 },
+                "hasPart": {"@id": f"{PAPER_URL}#dataset"},
+                "subjectOf": {"@type": "Article", "url": ESSAY_URL, "name": f"Companion essay: {ESSAY_TITLE}"},
                 "keywords": paper_keywords,
                 "spatialCoverage": [
                     {"@type": "Place", "name": "Africa", "sameAs": "https://www.wikidata.org/wiki/Q15"},
@@ -787,9 +1202,20 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
                 "@type": "Dataset",
                 "@id": f"{PAPER_URL}#dataset",
                 "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
-                "description": "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, 8,472 language-audit reader ratings across 29 models and 13 adaptation configs, 10-language speech recognition WER/NER tables on 956 recordings, and reinforcement-learning and prompt-optimization adaptation scripts.",
+                "description": (
+                    "Open code, 54 open multi-turn text tasks, 45 open outbound SMS notices, "
+                    "8,172 valid language-audit reader ratings (8,472 logged rows including 300 API/parse errors) "
+                    "across 29 models and 13 adaptation configs, 10-language speech recognition WER/NER tables "
+                    "on 956 recordings, and reinforcement-learning and prompt-optimization adaptation scripts."
+                ),
+                "version": VERSION,
                 "url": REPO_URL,
-                "sameAs": [HF_URL, DOI_URL, AFRIVAL_URL],
+                "sameAs": [HF_URL, DOI_URL],
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": HF_URL, "name": "Hugging Face dataset (Croissant)"},
+                    {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": DOI_URL, "name": f"Zenodo archive (DOI {DOI_ID})"},
+                    {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": REPO_URL, "name": "GitHub replication repository"},
+                ],
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI_ID},
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
@@ -800,52 +1226,76 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Njenga Kariuki", "item": "https://njenga.ai/"},
-                    {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://njenga.ai/writing/"},
-                    {"@type": "ListItem", "position": 3, "name": ESSAY_TITLE, "item": ESSAY_URL},
-                    {"@type": "ListItem", "position": 4, "name": "Working Paper", "item": PAPER_URL},
+                    {"@type": "ListItem", "position": 1, "name": "AfriVal", "item": f"{AFRIVAL_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": ESSAY_TITLE, "item": ESSAY_URL},
+                    {"@type": "ListItem", "position": 3, "name": f"Working Paper (v{VERSION})", "item": PAPER_URL},
                 ],
             },
         ],
     }, ensure_ascii=False, separators=(",", ":"))
 
+    desktop_rail = _build_desktop_rail()
+    mobile_jump = _build_mobile_jump()
+    cite_sec, footer_html = _build_cite_and_footer()
     css = (SRC / "paper.css").read_text(encoding="utf-8")
     full_html = f'''<!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(TITLE)}: {E(SUBTITLE)}</title>
+<meta name="theme-color" content="#FAF9F6">
+<meta name="color-scheme" content="light">
+<title>{E(TITLE)}: {E(SUBTITLE)} — AfriVal</title>
 <meta name="description" content="{E(PAPER_META_DESC)}">
 <meta name="author" content="Njenga Kariuki">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{PAPER_URL}">
 <link rel="describedby" type="text/markdown" href="https://njenga.ai/llms.txt">
-<link rel="alternate" type="text/markdown" href="{PAPER_URL}index.md">
-<link rel="alternate" type="application/pdf" title="Working Paper PDF" href="{PDF_URL}">
+<link rel="alternate" type="text/markdown" href="{PAPER_URL}index.md" title="Plain markdown working paper">
+<link rel="alternate" type="application/pdf" title="Working Paper PDF ({DEFAULT_PAGE_COUNT} pages, A4)" href="{PDF_URL}">
 <link rel="me" href="https://orcid.org/0009-0003-8191-2625">
 <link rel="me" href="https://scholar.google.com/citations?user=v-VqXH0AAAAJ">
 <link rel="me" href="https://www.wikidata.org/wiki/Q142243592">
 <link rel="me" href="https://github.com/njenga-kariuki">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="{PAPER_URL}">
-<meta property="og:site_name" content="Njenga Kariuki">
-<meta property="og:title" content="{E(TITLE)}: {E(SUBTITLE)}">
+<meta property="og:site_name" content="AfriVal · Njenga Kariuki">
+<meta property="og:title" content="{E(OG_TITLE_SHORT)}">
 <meta property="og:description" content="{E(PAPER_META_DESC)}">
 <meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(OG_IMG_ALT)}">
+<meta property="article:published_time" content="{DATE_PUBLISHED}">
+<meta property="article:modified_time" content="{DATE_MODIFIED}">
+<meta property="article:author" content="https://njenga.ai/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(OG_TITLE_SHORT)}">
+<meta name="twitter:description" content="{E(PAPER_META_DESC)}">
+<meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="twitter:image:alt" content="{E(OG_IMG_ALT)}">
 <meta name="citation_title" content="{E(TITLE)}: {E(SUBTITLE)}">
 <meta name="citation_author" content="Kariuki, Njenga">
-<meta name="citation_publication_date" content="{DATE_PUBLISHED.replace('-', '/')}">
-<meta name="citation_online_date" content="{DATE_MODIFIED.replace('-', '/')}">
+<meta name="citation_author_orcid" content="0009-0003-8191-2625">
+<meta name="citation_technical_report_institution" content="AfriVal">
+<meta name="citation_technical_report_number" content="AfriVal Working Paper v{VERSION}">
+<meta name="citation_publication_date" content="{DATE_MODIFIED.replace('-', '/')}">
+<meta name="citation_online_date" content="{DATE_PUBLISHED.replace('-', '/')}">
 <meta name="citation_doi" content="{DOI_ID}">
 <meta name="citation_public_url" content="{PAPER_URL}">
+<meta name="citation_fulltext_html_url" content="{PAPER_URL}">
 <meta name="citation_pdf_url" content="{PDF_URL}">
+<meta name="citation_firstpage" content="1">
+<meta name="citation_lastpage" content="{DEFAULT_PAGE_COUNT}">
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="{E('; '.join(paper_keywords))}">
 <meta name="citation_abstract" content="{E(abs_plain)}">
+<meta name="DC.title" content="{E(TITLE)}: {E(SUBTITLE)}">
+<meta name="DC.creator" content="Kariuki, Njenga">
+<meta name="DC.date" content="{DATE_MODIFIED}">
+<meta name="DC.identifier" content="doi:{DOI_ID}">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png">
 <script type="application/ld+json">{paper_ld}</script>
@@ -854,35 +1304,56 @@ def build(D: dict, page_count_placeholder: str = "PDF") -> tuple[str, str, int, 
 </style>
 </head>
 <body>
-<main class="wrap pp">
-<nav class="pp-bar" aria-label="Paper navigation">
-  <a href="{ESSAY_URL}">← Read the essay: <i>{E(ESSAY_TITLE)}</i></a>
-  <div class="pp-bar-links">
-    <a class="pp-bar-dl" href="{PDF_URL}">Download {page_count_placeholder}</a>
-    <a href="{AFRIVAL_URL}" rel="noopener">afrival.ai</a>
-    <a href="{DOI_URL}" rel="noopener">DOI {DOI_ID}</a>
-    <a href="{REPO_URL}" rel="noopener">GitHub</a>
-    <a href="{HF_URL}" rel="noopener">Hugging Face</a>
-  </div>
-</nav>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="pp-top">
+<div class="pp-top-inner">
+  <a class="pp-top-brand" href="{AFRIVAL_URL}" aria-label="Back to AfriVal home (afrival.ai)"><span class="pp-top-back" aria-hidden="true">←</span>{DATUM_SVG}<span class="pp-top-word">AfriVal</span><span class="pp-top-domain">afrival.ai</span></a>
+  <nav class="pp-top-actions" aria-label="Document actions">
+    <a class="pp-top-link pp-top-essay-desk" href="{ESSAY_URL}">Companion essay</a>
+    <a class="pp-top-link pp-top-cite-mob" href="#cite">Cite</a>
+    {mobile_jump}
+    <a class="pp-top-pdf" href="{PDF_URL}"><span class="pdf-dl-word">Download </span>{page_count_placeholder} <span class="pdf-pp">({DEFAULT_PAGE_COUNT} pp.)</span></a>
+  </nav>
+</div>
+</header>
+<div class="pp-shell">
+{desktop_rail}
+<main id="main-content" class="pp-content">
 <header class="pp-head">
-<p class="pp-kicker"><a class="pp-datum" href="{AFRIVAL_URL}">{DATUM_SVG}<span>AfriVal</span></a><span class="sep">·</span><span>Working paper (v{VERSION})</span><span class="sep">·</span><span>{DATE_LONG}</span><span class="sep">·</span><a href="{DOI_URL}" style="color:inherit">DOI {DOI_ID}</a></p>
+<div class="pp-kicker screen-only"><span class="k-item">Technical Working Paper (v{VERSION})</span><span class="k-dot" aria-hidden="true"></span><span class="k-item">{DATE_LONG}</span><span class="k-dot" aria-hidden="true"></span><span class="k-item">{DEFAULT_PAGE_COUNT} pages</span></div>
+<div class="pp-kicker print-only-flex"><a class="pp-datum" href="{AFRIVAL_URL}">{DATUM_SVG}<span>AfriVal</span></a><span aria-hidden="true">·</span><span>Working paper (v{VERSION})</span><span aria-hidden="true">·</span><span>{DATE_LONG}</span><span aria-hidden="true">·</span><a href="{DOI_URL}">DOI {DOI_ID}</a></div>
 <h1 class="pp-title">{E(TITLE)}</h1>
 <p class="pp-sub">{E(SUBTITLE)}</p>
-<p class="pp-author"><b>Njenga Kariuki</b></p>
-<p class="pp-aff">Independent <span class="sep">·</span> <a href="{AFRIVAL_URL}">afrival.ai</a> <span class="sep">·</span> <a href="https://njenga.ai/">njenga.ai</a> <span class="sep">·</span> ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> <span class="sep">·</span> <span class="sel">njenga@alumni.stanford.edu</span> <span class="sep">·</span> <span class="sel">hello@afrival.ai</span></p>
-<p class="pp-meta">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="https://njenga.ai/writing/africa-ai-bottleneck/"><i>Africa’s Hidden AI Bottleneck</i></a>. Archive: <a href="{DOI_URL}">doi.org/{DOI_ID}</a> · <a href="{REPO_URL}">github.com/afrival/afrival-study-2026</a> · <a href="{HF_URL}">huggingface.co/datasets/AfriVal/afrival-study-2026</a>. Code: MIT. Open data &amp; text: CC BY 4.0.</p>
+<p class="pp-author">Njenga Kariuki</p>
+<div class="pp-aff screen-only"><span class="nowrap">Independent</span><span class="nowrap">ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a></span><a class="nowrap" href="https://njenga.ai/">njenga.ai</a><a class="nowrap sel" href="mailto:hello@afrival.ai"><!--email_off-->hello@afrival.ai<!--/email_off--></a></div>
+<p class="pp-aff print-only">Independent · <a href="{AFRIVAL_URL}">afrival.ai</a> · <a href="https://njenga.ai/">njenga.ai</a> · ORCID <a href="https://orcid.org/0009-0003-8191-2625">0009-0003-8191-2625</a> · <span class="sel"><!--email_off-->njenga@alumni.stanford.edu<!--/email_off--></span> · <span class="sel"><!--email_off-->hello@afrival.ai<!--/email_off--></span></p>
+<div class="pp-record screen-only">
+  <div class="pp-record-row"><span class="pp-record-lbl">Archive &amp; code:</span><a class="pp-record-item" href="{DOI_URL}">DOI {DOI_ID}</a><a class="pp-record-item" href="{REPO_URL}">GitHub (MIT)</a><a class="pp-record-item" href="{HF_URL}">Hugging Face (CC BY 4.0)</a></div>
+  <div class="pp-record-row"><span class="pp-record-lbl">Companion:</span><a class="pp-record-item" href="{ESSAY_URL}">Narrative overview essay</a><a class="pp-record-item" href="{PART1_URL}">Part 1: Africa’s Hidden AI Bottleneck</a></div>
+</div>
+<p class="pp-meta print-only">Companion essay: <a href="{ESSAY_URL}"><i>{E(ESSAY_TITLE)}</i></a>, Part 2 of <a href="{PART1_URL}"><i>Africa’s Hidden AI Bottleneck</i></a>. Archive: <a href="{DOI_URL}">doi.org/{DOI_ID}</a> · <a href="{REPO_URL}">github.com/afrival/afrival-study-2026</a> · <a href="{HF_URL}">huggingface.co/datasets/AfriVal/afrival-study-2026</a>. Code: MIT. Open data &amp; text: CC BY 4.0.</p>
 </header>
-<section class="pp-abs" aria-labelledby="abs-h"><h2 id="abs-h">Abstract</h2>{abstract}</section>
-<nav class="pp-toc" aria-label="Contents"><span class="pp-toc-k">Contents</span><ol>{toc_html}</ol></nav>
+<section class="pp-abs" id="abstract" aria-labelledby="abs-h"><h2 id="abs-h">Abstract</h2>{abstract}</section>
+<nav class="pp-toc" aria-labelledby="toc-h"><h2 id="toc-h" class="pp-toc-k">Contents</h2><ol>{toc_html}</ol></nav>
 <article class="pp-body">
 {body_html}
 </article>
+{cite_sec}
 </main>
+</div>
+{footer_html}
+{PROGRESSIVE_JS}
 </body>
 </html>
 '''
     verify_anchors(full_html)
+    assert 'style="' not in full_html, "Unexpected inline style attribute"
+    assert "STILL STANDING" not in full_html, "Uppercase STILL STANDING present"
+    assert "matched-effort" not in full_html, "Stale matched-effort present"
+    assert not re.search(r'<figcaption[^>]*class="pt-cap"[^>]*><b><a', full_html), "Self-linking table caption"
+    assert full_html.count('href="#fig-5"') >= 2, "Missing Fig 5 links"
+    assert full_html.count('href="#fig-6"') >= 4, "Missing Fig 6 links"
+    assert full_html.count('href="#fig-7"') >= 4, "Missing Fig 7 links"
 
     # Clean standalone Markdown with rendered GFM tables & numbered citations
     md_out = md

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this working paper, evaluation code, or open dataset, please cite it as below."
 title: "Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation"
-version: "1.2.0"
+version: "1.2.1"
 doi: "10.5281/zenodo.24658654"
-date-released: "2026-12-02"
+date-released: "2026-12-03"
 authors:
   - family-names: "Kariuki"
     given-names: "Njenga"

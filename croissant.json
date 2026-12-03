@@ -9,10 +9,10 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "AfriVal 2026 Multi-Channel African Service AI Stress-Test Replication Kit",
-  "description": "Open evaluation tasks (54 multi-turn text tasks, 45 outbound notices), open-split transcripts and grades, 8,472 calibrated fluency-audit reader rating rows, 10-language speech recognition WER/NER results on 956 real native recordings, 460-row grounding provenance ledger, pre-run SHA-256 freeze manifests and v1.2 addendum, and adaptation study artifacts across 29 AI models and 6 African economic sectors. Contamination canary: AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04.",
-  "version": "1.2.0",
+  "description": "Open evaluation tasks (54 multi-turn text tasks, 45 outbound notices), open-split transcripts and grades, 8,472 logged (8,172 valid non-error) calibrated fluency-audit reader rating rows, 10-language speech recognition WER/NER results on 956 real native recordings, 460-row grounding provenance ledger, pre-run SHA-256 freeze manifests and v1.2 addendum, and adaptation study artifacts across 29 AI models and 6 African economic sectors. Contamination canary: AFRIVAL-CANARY-V1-8f4d2c91-a7e3-4b18-9c6d-2e5f1a8b3d04.",
+  "version": "1.2.1",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-03",
   "url": "https://github.com/afrival/afrival-study-2026",
   "sameAs": [
     "https://huggingface.co/datasets/AfriVal/afrival-study-2026",
@@ -255,8 +255,8 @@
       "name": "paper/afrival-working-paper-2026.pdf",
       "contentUrl": "https://raw.githubusercontent.com/afrival/afrival-study-2026/main/paper/afrival-working-paper-2026.pdf",
       "encodingFormat": "application/pdf",
-      "contentSize": "1542562 B",
-      "sha256": "d8e6308e468b58a06c150dff3ab02fb9a20d2d7bc0ca0758dd3dcd44091e43c6"
+      "contentSize": "1620877 B",
+      "sha256": "e0813b74a4f5badd51fcf6729b648272199331eb5eb9bb8aa6c43a11952856e8"
     },
     {
       "@type": "cr:FileObject",

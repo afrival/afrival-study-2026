@@ -65,7 +65,7 @@ Full schemas, frozen-file provenance notes, and runnable-vs-archived script dist
 ├── DATA_DICTIONARY.md         # Complete schema guide & frozen-artifact provenance
 ├── CHANGELOG.md               # Public version history & post-freeze errata / sensitivity ledger
 ├── CONTRIBUTING.md            # Erratum reporting, open-set evaluation & AfriVal 1.0 collaboration
-├── paper/                     # Working paper v1.2 (afrival-working-paper-2026.pdf, .html, .md + fonts/)
+├── paper/                     # Working paper v1.2.1 (afrival-working-paper-2026.pdf, .html, .md + fonts/)
 ├── maker-sheets/              # 13 standardized per-maker results sheets (model calls + Tables 1 & 4)
 ├── MAKER_REPLIES.md           # Public verbatim replies from model makers (up to 150 words each)
 ├── data/                      # Canonical facts_part2.json, afrival_v1_results.json, adaptation analysis,

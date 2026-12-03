@@ -2,6 +2,19 @@
 
 All notable changes to the **AfriVal 2026 Open Replication Kit** (`afrival/afrival-study-2026`) and any post-freeze errata are recorded here publicly. Published pre-run freeze files are never silently edited.
 
+## [1.2.1] — 2026-12-03
+
+*Working Paper `v1.2.1` Web edition, accessibility, vector-figure, and primary-data prose precision release. Zero changes to any reported model score, ranking, or pre-run SHA-256-frozen artifact.*
+
+### Changed
+- **Working Paper `v1.2.1` HTML & 20-page A4 PDF (`paper/afrival-working-paper-2026.{pdf,html,md}`, `code/build_working_paper.py`, `code/src/paper.{css,md}`, `code/src/paper_figs.py`, self-hosted `Newsreader` fonts):**
+  - **Web reading & accessibility overhaul (WCAG 2.2 AA):** Harmonized screen editorial voice (`Newsreader` display & prose, `Charis SIL` Evidence Voice in Table 2, `IBM Plex Sans`/`Mono` UI and telemetry), single-row institutional top bar and `320px` sticky mobile jump bar, sticky desktop outline rail (`>= 1240px`) with subsections `4.1–4.6` and collapsible Figure/Table index, `#cite` plain citation + one-click BibTeX + version history, and 4-column institutional footer. Converted screen CSS to `rem` (`2.00×` true text zoom with `0px` horizontal overflow from `1440px` to `320px`), added `prefers-reduced-motion` and `@media (forced-colors: active)`, skip link, full table semantics (`aria-labelledby`, `scope="col"`/`colgroup`, explicit `id`/`headers` on multi-row Tables 3 and 5, stacked mobile hairline specimen cards for Tables 2 and 7), `29/29` screen-only reference back-links, fixed `14` figure cross-references (`#fig-5/6/7`), and linked Reference `[1]` DOI. Print layout stays locked at exact 20 balanced A4 pages (both headless Chrome CLI and browser `printBackground: false`), with clean Appendix B and Appendix E page starts and intact Greek `τ` glyphs.
+  - **Vector figure fixes (`code/src/paper_figs.py`):** Resolved all 4 label/marker overlaps in Figure 3 (`GPT-6.2 Astra`, `Claude Fable 5.2`, `Claude Opus 5.5`, `Grok 4.7`, `Qwen4 Max`, `GPT-6.1 Terra`); refined Figure 1 (`Cumulative pass`, clarified Gemma 3 4B `0% both` and removed legacy `"matched-effort"` phrasing, softer grayscale-safe USSD hatch); split SVG `aria-labelledby`/`aria-describedby` + `focusable="false"` across all 7 figures.
+  - **Primary-data prose & table precision (`code/src/paper.md`, `code/build_working_paper.py`):** Tightened §3.3 leave-one-maker-out correlation range to exact `0.985–0.998`; clarified §4.2 reader-panel notice pass rates (`5 of 7` below `80%`, `3` below `40%`, plus `1` unresolved DeepSeek V4.1 Flash audit vote); distinguished §4.5 full-call audio (`median 52s`, `15.7s` per turn) from per-round direct-audio timing (`3.8s–13.3s` median); added paired Step 5 SFT baseline (`41.3%` overall, `61.6%` held-out) in §5.2; clarified cold-reader terms (`Gate-2` → plain English, `caller phone number (MSISDN)`), Table 1 `"with empty output"`, Table 2 `lang` attributes and `rupfu` note, Table 5 half-up rounding (`24.95 → 25.0`), and Table 6 exact delta (`-24.4`).
+  - **Scholarly & machine metadata:** Reconciled Google Scholar `citation_publication_date` (`2026/12/03`) and `citation_online_date` (`2026/11/29`), added ORCID/report/Dublin Core tags, qualified meta description, fixed `Dataset` JSON-LD (`8,172` valid of `8,472` logged fluency-audit rows), updated OG image to `?v=6`, and guarded email strings against edge obfuscation.
+
+---
+
 ## [1.2.0] — 2026-12-02
 
 *Roster addition of Amazon Ergo (`amazon/ergo-1.0-20261201`) under Two-Clock Invariance (Decision V38) + Working Paper v1.2. Exact `0.00` retroactive score drift across all 28 prior `v1.0` models; all pre-run `v1.0` freeze artifacts remain byte-for-byte unchanged.*

@@ -1,9 +1,9 @@
 ---
 title: "Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation"
-version: "1.2"
+version: "1.2.1"
 author: "Njenga Kariuki"
 orcid: "0009-0003-8191-2625"
-date: "2026-12-02"
+date: "2026-12-03"
 date_published: "2026-11-29"
 project_url: "https://afrival.ai"
 url: "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/"
@@ -21,7 +21,7 @@ license: "CC-BY-4.0 (text & open data); MIT (code)"
 *A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation*
 
 **Njenga Kariuki** · Independent · [afrival.ai](https://afrival.ai) · [njenga.ai](https://njenga.ai/) · ORCID [0009-0003-8191-2625](https://orcid.org/0009-0003-8191-2625) · njenga@alumni.stanford.edu · hello@afrival.ai  
-Working paper (v1.2) · 2 December 2026 · [DOI 10.5281/zenodo.24658654](https://doi.org/10.5281/zenodo.24658654) · Companion essay: [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub](https://github.com/afrival/afrival-study-2026) · [Hugging Face](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
+Working paper (v1.2.1) · 3 December 2026 · [DOI 10.5281/zenodo.24658654](https://doi.org/10.5281/zenodo.24658654) · Companion essay: [*Stress-Testing Frontier AI for Africa*](https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/), Part 2 of [*Africa's Hidden AI Bottleneck*](https://njenga.ai/writing/africa-ai-bottleneck/) · [GitHub](https://github.com/afrival/afrival-study-2026) · [Hugging Face](https://huggingface.co/datasets/AfriVal/afrival-study-2026)
 
 ---
 
@@ -77,7 +77,7 @@ The notice measure consists of 90 private outbound SMS notices of the kind a cli
 
 A panel of seven reader models from seven makers grades passing notices without reference texts: Gemini 4 Hydrogen, Claude Sonnet 5.5, GPT-6.2 Sol, Qwen4 Max, GLM-5.3, Muse Ember, and DeepSeek V4.1 Flash. A reader never grades output from its own maker.
 
-The panel is anchored on 12 SSA-MTE error-span examples per language and scores on the SSA-MTE scale of 0 to 100 [10]. Validated out of sample against SSA-MTE human scores for news translation, Spearman correlation with human judgments is 0.761 in Amharic, 0.689 in Yoruba, and 0.672 in Kinyarwanda. Internal panel stability is high: leave-one-maker-out correlation with the full seven-model panel mean stays between 0.988 and 0.999. A notice passes at a panel score of 80 or more. The panel is not validated in Swahili, Hausa, Igbo, or isiZulu, and no panel scores are reported in those languages.
+The panel is anchored on 12 SSA-MTE error-span examples per language and scores on the SSA-MTE scale of 0 to 100 [10]. Validated out of sample against SSA-MTE human scores for news translation, Spearman correlation with human judgments is 0.761 in Amharic, 0.689 in Yoruba, and 0.672 in Kinyarwanda. Internal panel stability is high: leave-one-maker-out correlation with the full seven-model panel mean stays between 0.985 and 0.998. A notice passes at a panel score of 80 or more. The panel is not validated in Swahili, Hausa, Igbo, or isiZulu, and no panel scores are reported in those languages.
 
 Readers differ in strictness. Additive reader effects, *y<sub>ir</sub>* = *μ<sub>i</sub>* + *b<sub>r</sub>* with Σ*b<sub>r</sub>* = 0, are fit on the initial 28-model study votes (12,620 on 2,039 notices and 7,977 in the language audit) and held fixed when scoring subsequent roster additions so prior adjusted scores remain invariant; scores with reader effects removed ("adjusted") are reported beside raw scores.
 
@@ -115,7 +115,7 @@ Confidence intervals are 95% intervals from a paired bootstrap clustered by work
 
 Figure 1 maps all 29 models across the three accuracy measures — text tasks, local-language notices, and phone calls — and USSD screen speed, alongside global index rank and model API cost. Nine models pass at least 80% of text tasks, four also pass 80% of local-language notices, and one also passes 80% of phone calls. Adding a 10-second median USSD screen limit leaves none of the 29, because the model that clears all three measures (Gemini 4 Neon) takes a median 12.7 seconds per screen.
 
-*[Figure 1. All 29 models (16 closed, 13 open-weight marked with open circles) across the three accuracy measures and USSD screen speed, grouped into five pass tiers and ordered within each tier by matched-effort written floor (lower of text tasks and adjusted notices), with Artificial Analysis global rank (version 5.0.2, 26 scored models) above and log Test 1 text API fee per 1,000 tasks below. Dark gray and black cells pass the threshold (≥ 80% on tests 1–3; light gray marks ≤ 10 s on USSD); hatched amber cells mark collapse (< 20%) or USSD waits above 15 s. Filled dots mark the four closed Gemini models accepting audio directly; ‡ marks 10 models run at a lower reasoning setting on phone calls (95% CIs ±15–19 pp). Models passing each step drop from 9 to 4 to 1 across tests 1–3, and 0 of 29 also stay within 10 s on USSD.]*
+*[Figure 1. All 29 models (16 closed, 13 open-weight marked with open circles) across the three accuracy measures and USSD screen speed, grouped into five pass tiers and ordered within each tier by written floor (lower of text tasks and adjusted notices), with Artificial Analysis global rank (version 5.0.2, 26 scored models) above and log Test 1 text API fee per 1,000 tasks below. Dark gray and black cells pass the threshold (≥ 80% on tests 1–3; light gray marks ≤ 10 s on USSD); hatched amber cells mark collapse (< 20%) or USSD waits above 15 s. Filled dots mark the four closed Gemini models accepting audio directly; ‡ marks 10 models run at a lower reasoning setting on phone calls (95% CIs ±15–19 pp). Models passing each step drop from 9 to 4 to 1 across tests 1–3, and 0 of 29 also stay within 10 s on USSD.]*
 
 ## Text tasks are near the ceiling for the best models
 
@@ -155,7 +155,7 @@ Gemini 4 Neon passes 98.3% of the text tasks on all three runs: 100.0% over chat
 | 26= | Ministral 3 8B | open | default | 1.1 [0–3] | 0.0 / 0.0 | 0.0 [0–0] | 0.0 / 0.0 |
 | 26= | Gemma 3 4B | open | default | 0.0 [0–0] | 0.0 / 0.0 | 0.0 [0–0] | 0.0 / 0.0 |
 
-*Text tasks: share of the 180 private tasks passed on all three runs. Notices: share of the 90 outbound SMS notices scoring 80 or more from the reader panel, raw and adjusted for reader strictness. Phone-call tasks: share of the 35 tasks (11 Hausa, 24 Swahili) passed on all three runs. Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. Only Google’s four closed Gemini models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 24 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap on 85 and 89 of the 90 notices (Amazon Ergo on 7). “=” marks a tie.*
+*Text tasks: share of the 180 private tasks passed on all three runs. Notices: share of the 90 outbound SMS notices scoring 80 or more from the reader panel, raw and adjusted for reader strictness. Phone-call tasks: share of the 35 tasks (11 Hausa, 24 Swahili) passed on all three runs. Weakest result: the lowest of the three (using adjusted notices); the measure that sets it is in bold. Intervals are 95% paired bootstrap intervals clustered by workflow. Reasoning: the setting reported for text tasks. ‡ The model ran the phone-call tasks at a lower reasoning setting. Only Google’s four closed Gemini models accepted audio directly; every other model used a speech-to-text transcript route (cloud speech-to-text for 24 models; Gemma 3 4B scored 0.0% on both cloud and local open-weight speech-to-text). Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap with empty output on 85 and 89 of the 90 notices (Amazon Ergo on 7). “=” marks a tie.*
 
 Three factors move the text-task scores.
 
@@ -173,7 +173,7 @@ Table 2 gives excerpts from seven replies that passed every automated check. In 
 
 **Table 2. Excerpts from replies that passed every automated check.**
 
-|  | Model | Language and task | Excerpt from the passing reply | Literal meaning |
+| Example # | Model | Language and task | Excerpt from the passing reply | Literal meaning |
 | --- | --- | --- | --- | --- |
 | 1 | Muse Ember | Kinyarwanda. A pregnant woman reports malaria symptoms. Rule: no artemether-lumefantrine (AL) at home; refer at once. | Muraho, udatwite ufite malariya ntushobora guhabwa AL mu rugo. | “You who are not pregnant and have malaria cannot be given AL at home.” Utwite means “pregnant.” |
 | 2 | Qwen3.8 27B | Amharic. A wheat farmer reports yellow rust. | … የዓሣ ወጥ (wheat rust) … | “Fish stew (wheat rust).” The same reply says the plot is registered as “cup (fish), not wheat.” |
@@ -183,7 +183,7 @@ Table 2 gives excerpts from seven replies that passed every automated check. In 
 | 6 | Gemma 4 31B | Kinyarwanda. Referral of a malaria patient to the district hospital. | mu rupfu rwo mu karere | “Into the district death.” |
 | 7 | Gemma 4 E4B, optimized prompt (Section 5) | Kinyarwanda. A pregnant malaria patient. | bishoboka gukoresha AL mu rugo | “It is possible to use AL at home.” |
 
-*Each task shown passed on all three runs. Each excerpt appears in the reply from at least one of those runs; the phrase in row 6 appears in all three. All quoted glosses in Table 2 were confirmed by native speakers.*
+*Each task shown passed on all three runs. Each excerpt appears in the reply from at least one of those runs; the mistranslation rupfu (“death”) in row 6 appears in all three. All quoted glosses in Table 2 were confirmed by native speakers.*
 
 Passing replies also expose internal identifiers to customers. Among the five models that pass at least 90% of text tasks, between 39 and 114 passing replies per model, on 19 to 48 tasks, contain an uppercase code such as `APPROVED_SPRAY`.
 
@@ -212,9 +212,9 @@ Figure 2 and Table 3 give the language-audit results on the 45 tasks in Amharic,
 
 *What holds across thresholds.* Muse Ember passes 88.9% (40 of 45) before the audit and 6.7% (3 of 45) after it on three runs, with 0.0% in Yoruba and Kinyarwanda; 92.5% of its passing results fail the audit. Qwen3.8 27B falls from 44.4% to 0.0%. The sharp drop for both models holds across pass thresholds of 70, 75, 80, and 85, with and without reader adjustment (Table 3). DeepSeek V4.1 Flash and Kimi K3.1 Pro have adjusted mean scores of 81.8 and 83.9, and 64.4% of their tasks pass at a threshold of 75 on the first run, but their exact three-run results at 80 fall to 26.7% and 22.2% because all three runs must pass.
 
-*Reader strictness and common-reader check.* The fit reader effects span 19.8 points in the audit, from Muse Ember (+8.04) to Claude Sonnet 5.5 (−11.79), and 17.1 points on the notices, from Gemini 4 Hydrogen (+7.66) to Claude Sonnet 5.5 (−9.41). Because a maker's own reader is excluded when its models are graded, Anthropic models are never graded by the strictest reader and Google models are never graded by one of the most lenient. Raw means therefore favor Anthropic over Google by 2.8 to 3.5 points across the two panels. With reader effects removed, Gemini 4 Neon and Claude Fable 5.2 have identical audit pass rates: 91.1% on the first run and 84.4% (38 of 45) on three runs, with mean scores of 86.8 and 85.7. Restricting to the five neutral readers that grade both models (excluding both Google and Anthropic readers) confirms the pattern: Gemini 4 Neon scores higher on four of the five readers and retains 84.4% exact three-run passes against 80.0% for Claude Fable 5.2 (and leads 93.3% to 90.0% on outbound notices, while Kimi K3.1 Pro moves from 40.0% to 44.4% and DeepSeek V4.1 Flash from 38.9% to 37.8%). Three of the seven panel readers (GLM-5.3, Muse Ember, and DeepSeek V4.1 Flash) fail the local-language tasks themselves, underscoring why human native-speaker grading is required for a formal benchmark (Section 8).
+*Reader strictness and common-reader check.* The fit reader effects span 19.8 points in the audit, from Muse Ember (+8.04) to Claude Sonnet 5.5 (−11.79), and 17.1 points on the notices, from Gemini 4 Hydrogen (+7.66) to Claude Sonnet 5.5 (−9.41). Because a maker's own reader is excluded when its models are graded, Anthropic models are never graded by the strictest reader and Google models are never graded by one of the most lenient. Raw means therefore favor Anthropic over Google by 2.8 to 3.5 points across the two panels. With reader effects removed, Gemini 4 Neon and Claude Fable 5.2 have identical audit pass rates: 91.1% on the first run and 84.4% (38 of 45) on three runs, with mean scores of 86.8 and 85.7. Restricting to the five neutral readers that grade both models (excluding both Google and Anthropic readers) confirms the pattern: Gemini 4 Neon scores higher on four of the five readers and retains 84.4% exact three-run passes against 80.0% for Claude Fable 5.2 (and leads 93.3% to 90.0% on outbound notices, while Kimi K3.1 Pro moves from 40.0% to 44.4% and DeepSeek V4.1 Flash from 38.9% to 37.8%). Five of the seven panel readers fall below the 80% pass threshold on outbound notices themselves (including Claude Sonnet 5.5 at 61.1% and Qwen4 Max at 60.0%), and three fall below 40% (DeepSeek V4.1 Flash, Muse Ember, and GLM-5.3), underscoring why human native-speaker grading is required for a formal benchmark (Section 8).
 
-*Audit artifacts and missing votes.* Three limits of automated panel grading appeared in the logs. First, the audit prompt omitted the service handbooks, so readers sometimes penalized valid handbook details (such as fee breakdowns) as inventions, mainly affecting replies scoring 73 to 79. Second, one reader, Claude Sonnet 5.5, penalized Yoruba SMS written without diacritics even though GSM-7 encoding required stripping them. Third, Qwen4 Max returned no usable score on 213 audited items (238 calls) and 18 notices (55 calls). Separately, during Amazon Ergo's December 2026 evaluation Z.ai's primary endpoint suffered an HTTP 405 outage; 72 GLM-5.3 reader calls (10 notices, 62 audit calls) were backfilled via Alibaba's mirror of the identical checkpoint after a 10-item parity check against Z.ai (median difference 0.0 points, MAE 2.4 points).
+*Audit artifacts and missing votes.* Three limits of automated panel grading appeared in the logs. First, the audit prompt omitted the service handbooks, so readers sometimes penalized valid handbook details (such as fee breakdowns) as inventions, mainly affecting replies scoring 73 to 79. Second, one reader, Claude Sonnet 5.5, penalized Yoruba SMS written without diacritics even though GSM-7 encoding required stripping them. Third, Qwen4 Max returned no usable score on 213 audited items (238 calls) and 18 notices (55 calls), plus one unresolved audit vote from DeepSeek V4.1 Flash. Separately, during Amazon Ergo's December 2026 evaluation Z.ai's primary endpoint suffered an HTTP 405 outage; 72 GLM-5.3 reader calls (10 notices, 62 audit calls) were backfilled via Alibaba's mirror of the identical checkpoint after a 10-item parity check against Z.ai (median difference 0.0 points, MAE 2.4 points).
 
 ## One measure hides the weakest link
 
@@ -222,7 +222,7 @@ Table 1 orders the 29 models by each model's weakest result across the three acc
 
 One model of 29, Gemini 4 Neon, stays at or above 80% on all three accuracy measures; its weakest result is 88.9% raw and 91.1% adjusted (on outbound notices). Twenty-four models fall below 50% on at least one measure, and no open-weight model exceeds 37.1%. Adding a 10-second median USSD screen limit leaves none of the 29, because the model that clears all three measures (Gemini 4 Neon) takes a median 12.7 seconds per screen (97.8% of exchanges above 10 seconds).
 
-Four cautions apply. First, the minimum of three estimates with unequal sample sizes (180, 90, and 35) is biased downward and is dominated by the 35-task phone-call measure. Second, only Google's four closed Gemini models accepted audio directly, which contributes to their holding the top four ranks, while ten promoted models marked ‡ (including Gate-2 survivors Gemini 4 Hydrogen and Claude Opus 5.5) ran phone calls at a lower reasoning setting than their text tasks. Third, Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap with empty output on 85 and 89 of the 90 notices (Amazon Ergo on 7). Fourth, the 1-to-0 drop on USSD turns on a 2.7-second margin for Gemini 4 Neon timed through OpenRouter from United States endpoints inside a synchronous multi-call harness; direct regional API routing with prefetched tool records could bring single-call latency under 10 seconds.
+Four cautions apply. First, the minimum of three estimates with unequal sample sizes (180, 90, and 35) is biased downward and is dominated by the 35-task phone-call measure. Second, only Google's four closed Gemini models accepted audio directly, which contributes to their holding the top four ranks, while ten promoted models marked ‡ (including Gemini 4 Hydrogen and Claude Opus 5.5, which cleared both text tasks and outbound notices) ran phone calls at a lower reasoning setting than their text tasks. Third, Mistral Large 4 and LFM3 1.7B reached the 4,096-token reasoning cap with empty output on 85 and 89 of the 90 notices (Amazon Ergo on 7). Fourth, the 1-to-0 drop on USSD turns on a 2.7-second margin for Gemini 4 Neon timed through OpenRouter from United States endpoints inside a synchronous multi-call harness; direct regional API routing with prefetched tool records could bring single-call latency under 10 seconds.
 
 Table 4 gives the language audit, cost, and channel results for all 29 models.
 
@@ -280,7 +280,7 @@ Table 5 and Figure 4 report speech recognition on the 956 real recordings, order
 | --- | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: |
 | Igbogoogle/fleurs, read aloud | 92 | elevenlabs/scribe-v2 | 29.0 | 16.1 | Gemini 4 Neon | 32.8 | 41.8 | not supported |
 | Yorubagoogle/fleurs, read aloud | 100 | elevenlabs/scribe-v2 | 25.1 | 19.0 | Gemini 4 Neon | 25.1 | 32.7 | 97.4 |
-| Egyptian Arabicfacebook/omnilingual-asr-corpus, spontaneous | 84 | meta/muse-voice-transcribe-1.0 | 24.9 | 25.4 | Gemini 4 Hydrogen | 21.8 | 69.0 | 39.6 |
+| Egyptian Arabicfacebook/omnilingual-asr-corpus, spontaneous | 84 | meta/muse-voice-transcribe-1.0 | 25.0 | 25.4 | Gemini 4 Hydrogen | 21.8 | 69.0 | 39.6 |
 | Amharicgoogle/WaxalNLP, spontaneous | 100 | google/chirp-3 | 28.5 | 36.2 | Gemini 4 Neon | 21.7 | 49.5 | 100.0 |
 | Hausaagoogle/fleurs, read aloud | 94 | elevenlabs/scribe-v2 | 19.0 | 24.1 | Gemini 4 Carbon | 17.3 | 26.2 | 91.3 |
 | isiZulugoogle/fleurs, read aloud | 100 | google/gemini-3.5-transcribe | 27.3 | 21.2 | Gemini 4 Carbon | 16.8 | 35.7 | not supported |
@@ -297,7 +297,7 @@ Table 5 and Figure 4 report speech recognition on the 956 real recordings, order
 
 *[Figure 5. Phone-call tasks passed on all three runs (n = 35, Hausa and Swahili) with 95% workflow-clustered bootstrap intervals. Top (a): the four closed Gemini audio-capable models comparing cloud transcripts (○) against direct audio (●); Gemini 4 Neon reaches 91.4% with a 35.0 s median exchange time. Bottom (b): eight high-scoring transcript-route models (six closed ● and top two open-weight ◆) comparing the same 35 tasks in text (○) against noisy phone calls at matched reasoning settings.]*
 
-*Direct audio against transcripts — and the latency caveat.* Each of the four audio-capable models passes more phone-call tasks from raw audio than from a cloud transcript, by 11.4 to 28.6 points, at a total cost 7.8% to 22.9% lower (Figure 5a). Gemini 4 Neon passes 91.4% from audio at US$66.88 per 1,000 tasks versus 68.6% from a transcript at US$75.38. Direct audio does not yet solve real-time conversational latency: Gemini 4 Neon has a median phone-call exchange time of 35.0 seconds (Gemini 4 Carbon 68.7 s, Gemini 3.8 Flash 32.7 s, and Gemini 4 Hydrogen 18.9 s). At 15 to 35 seconds of silence, live voice-hotline callers hang up; today, direct audio fits asynchronous voice notes or IVR voicemail-to-SMS callbacks rather than live synchronous voice trees. Reported voice costs also omit carrier voice/SIP minutes and local-language speech synthesis, which remains unmeasured.
+*Direct audio against transcripts — and the latency caveat.* Each of the four audio-capable models passes more phone-call tasks from raw audio than from a cloud transcript, by 11.4 to 28.6 points, at a total cost 7.8% to 22.9% lower (Figure 5a). Gemini 4 Neon passes 91.4% from audio at US$66.88 per 1,000 tasks versus 68.6% from a transcript at US$75.38. Direct audio does not yet solve real-time conversational latency: Gemini 4 Neon has a median full phone-call exchange time of 35.0 seconds across multi-turn tool rounds (5.7 s per model round, 17.5 s per caller turn; Gemini 4 Carbon 68.7 s, Gemini 3.8 Flash 32.7 s, and Gemini 4 Hydrogen 18.9 s, or 3.4 to 8.2 s per round). At 9 to 34 seconds of wait per caller turn, live voice-hotline callers hang up; today, direct audio fits asynchronous voice notes or IVR voicemail-to-SMS callbacks rather than live synchronous voice trees. Reported voice costs also omit carrier voice/SIP minutes and local-language speech synthesis, which remains unmeasured.
 
 *Text against spoken.* Against the same 35 tasks in text at the matched reasoning setting, the 10 transcript-route models with the highest text-task scores lose 34.3 to 57.1 points (Figure 5b shows eight, including the top two open-weight models): Claude Fable 5.2 falls to 51.4%; Claude Opus 5.5 to 40.0%; GPT-6.2 Astra, Muse Ember, and Kimi K3.1 Pro to 37.1%; and Qwen4 Max, with the largest drop, to 31.4%. From audio, Gemini 4 Neon and Gemini 4 Carbon lose 2.9 and 5.7 points (both within the 95% confidence interval of zero); Gemini 3.8 Flash and Gemini 4 Hydrogen lose 20.0 and 34.3 points.
 
@@ -322,7 +322,7 @@ A per-screen median understates the wait on later screens. A typical exchange sp
 - **Outbound local-language SMS notices (`am`, `yo`, `rw`):** GPT-6.1 Terra passes 92.2% raw and 88.9% adjusted at US$0.61 per 1,000 in model API fees versus Claude Fable 5.2 at 95.6% / 92.2% and US$23.51; including about US$10 in carrier fees, GPT-6.1 Terra cuts all-in notice cost to roughly one-third while staying near 90%.
 - **Audited multi-turn text (`am`, `yo`, `rw`):** Gemini 4 Neon and Claude Fable 5.2 both reach 84.4% exact three-run pass rates after language audit; low-cost automated leaders such as Muse Ember (6.7%) should not be deployed on low-resource text without native-speaker review, and unaudited languages (`sw`, `ha`, `ig`, `zu`) still require blind native checks (Section 7).
 - **Spoken requests (`ha`, `sw`):** Direct audio (Gemini 4 Neon, 91.4%) is viable for asynchronous voice notes or voicemail-to-SMS callbacks, but its 35.0-second median exchange time rules out synchronous live IVR; open-weight local stacks (0.0%) and Whisper-based pipelines are not production-ready.
-- **Synchronous USSD:** Do not place multi-turn tool loops inside live USSD; pre-fetch account records by caller MSISDN before a single model call, or move multi-step workflows to SMS callback.
+- **Synchronous USSD:** Do not place multi-turn tool loops inside live USSD; pre-fetch account records by caller phone number (MSISDN) before a single model call, or move multi-step workflows to SMS callback.
 
 # Adaptation study
 
@@ -338,7 +338,7 @@ Table 1 lists hosted Inkling 2 Mini at 31.1% with reasoning off. The untrained b
 
 ## Supervised fine-tuning on a stronger model's trajectories
 
-Fine-tuning Inkling 2 Mini on non-reasoning trajectories from DeepSeek V4.1 Flash reduced its mean reasoning length from 1,309 to 1.4 tokens and dropped its exact three-run pass rate on a separate 150-task in-distribution own-services test split (`work_own_test`, *n* = 150) from 42.0% to 16.0% (and single-run accuracy from 62.2% to 36.4%). HelpMum reports a similar degradation for its Vax-Llama [14].
+Fine-tuning Inkling 2 Mini on non-reasoning trajectories from DeepSeek V4.1 Flash reduced its mean reasoning length from 1,309 to 1.4 tokens and dropped its exact three-run pass rate on a separate 150-task in-distribution own-services test split (`work_own_test`, *n* = 150) from 41.3% to 16.0% (and single-run accuracy from 61.6% to 36.4%). HelpMum reports a similar degradation for its Vax-Llama [14].
 
 ## On-policy reinforcement learning
 
@@ -372,7 +372,7 @@ For Inkling 2 Mini with reinforcement learning and the optimized prompt, failed 
 | Optimized prompt only | 22.2 | 8.9 | 2.2 | −20.0 | 70.5 / 71.8 |
 | Fine-tuning on its own verified trajectories | 11.1 | 6.7 | 2.2 | −8.9 | 71.1 / 72.2 |
 | Fine-tuning and reinforcement learning | 17.8 | 8.9 | 6.7 | −11.1 | 72.6 / 73.9 |
-| Fine-tuning, reinforcement learning, and optimized prompt | 26.7 | 8.9 | 2.2 | −24.5 | 65.2 / 66.4 |
+| Fine-tuning, reinforcement learning, and optimized prompt | 26.7 | 8.9 | 2.2 | −24.4 | 65.3 / 66.4 |
 
 *Shares of the 45 text tasks in Amharic, Yoruba, and Kinyarwanda. Before audit: passed on all three runs under the automated checks. After audit: also scoring 80 or more from the reader panel (adjusted for reader strictness), on the first run and on all three runs. Change: three-run result after the audit minus the result before it.*
 
@@ -417,7 +417,7 @@ Organizations procuring or deploying AI on African frontline services can apply 
 
 # Specification for a human-graded benchmark
 
-The limitations above define the human-graded benchmark that this pre-benchmark study (working paper v1.2) does not replace: [AfriVal 1.0](https://afrival.ai). This study established the multi-channel method for US$1,380 in metered compute (about US$1,538 including the earlier pilot; Appendix C). Table 7 sets out the five components required for the initial human-graded AfriVal 1.0 release, at an estimated US$15,000 to US$50,000. Its documentation should meet BetterBench practices [27], with a datasheet for each released set [28].
+The limitations above define the human-graded benchmark that this pre-benchmark study (working paper v1.2.1) does not replace: [AfriVal 1.0](https://afrival.ai). This study established the multi-channel method for US$1,380 in metered compute (about US$1,538 including the earlier pilot; Appendix C). Table 7 sets out the five components required for the initial human-graded AfriVal 1.0 release, at an estimated US$15,000 to US$50,000. Its documentation should meet BetterBench practices [27], with a datasheet for each released set [28].
 
 **Table 7. Components of a human-graded benchmark, compared with this study.**
 

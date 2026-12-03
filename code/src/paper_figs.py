@@ -40,11 +40,13 @@ FONT_MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, mon
 
 # Shared SVG hatch patterns (unique IDs prefixed per figure to avoid DOM collisions)
 def hatch_defs(prefix: str) -> str:
+    h_pitch = 7 if prefix == "f1" else 6
+    h_sw = "1.05" if prefix == "f1" else "1.6"
     return (
         "<defs>"
-        f'<pattern id="{prefix}-hatch-amber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-        f'<rect width="6" height="6" fill="{AMBER_WASH}"/>'
-        f'<line x1="0" y1="0" x2="0" y2="6" stroke="{AMBER}" stroke-width="1.6"/>'
+        f'<pattern id="{prefix}-hatch-amber" width="{h_pitch}" height="{h_pitch}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        f'<rect width="{h_pitch}" height="{h_pitch}" fill="{AMBER_WASH}"/>'
+        f'<line x1="0" y1="0" x2="0" y2="{h_pitch}" stroke="{AMBER}" stroke-width="{h_sw}"/>'
         "</pattern>"
         f'<pattern id="{prefix}-hatch-amber-dense" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
         f'<rect width="5" height="5" fill="{AMBER_DEEP}"/>'
@@ -83,8 +85,9 @@ def _contrast(c1: str, c2: str) -> float:
 def _wrap_fig(num: int, svg: str, caption: str, cls: str = "") -> str:
     return (
         f'<figure class="pf {cls}" id="fig-{num}">'
-        f'<div class="pf-plate">{svg}</div>'
-        f'<figcaption class="pf-cap"><b>Figure {num}.</b> {caption}</figcaption>'
+        f'<div class="pf-plate" role="region" tabindex="0" aria-labelledby="fig-{num}-cap">{svg}</div>'
+        f'<p class="pf-scroll-hint" aria-hidden="true">Swipe horizontally to inspect full figure →</p>'
+        f'<figcaption class="pf-cap" id="fig-{num}-cap"><b>Figure {num}.</b> {caption}</figcaption>'
         "</figure>"
     )
 
@@ -242,9 +245,9 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     y_leg = y_cost_bot + 48
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f1-t f1-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f1-t" aria-describedby="f1-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         f'<title id="f1-t">{n_all}-Model Field Plate across three accuracy tests and USSD speed</title>',
-        f'<desc id="f1-d">Unified matrix of {n_closed} closed and {n_open} open-weight AI models grouped into five pass tiers and ordered within each tier by matched-effort written floor (lower of text tasks and local-language notices), showing Global AA rank, 180 text tasks, 90 reader-calibrated notices, written floor, 35 phone-call tasks, median USSD screen speed, and log Test 1 text API cost per 1,000 tasks. Survivors drop {s1} to {s2} to {s3} across tests 1 to 3, and {s4} of {n_all} also stay within 10 seconds on USSD.</desc>',
+        f'<desc id="f1-d">Unified matrix of {n_closed} closed and {n_open} open-weight AI models grouped into five pass tiers and ordered within each tier by written floor (lower of text tasks and local-language notices), showing Global AA rank, 180 text tasks, 90 reader-calibrated notices, written floor, 35 phone-call tasks, median USSD screen speed, and log Test 1 text API cost per 1,000 tasks. Survivors drop {s1} to {s2} to {s3} across tests 1 to 3, and {s4} of {n_all} also stay within 10 seconds on USSD.</desc>',
         hatch_defs("f1"),
         f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
     ]
@@ -264,8 +267,8 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     # Horizontal dashed split separating the 3 accuracy tests from the added USSD speed limit
     parts.append(f'<line x1="{x_lbl}" y1="{y_div_u:.1f}" x2="{W - 6}" y2="{y_div_u:.1f}" stroke="{RULE_S}" stroke-width="1" stroke-dasharray="3,3"/>')
 
-    # Right-hand STILL STANDING header
-    parts.append(f'<text x="{x_stand:.1f}" y="{y_aa + 13}" font-family="{FONT_SANS}" font-size="9.0" font-weight="600" fill="{INK3}" letter-spacing="0.04em">STILL STANDING</text>')
+    # Right-hand Cumulative pass header
+    parts.append(f'<text x="{x_stand:.1f}" y="{y_aa + 13}" font-family="{FONT_SANS}" font-size="9.0" font-weight="600" fill="{INK3}">Cumulative pass</text>')
 
     # Angled column labels + hollow ○ open-weight markers + ‡ lighter-thinking daggers
     hi_bold = {"neon4", "fable52", "astra62", "kimi31", "ergo1"}
@@ -295,7 +298,7 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     row_label(y_r1, rh, "1. Text tasks", "180 tasks · automated only")
     row_label(y_r2, rh, "2. Local language", "90 notices (am, yo, rw; cal.)")
     parts.append(f'<text x="{x_lbl}" y="{y_wf + 8.5}" font-family="{FONT_SANS}" font-size="9.4" font-weight="600" fill="{INK2}">Written floor <tspan font-weight="400" font-size="8.4" fill="{INK3}">(sort key)</tspan></text>')
-    parts.append(f'<text x="{x_lbl}" y="{y_wf + 18.0}" font-family="{FONT_SANS}" font-size="8.3" fill="{INK3}">min(tests 1 &amp; 2) · matched</text>')
+    parts.append(f'<text x="{x_lbl}" y="{y_wf + 18.0}" font-family="{FONT_SANS}" font-size="8.3" fill="{INK3}">min(tests 1 &amp; 2)</text>')
     row_label(y_r3, rh, "3. Phone calls", "35 calls (ha, sw; ±15–19 pp)")
     row_label(y_r4, rh, "+ USSD speed", "median s/screen (≤10 s)")
     parts.append(f'<text x="{x_lbl}" y="{y_cost_top + 12}" font-family="{FONT_SANS}" font-size="10.0" font-weight="600" fill="{INK}">Text cost / 1k</text>')
@@ -373,7 +376,7 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
             parts.append(
                 f'<text x="{cx:.1f}" y="{y_r4 + rh / 2 + 3.2:.1f}" text-anchor="middle" '
                 f'font-family="{FONT_MONO}" font-size="{ufs}" font-weight="600" fill="{ufg}" '
-                f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="2.4">{m["ussd"]:.1f}</text>'
+                f'paint-order="stroke" stroke="{AMBER_WASH}" stroke-width="3.2">{m["ussd"]:.1f}</text>'
             )
         else:
             parts.append(
@@ -448,7 +451,7 @@ def fig_field_plate(D: dict, num: int, cap: str) -> str:
     y_leg2 = y_leg + 18
     lx2 = float(x_lbl)
     parts.append(f'<circle cx="{lx2 + 4.5:.1f}" cy="{y_leg2 - 0.5}" r="2.5" fill="{INK}"/>')
-    parts.append(f'<text x="{lx2 + 12:.1f}" y="{y_leg2 + 3}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">Direct audio (4 closed Gemini; 24 cloud STT, Gemma 3 4B local open STT)</text>')
+    parts.append(f'<text x="{lx2 + 12:.1f}" y="{y_leg2 + 3}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">Direct audio (4 Gemini; 25 cloud STT, Gemma 3 4B 0% both)</text>')
     lx2 += 332.0
     parts.append(f'<text x="{lx2:.1f}" y="{y_leg2 + 3}" font-family="{FONT_SANS}" font-size="8.8" fill="{INK2}">‡ Lighter thinking on phone calls (10 models)</text>')
     lx2 += 206.0
@@ -484,7 +487,7 @@ def fig_language_audit(D: dict, num: int, cap: str) -> str:
         return x0 + (v / 45.0) * pw
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f2-t f2-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f2-t" aria-describedby="f2-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         '<title id="f2-t">Language audit of passing replies in Amharic, Yoruba, and Kinyarwanda</title>',
         '<desc id="f2-d">Six audited models comparing 3-run text passes before and after the reader-panel language audit alongside model cost per 1,000 tasks.</desc>',
         hatch_defs("f2"),
@@ -567,7 +570,7 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
         return y1 - (pct / 100.0) * ph
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f3-t f3-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f3-t" aria-describedby="f3-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         f'<title id="f3-t">Cost per 1,000 text tasks against weakest-link reliability across all {n_all} models</title>',
         f'<desc id="f3-d">Log-scale scatter of all {n_all} closed and open-weight models plotting model cost against weakest result across text, notices, and phone calls, with vertical drop arrows from unaudited text accuracy for key mirage models and Artificial Analysis global ranks.</desc>',
         hatch_defs("f3"),
@@ -583,7 +586,10 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
         gy = sy(tk)
         if tk == 80:
             parts.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x1}" y2="{gy:.1f}" stroke="{AMBER}" stroke-width="1.3" stroke-dasharray="5,3"/>')
-            parts.append(f'<text x="{x0 + 6}" y="{gy - 5:.1f}" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{AMBER}">80% reliability horizon ({n_ge80} of {n_all} clears)</text>')
+            parts.append(
+                f'<text x="{sx(2.0):.1f}" y="{gy - 5:.1f}" font-family="{FONT_SANS}" font-size="9.4" font-weight="600" '
+                f'fill="{AMBER}" paint-order="stroke" stroke="{WHITE}" stroke-width="3">80% reliability horizon ({n_ge80} of {n_all} clears)</text>'
+            )
         elif tk == 0:
             parts.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x1}" y2="{gy:.1f}" stroke="{RULE_S}" stroke-width="1"/>')
         else:
@@ -655,28 +661,28 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
     # Collision-free direct labels with optional crisp leader hairlines for dense clusters:
     # (tag, lx_cost, ly_pct, anchor, custom_label, color, use_leader)
     labels = [
-        ("neon4", 46.0, 91.5, "end", "Gemini 4 Neon (AA #3)", INK, False),
+        ("neon4", 57.42, 96.4, "middle", "Gemini 4 Neon (AA #3)", INK, False),
         ("carbon4", 29.0, 74.5, "end", "Gemini 4 Carbon (AA #4)", INK, True),
         ("flash38", 20.5, 64.5, "end", "Gemini 3.8 Flash", INK2, False),
         ("hydro4", 27.5, 54.0, "end", "Gemini 4 Hydrogen (· calls)", INK2, False),
-        ("fable52", 125.0, 61.5, "end", "Claude Fable 5.2 (AA #1 · calls)", INK, True),
-        ("opus55", 64.0, 44.5, "start", "Claude Opus 5.5", INK2, True),
-        ("astra62", 42.5, 30.0, "start", "GPT-6.2 Astra (AA #2 · calls)", INK, True),
+        ("fable52", 116.0, 45.2, "end", "Claude Fable 5.2 (AA #1 · calls)", INK, True),
+        ("opus55", 66.0, 38.0, "start", "Claude Opus 5.5", INK2, True),
+        ("astra62", 42.5, 29.5, "start", "GPT-6.2 Astra (AA #2 · calls)", INK, True),
         ("kimi31", 28.0, 43.0, "end", "Kimi K3.1 Pro (open)", SLATE, True),
         ("dsflash", 0.50, 41.5, "start", "DeepSeek V4.1 Flash (open)", SLATE, True),
         ("ember", 2.05, 22.8, "start", f"Muse Ember (AA {aa_map['ember']}: 90%→23% · lang)", AMBER, False),
         ("grok47", 41.0, 19.8, "start", "Grok 4.7 (83%→20% · calls)", AMBER, False),
         ("qwen4max", 13.8, 12.5, "start", "Qwen4 Max (84%→31% · calls)", INK2, True),
         ("qwen27", 15.2, 2.2, "start", "Qwen3.8 27B (62%→0% · lang)", AMBER, False),
-        ("sol62", 8.2, 37.5, "end", "GPT-6.2 Sol", INK3, False),
-        ("terra61", 4.6, 29.8, "end", "GPT-6.1 Terra", INK3, False),
+        ("sol62", 8.8, 41.5, "end", "GPT-6.2 Sol", INK3, True),
+        ("terra61", 4.8, 27.6, "end", "GPT-6.1 Terra", INK3, True),
     ]
     for tag, lc, lp, anc, txt, col, use_ldr in labels:
         m = D["by"][tag]
         mx, my = sx(m["cost"]), sy(m["weakest"])
         lx, ly = sx(lc), sy(lp)
         if use_ldr:
-            lx_end = lx - 3 if anc == "start" else lx + 3
+            lx_end = lx - 3 if anc == "start" else (lx + 3 if anc == "end" else lx)
             parts.append(f'<line x1="{mx:.1f}" y1="{my:.1f}" x2="{lx_end:.1f}" y2="{ly - 2.5:.1f}" stroke="{RULE_S}" stroke-width="0.85"/>')
         fw = "600" if tag in ("neon4", "fable52", "astra62", "ember") else "400"
         parts.append(
@@ -684,24 +690,24 @@ def fig_cost_frontier(D: dict, num: int, cap: str) -> str:
             f'paint-order="stroke" stroke="{WHITE}" stroke-width="3">{E(txt)}</text>'
         )
 
-    # Top Legend
-    ly = 16
-    parts.append(f'<circle cx="{x0 + 5}" cy="{ly - 3}" r="4.2" fill="{INK}"/>')
-    parts.append(f'<text x="{x0 + 14}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Closed model</text>')
-    px = x0 + 102
-    parts.append(f'<polygon points="{px},{ly - 8} {px + 5},{ly - 3} {px},{ly + 2} {px - 5},{ly - 3}" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>')
-    parts.append(f'<text x="{px + 10}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Open-weight model</text>')
-    px = x0 + 228
-    parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="6.5" fill="none" stroke="{INK}" stroke-width="1" opacity="0.45"/>')
-    parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="3.8" fill="{INK}"/>')
-    parts.append(f'<text x="{px + 11}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Direct audio (4 closed Gemini)</text>')
-    px = x0 + 365
-    parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="3.4" fill="{WHITE}" stroke="{AMBER}" stroke-width="1.4"/>')
-    parts.append(f'<line x1="{px + 4}" y1="{ly - 3}" x2="{px + 22}" y2="{ly - 3}" stroke="{AMBER}" stroke-width="1.3" stroke-dasharray="3,2"/>')
-    parts.append(f'<text x="{px + 27}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Drop from unaudited text score</text>')
-    px = x0 + 548
+    # Re-spaced Top Legend (zero collision across x=56..718, >=20px air between every item)
+    ly = 15.5
+    parts.append(f'<circle cx="{x0 + 5}" cy="{ly - 3}" r="4.0" fill="{INK}"/>')
+    parts.append(f'<text x="{x0 + 13}" y="{ly}" font-family="{FONT_SANS}" font-size="9.4" fill="{INK2}">Closed</text>')
+    px = x0 + 68
+    parts.append(f'<polygon points="{px},{ly - 7.5} {px + 4.8},{ly - 3} {px},{ly + 1.5} {px - 4.8},{ly - 3}" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>')
+    parts.append(f'<text x="{px + 9}" y="{ly}" font-family="{FONT_SANS}" font-size="9.4" fill="{INK2}">Open-weight</text>')
+    px = x0 + 158
+    parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="6.2" fill="none" stroke="{INK}" stroke-width="1" opacity="0.45"/>')
+    parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="3.6" fill="{INK}"/>')
+    parts.append(f'<text x="{px + 10}" y="{ly}" font-family="{FONT_SANS}" font-size="9.4" fill="{INK2}">Direct audio (4 Gemini)</text>')
+    px = x0 + 308
+    parts.append(f'<circle cx="{px}" cy="{ly - 3}" r="3.3" fill="{WHITE}" stroke="{AMBER}" stroke-width="1.4"/>')
+    parts.append(f'<line x1="{px + 4}" y1="{ly - 3}" x2="{px + 20}" y2="{ly - 3}" stroke="{AMBER}" stroke-width="1.3" stroke-dasharray="3,2"/>')
+    parts.append(f'<text x="{px + 25}" y="{ly}" font-family="{FONT_SANS}" font-size="9.4" fill="{INK2}">Drop from unaudited text score</text>')
+    px = x0 + 506
     parts.append(f'<line x1="{px}" y1="{ly - 3}" x2="{px + 18}" y2="{ly - 3}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>')
-    parts.append(f'<text x="{px + 23}" y="{ly}" font-family="{FONT_SANS}" font-size="9.8" fill="{INK2}">Cost frontier</text>')
+    parts.append(f'<text x="{px + 23}" y="{ly}" font-family="{FONT_SANS}" font-size="9.4" fill="{INK2}">Cost frontier</text>')
 
     parts.append("</svg>")
     return _wrap_fig(num, "".join(parts), cap)
@@ -730,7 +736,7 @@ def fig_speech_wer(D: dict, num: int, cap: str) -> str:
         return x0 + (min(100.0, v) / 100.0) * pw
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f4-t f4-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f4-t" aria-describedby="f4-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         '<title id="f4-t">Word error rate on 956 real African speech recordings</title>',
         '<desc id="f4-d">Three-marker dot plot comparing Best system tested, open-weight MMS-1B, and Whisper large-v3 across ten languages in Table 5 order, paired with best number error rate.</desc>',
         f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
@@ -849,7 +855,7 @@ def fig_phone_calls(D: dict, num: int, cap: str) -> str:
         return x0 + (max(0.0, min(100.0, v)) / 100.0) * pw
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f5-t f5-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f5-t" aria-describedby="f5-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         '<title id="f5-t">Phone-call task accuracy: direct audio vs. transcripts and text vs. phone calls</title>',
         '<desc id="f5-d">Two-panel directional dumbbell plot with 95% bootstrap confidence intervals for n=35 Hausa and Swahili phone-call tasks.</desc>',
         hatch_defs("f5"),
@@ -976,7 +982,7 @@ def fig_channel_econ_ussd(D: dict, num: int, cap: str) -> str:
         return x0 + (v / 55.0) * pw
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f6-t f6-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f6-t" aria-describedby="f6-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         '<title id="f6-t">SMS all-in dollar cost breakdown and USSD latency per screen vs. full exchange</title>',
         '<desc id="f6-d">Top: actual US dollars per 1,000 SMS conversations split into carrier fee and model API fee. Bottom: median and p90 USSD wait per screen plus full-exchange median against the 10 to 15 second operator timeout band.</desc>',
         hatch_defs("f6"),
@@ -1164,7 +1170,7 @@ def fig_adaptation(D: dict, num: int, cap: str) -> str:
         return x0 + (v / 45.0) * pw
 
     parts = [
-        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f7-t f7-d" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg class="pf-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="f7-t" aria-describedby="f7-d" focusable="false" xmlns="http://www.w3.org/2000/svg">',
         '<title id="f7-t">Adaptation study results across text tasks, held-out farming, Gemma 4 E4B, and language audit</title>',
         '<desc id="f7-d">Three-panel chart showing Inkling 2 Mini RL gains with individual seed points, generalization to unseen farming and Gemma 4 E4B, and local-language audit failure.</desc>',
         hatch_defs("f7"),
