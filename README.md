@@ -119,7 +119,7 @@ All tables, inline charts, and statistics read strictly from `data/facts_part2.j
   author       = {Kariuki, Njenga},
   title        = {Stress-Testing Frontier AI for Africa: A Multi-Channel Study of Frontier and Open Models Across Languages, Voice, and Low-Cost Adaptation},
   year         = {2026},
-  month        = nov,
+  month        = dec,
   doi          = {10.5281/zenodo.24658654},
   howpublished = {Working paper and open replication kit, njenga.ai / AfriVal},
   url          = {https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/},

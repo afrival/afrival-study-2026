@@ -38,14 +38,14 @@ REPO_URL = "https://github.com/afrival/afrival-study-2026"
 HF_URL = "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
 DOI_ID = "10.5281/zenodo.24658654"
 DOI_URL = f"https://doi.org/{DOI_ID}"
-OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png?v=5"
+OG_IMAGE = f"https://njenga.ai/og/{SLUG}.png?v=6"
 OG_ALT = (
-    "Title card for the essay Stress-Testing Frontier AI for Africa by Njenga Kariuki, November 2026. "
+    "Title card for the essay Stress-Testing Frontier AI for Africa by Njenga Kariuki, December 2026. "
     "1 of 29 frontier and open AI models cleared 80% across what African work requires: text, local languages, and phone calls. 24 fell below 50%."
 )
 DATE_ISO = "2026-11-29"
 DATE_MODIFIED = "2026-12-02"
-DATE_LONG = "29 November 2026"
+DATE_LONG = "2 December 2026"
 ARTICLE_TAGS = [
     "Africa AI",
     "African AI benchmarks",
@@ -326,6 +326,7 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@id": "https://njenga.ai/#person"},
                 "datePublished": DATE_ISO,
+                "dateModified": DATE_MODIFIED,
                 "inLanguage": ["en", "sw", "ha", "yo", "ig", "zu", "rw", "am", "fr", "ar"],
                 "isAccessibleForFree": True,
                 "variableMeasured": [
@@ -356,7 +357,7 @@ def build_json_ld(words: int, minutes: int) -> str:
                 "name": f"{TITLE} | Njenga Kariuki",
                 "inLanguage": "en-US",
                 "isPartOf": {"@id": "https://njenga.ai/#website"},
-                "dateModified": DATE_ISO,
+                "dateModified": DATE_MODIFIED,
                 "relatedLink": [
                     "https://njenga.ai/writing/africa-ai-bottleneck/",
                     "https://njenga.ai/writing/the-test-is-the-teacher/",
